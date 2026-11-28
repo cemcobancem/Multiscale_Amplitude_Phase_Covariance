@@ -5,6 +5,12 @@ intrinsic fields, first Bianchi, and actual arbitrary-chart comparison.
 All regularity hypotheses refer to the existing intrinsic chart
 representatives. No curvature tensor law is assumed. -/
 namespace MicroMacro
+
+-- Nested continuous linear maps and dependent tangent fields require
+-- more elaboration resources; this does not change any proof obligation.
+set_option synthInstance.maxHeartbeats 200000
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 4096
 open scoped BigOperators Topology Manifold ContDiff
 open Filter Set Bundle
 local notation "E4" => (Fin 4 → ℝ)
@@ -81,7 +87,8 @@ theorem chart_local_curvature_smooth (C : Coeff4) (U V W : E4 → E4) (x : E4)
     (hU : ContDiffAt ℝ ∞ U x) (hV : ContDiffAt ℝ ∞ V x)
     (hW : ContDiffAt ℝ ∞ W x) :
     ContDiffAt ℝ ∞ (fun y => chartLocalCurvature C y (U y) (V y) (W y)) x := by
-  have hD : ContDiffAt ℝ ∞ (fderiv ℝ C) x := hC.fderiv_right (by simp)
+  have horder : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by simp
+  have hD : ContDiffAt ℝ ∞ (fderiv ℝ C) x := hC.fderiv_right horder
   unfold chartLocalCurvature
   have h1 := ((hD.clm_apply hU).clm_apply hV).clm_apply hW
   have h2 := ((hD.clm_apply hV).clm_apply hU).clm_apply hW
@@ -131,17 +138,15 @@ theorem chart_curvature_smooth_smul (f : M → ℝ) (X : Field4)
   rw [chart_intrinsic_field_smul_rep]
   exact (hf a p ha).smul (hX a p ha)
 
-variable (G : Metric4)
+/-- Actual intrinsic curvature depends only on tangent values. -/
+theorem chart_intrinsic_curvature_locality (G : Metric4)
     (hs : ∀ p u v, G p u v = G p v u)
     (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
       coordinateMetricPair minkowskiMetric u v)
     [IsManifold I4 ∞ M]
     (hg : ∀ a p, p ∈ (extChartAt I4 a).source → ∀ i j,
       ContDiffAt ℝ ∞ (fun z => chartIntrinsicComponents G a z i j) (extChartAt I4 a p))
-
-include hs hsig hg
-/-- Actual intrinsic curvature depends only on tangent values. -/
-theorem chart_intrinsic_curvature_locality (X Y Z X' Y' Z' : Field4)
+    (X Y Z X' Y' Z' : Field4)
     (hX : chartCurvatureSmoothField X) (hY : chartCurvatureSmoothField Y)
     (hZ : chartCurvatureSmoothField Z) (hX' : chartCurvatureSmoothField X')
     (hY' : chartCurvatureSmoothField Y') (hZ' : chartCurvatureSmoothField Z')
@@ -151,7 +156,14 @@ theorem chart_intrinsic_curvature_locality (X Y Z X' Y' Z' : Field4)
     chart_intrinsic_curvature_pointwise G X' Y' Z' hs hsig hg hX' hY' hZ' p,
     ex, ey, ez]
 
-theorem chart_intrinsic_curvature_add_left (X Y Z T : Field4)
+theorem chart_intrinsic_curvature_add_left (G : Metric4)
+    (hs : ∀ p u v, G p u v = G p v u)
+    (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
+      coordinateMetricPair minkowskiMetric u v)
+    [IsManifold I4 ∞ M]
+    (hg : ∀ a p, p ∈ (extChartAt I4 a).source → ∀ i j,
+      ContDiffAt ℝ ∞ (fun z => chartIntrinsicComponents G a z i j) (extChartAt I4 a p))
+    (X Y Z T : Field4)
     (hX : chartCurvatureSmoothField X) (hY : chartCurvatureSmoothField Y)
     (hZ : chartCurvatureSmoothField Z) (hT : chartCurvatureSmoothField T) (p : M) :
     chartIntrinsicRiemann G (fun q => X q + T q) Y Z p =
@@ -161,7 +173,14 @@ theorem chart_intrinsic_curvature_add_left (X Y Z T : Field4)
     chart_intrinsic_curvature_pointwise G T Y Z hs hsig hg hT hY hZ p]
   exact chart_local_curvature_add_left _ _ (X p) (T p) (Y p) (Z p)
 
-theorem chart_intrinsic_curvature_smul_left (f : M → ℝ) (X Y Z : Field4)
+theorem chart_intrinsic_curvature_smul_left (G : Metric4)
+    (hs : ∀ p u v, G p u v = G p v u)
+    (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
+      coordinateMetricPair minkowskiMetric u v)
+    [IsManifold I4 ∞ M]
+    (hg : ∀ a p, p ∈ (extChartAt I4 a).source → ∀ i j,
+      ContDiffAt ℝ ∞ (fun z => chartIntrinsicComponents G a z i j) (extChartAt I4 a p))
+    (f : M → ℝ) (X Y Z : Field4)
     (hf : ∀ a p, p ∈ (extChartAt I4 a).source →
       ContDiffAt ℝ ∞ (fun z => f ((extChartAt I4 a).symm z)) (extChartAt I4 a p))
     (hX : chartCurvatureSmoothField X) (hY : chartCurvatureSmoothField Y)
@@ -172,7 +191,14 @@ theorem chart_intrinsic_curvature_smul_left (f : M → ℝ) (X Y Z : Field4)
     chart_intrinsic_curvature_pointwise G X Y Z hs hsig hg hX hY hZ p]
   exact chart_local_curvature_smul_left _ _ (X p) (Y p) (Z p) (f p)
 
-theorem chart_intrinsic_curvature_add_middle (X Y Z T : Field4)
+theorem chart_intrinsic_curvature_add_middle (G : Metric4)
+    (hs : ∀ p u v, G p u v = G p v u)
+    (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
+      coordinateMetricPair minkowskiMetric u v)
+    [IsManifold I4 ∞ M]
+    (hg : ∀ a p, p ∈ (extChartAt I4 a).source → ∀ i j,
+      ContDiffAt ℝ ∞ (fun z => chartIntrinsicComponents G a z i j) (extChartAt I4 a p))
+    (X Y Z T : Field4)
     (hX : chartCurvatureSmoothField X) (hY : chartCurvatureSmoothField Y)
     (hZ : chartCurvatureSmoothField Z) (hT : chartCurvatureSmoothField T) (p : M) :
     chartIntrinsicRiemann G X (fun q => Y q + T q) Z p =
@@ -182,7 +208,14 @@ theorem chart_intrinsic_curvature_add_middle (X Y Z T : Field4)
     chart_intrinsic_curvature_pointwise G X T Z hs hsig hg hX hT hZ p]
   exact chart_local_curvature_add_middle _ _ (X p) (Y p) (T p) (Z p)
 
-theorem chart_intrinsic_curvature_smul_middle (f : M → ℝ) (X Y Z : Field4)
+theorem chart_intrinsic_curvature_smul_middle (G : Metric4)
+    (hs : ∀ p u v, G p u v = G p v u)
+    (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
+      coordinateMetricPair minkowskiMetric u v)
+    [IsManifold I4 ∞ M]
+    (hg : ∀ a p, p ∈ (extChartAt I4 a).source → ∀ i j,
+      ContDiffAt ℝ ∞ (fun z => chartIntrinsicComponents G a z i j) (extChartAt I4 a p))
+    (f : M → ℝ) (X Y Z : Field4)
     (hf : ∀ a p, p ∈ (extChartAt I4 a).source →
       ContDiffAt ℝ ∞ (fun z => f ((extChartAt I4 a).symm z)) (extChartAt I4 a p))
     (hX : chartCurvatureSmoothField X) (hY : chartCurvatureSmoothField Y)
@@ -193,7 +226,14 @@ theorem chart_intrinsic_curvature_smul_middle (f : M → ℝ) (X Y Z : Field4)
     chart_intrinsic_curvature_pointwise G X Y Z hs hsig hg hX hY hZ p]
   exact chart_local_curvature_smul_middle _ _ (X p) (Y p) (Z p) (f p)
 
-theorem chart_intrinsic_curvature_add_right (X Y Z T : Field4)
+theorem chart_intrinsic_curvature_add_right (G : Metric4)
+    (hs : ∀ p u v, G p u v = G p v u)
+    (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
+      coordinateMetricPair minkowskiMetric u v)
+    [IsManifold I4 ∞ M]
+    (hg : ∀ a p, p ∈ (extChartAt I4 a).source → ∀ i j,
+      ContDiffAt ℝ ∞ (fun z => chartIntrinsicComponents G a z i j) (extChartAt I4 a p))
+    (X Y Z T : Field4)
     (hX : chartCurvatureSmoothField X) (hY : chartCurvatureSmoothField Y)
     (hZ : chartCurvatureSmoothField Z) (hT : chartCurvatureSmoothField T) (p : M) :
     chartIntrinsicRiemann G X Y (fun q => Z q + T q) p =
@@ -203,7 +243,14 @@ theorem chart_intrinsic_curvature_add_right (X Y Z T : Field4)
     chart_intrinsic_curvature_pointwise G X Y T hs hsig hg hX hY hT p]
   exact chart_local_curvature_add_right _ _ (X p) (Y p) (Z p) (T p)
 
-theorem chart_intrinsic_curvature_smul_right (f : M → ℝ) (X Y Z : Field4)
+theorem chart_intrinsic_curvature_smul_right (G : Metric4)
+    (hs : ∀ p u v, G p u v = G p v u)
+    (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
+      coordinateMetricPair minkowskiMetric u v)
+    [IsManifold I4 ∞ M]
+    (hg : ∀ a p, p ∈ (extChartAt I4 a).source → ∀ i j,
+      ContDiffAt ℝ ∞ (fun z => chartIntrinsicComponents G a z i j) (extChartAt I4 a p))
+    (f : M → ℝ) (X Y Z : Field4)
     (hf : ∀ a p, p ∈ (extChartAt I4 a).source →
       ContDiffAt ℝ ∞ (fun z => f ((extChartAt I4 a).symm z)) (extChartAt I4 a p))
     (hX : chartCurvatureSmoothField X) (hY : chartCurvatureSmoothField Y)
@@ -216,7 +263,14 @@ theorem chart_intrinsic_curvature_smul_right (f : M → ℝ) (X Y Z : Field4)
 
 /-- First Bianchi for the actual intrinsic curvature, not just a
 coordinate array. -/
-theorem chart_intrinsic_first_bianchi (X Y Z : Field4)
+theorem chart_intrinsic_first_bianchi (G : Metric4)
+    (hs : ∀ p u v, G p u v = G p v u)
+    (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
+      coordinateMetricPair minkowskiMetric u v)
+    [IsManifold I4 ∞ M]
+    (hg : ∀ a p, p ∈ (extChartAt I4 a).source → ∀ i j,
+      ContDiffAt ℝ ∞ (fun z => chartIntrinsicComponents G a z i j) (extChartAt I4 a p))
+    (X Y Z : Field4)
     (hX : chartCurvatureSmoothField X) (hY : chartCurvatureSmoothField Y)
     (hZ : chartCurvatureSmoothField Z) (p : M) :
     chartIntrinsicRiemann G X Y Z p + chartIntrinsicRiemann G Y Z X p +
@@ -236,7 +290,14 @@ theorem chart_intrinsic_first_bianchi (X Y Z : Field4)
 
 /-- Smooth bracket representatives follow from torsion freedom and
 smooth closure of the two actual covariant derivatives. -/
-theorem chart_curvature_bracket_smooth (X Y : Field4)
+theorem chart_curvature_bracket_smooth (G : Metric4)
+    (hs : ∀ p u v, G p u v = G p v u)
+    (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
+      coordinateMetricPair minkowskiMetric u v)
+    [IsManifold I4 ∞ M]
+    (hg : ∀ a p, p ∈ (extChartAt I4 a).source → ∀ i j,
+      ContDiffAt ℝ ∞ (fun z => chartIntrinsicComponents G a z i j) (extChartAt I4 a p))
+    (X Y : Field4)
     (hX : chartCurvatureSmoothField X) (hY : chartCurvatureSmoothField Y) :
     chartCurvatureSmoothField (VectorField.mlieBracket I4 X Y) := by
   have he : VectorField.mlieBracket I4 X Y =
@@ -252,7 +313,14 @@ theorem chart_curvature_bracket_smooth (X Y : Field4)
 
 /-- Smoothness of the intrinsic curvature applied to smooth fields,
 derived through closure of the actual covariant derivatives and bracket. -/
-theorem chart_intrinsic_curvature_chart_smooth (X Y Z : Field4)
+theorem chart_intrinsic_curvature_chart_smooth (G : Metric4)
+    (hs : ∀ p u v, G p u v = G p v u)
+    (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
+      coordinateMetricPair minkowskiMetric u v)
+    [IsManifold I4 ∞ M]
+    (hg : ∀ a p, p ∈ (extChartAt I4 a).source → ∀ i j,
+      ContDiffAt ℝ ∞ (fun z => chartIntrinsicComponents G a z i j) (extChartAt I4 a p))
+    (X Y Z : Field4)
     (hX : chartCurvatureSmoothField X) (hY : chartCurvatureSmoothField Y)
     (hZ : chartCurvatureSmoothField Z) :
     chartCurvatureSmoothField (chartIntrinsicRiemann G X Y Z) := by
@@ -268,7 +336,14 @@ theorem chart_intrinsic_curvature_chart_smooth (X Y Z : Field4)
 
 /-- The smooth actual tangent section, from smoothness of its coordinate
 representatives in the canonical bundle trivializations. -/
-theorem chart_intrinsic_curvature_section_smooth (X Y Z : Field4)
+theorem chart_intrinsic_curvature_section_smooth (G : Metric4)
+    (hs : ∀ p u v, G p u v = G p v u)
+    (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
+      coordinateMetricPair minkowskiMetric u v)
+    [IsManifold I4 ∞ M]
+    (hg : ∀ a p, p ∈ (extChartAt I4 a).source → ∀ i j,
+      ContDiffAt ℝ ∞ (fun z => chartIntrinsicComponents G a z i j) (extChartAt I4 a p))
+    (X Y Z : Field4)
     (hX : chartCurvatureSmoothField X) (hY : chartCurvatureSmoothField Y)
     (hZ : chartCurvatureSmoothField Z) :
     ContMDiff I4 (ModelWithCorners.prod I4 I4) ∞
