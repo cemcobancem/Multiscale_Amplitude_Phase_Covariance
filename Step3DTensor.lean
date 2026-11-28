@@ -232,10 +232,10 @@ theorem chart_curvature_covariant_chart_smooth (G : Metric4) (X Y : Field4)
     (hg a p ha) (chart_intrinsic_signature G hsig a p ha) (hY a p ha) (hX a p ha)
   exact h.congr_of_eventuallyEq he
 
+set_option maxRecDepth 4096 in
 /-- Actual intrinsic curvature is the coordinate pointwise action in
 the canonical tangent chart. This removes all derivatives of the field
 extensions from the final expression. -/
-set_option maxRecDepth 4096 in
 theorem chart_intrinsic_curvature_pointwise (G : Metric4) (X Y Z : Field4)
     (hs : ∀ p u v, G p u v = G p v u)
     (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
