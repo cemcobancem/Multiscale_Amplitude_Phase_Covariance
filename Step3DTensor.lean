@@ -60,7 +60,7 @@ theorem chart_curvature_nested_derivative (C : Coeff4) (Z V : E4 → E4)
     (hZ.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
   have hz := hZ.differentiableAt (by norm_num : (1 : WithTop ℕ∞) ≤ 2)
   unfold chartCovariantDerivative
-  rw [fderiv_add (hDZ.clm_apply hV) ((hC.clm_apply hV).clm_apply hz),
+  rw [fderiv_fun_add (hDZ.clm_apply hV) ((hC.clm_apply hV).clm_apply hz),
     fderiv_clm_apply hDZ hV, fderiv_clm_apply (hC.clm_apply hV) hz,
     fderiv_clm_apply hC hV]
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.flip_apply, chartHessian]
@@ -107,9 +107,9 @@ theorem chart_curvature_coefficient_partial
   have h2 := h1.clm_apply (hasDerivAt_const (0 : ℝ) (Pi.single k (1 : ℝ) : E4))
   have h3 := (ContinuousLinearMap.proj (R := ℝ) l : E4 →L[ℝ] ℝ).hasFDerivAt.comp_hasDerivAt
     (0 : ℝ) h2
-  have hfun : (fun t : ℝ => (chartCoefficientBundle (Γ (x + t • Pi.single i (1 : ℝ)))
+  have hfun : (fun t : ℝ => (chartCoefficientBundle (Γ (x + t • (Pi.single i (1 : ℝ) : E4)))
       (Pi.single j (1 : ℝ)) (Pi.single k (1 : ℝ))) l) =
-      fun t : ℝ => Γ (x + t • Pi.single i (1 : ℝ)) j k l := by
+      fun t : ℝ => Γ (x + t • (Pi.single i (1 : ℝ) : E4)) j k l := by
     funext t
     rw [chart_coefficient_bundle_basis]
   have hscalar : DifferentiableAt ℝ (fun y => Γ y j k l) x := by
@@ -261,19 +261,28 @@ theorem chart_intrinsic_curvature_pointwise (G : Metric4) (X Y Z : Field4)
   have hvZ := chart_intrinsic_field_value Z p p hp
   rw [tangentCoordChange_self hp] at hvX hvY hvZ
   have hC : DifferentiableAt ℝ C x :=
-    (chart_constructed_coefficients_regular_at (chartIntrinsicComponents G p) x 1 ∞
-      (by simp) (hg p p hp) (chart_intrinsic_signature G hsig p p hp)).differentiableAt (by simp)
+    (chart_constructed_coefficients_regular_at (chartIntrinsicComponents G p) x 1 2
+      (by norm_num) (fun i j => chart_smooth_transition_c2 _ _ (hg p p hp i j))
+      (chart_intrinsic_signature G hsig p p hp)).differentiableAt (by norm_num)
   have H := chart_local_curvature_commutator C (chartIntrinsicField X p)
     (chartIntrinsicField Y p) (chartIntrinsicField Z p) x hC
-    ((hX p p hp).differentiableAt (by simp)) ((hY p p hp).differentiableAt (by simp))
-    ((hZ p p hp).of_le (by simp))
+    ((chart_smooth_transition_c2 _ _ (hX p p hp)).differentiableAt (by norm_num))
+    ((chart_smooth_transition_c2 _ _ (hY p p hp)).differentiableAt (by norm_num))
+    (chart_smooth_transition_c2 _ _ (hZ p p hp))
   change chartIntrinsicRiemann G X Y Z p = chartLocalCurvature C x (X p) (Y p) (Z p)
-  unfold chartIntrinsicRiemann chartIntrinsicCovariantDerivative
+  change
+    (fderiv ℝ (chartIntrinsicField (chartIntrinsicCovariantDerivative G Y Z) p) x (X p) +
+      C x (X p) (chartIntrinsicField (chartIntrinsicCovariantDerivative G Y Z) p x)) -
+    (fderiv ℝ (chartIntrinsicField (chartIntrinsicCovariantDerivative G X Z) p) x (Y p) +
+      C x (Y p) (chartIntrinsicField (chartIntrinsicCovariantDerivative G X Z) p x)) -
+    (fderiv ℝ (chartIntrinsicField Z p) x (VectorField.mlieBracket I4 X Y p) +
+      C x (VectorField.mlieBracket I4 X Y p) (chartIntrinsicField Z p x)) = _
+  rw [heY.fderiv_eq (𝕜 := ℝ), heY.eq_of_nhds,
+    heX.fderiv_eq (𝕜 := ℝ), heX.eq_of_nhds, chart_intrinsic_bracket X Y p]
+  change _ = chartLocalCurvature C x (X p) (Y p) (Z p)
   simp only [chartCovariantDerivative] at H ⊢
-  rw [heY.fderiv_eq, heY.eq_of_nhds, heX.fderiv_eq, heX.eq_of_nhds,
-    chart_intrinsic_bracket X Y p]
   rw [hvX, hvY, hvZ] at H
-  exact H
+  rw [hvX, hvY, hvZ] <;> exact H
 
 end Manifold
 end MicroMacro
