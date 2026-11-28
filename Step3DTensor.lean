@@ -63,7 +63,8 @@ theorem chart_curvature_nested_derivative (C : Coeff4) (Z V : E4 → E4)
   rw [fderiv_fun_add (hDZ.clm_apply hV) ((hC.clm_apply hV).clm_apply hz),
     fderiv_clm_apply hDZ hV, fderiv_clm_apply (hC.clm_apply hV) hz,
     fderiv_clm_apply hC hV]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.flip_apply, chartHessian]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.flip_apply,
+    ContinuousLinearMap.comp_apply, chartHessian]
   abel
 
 /-- Actual coordinate covariant commutator reduces to the pointwise
@@ -234,6 +235,7 @@ theorem chart_curvature_covariant_chart_smooth (G : Metric4) (X Y : Field4)
 /-- Actual intrinsic curvature is the coordinate pointwise action in
 the canonical tangent chart. This removes all derivatives of the field
 extensions from the final expression. -/
+set_option maxRecDepth 4096 in
 theorem chart_intrinsic_curvature_pointwise (G : Metric4) (X Y Z : Field4)
     (hs : ∀ p u v, G p u v = G p v u)
     (hsig : ∀ p, ∃ e : E4 ≃ₗ[ℝ] E4, ∀ u v, G p (e u) (e v) =
@@ -264,25 +266,48 @@ theorem chart_intrinsic_curvature_pointwise (G : Metric4) (X Y Z : Field4)
     (chart_constructed_coefficients_regular_at (chartIntrinsicComponents G p) x 1 2
       (by norm_num) (fun i j => chart_smooth_transition_c2 _ _ (hg p p hp i j))
       (chart_intrinsic_signature G hsig p p hp)).differentiableAt (by norm_num)
-  have H := chart_local_curvature_commutator C (chartIntrinsicField X p)
-    (chartIntrinsicField Y p) (chartIntrinsicField Z p) x hC
+  -- Keep the coefficient field and the chart representatives opaque to
+  -- rewriting: only the three point values need to be transported.
+  let U := chartIntrinsicField X p
+  let V := chartIntrinsicField Y p
+  let W := chartIntrinsicField Z p
+  let DY : E4 → E4 := fun y => chartCovariantDerivative (fun z a b => C z a b) W y (V y)
+  let DX : E4 → E4 := fun y => chartCovariantDerivative (fun z a b => C z a b) W y (U y)
+  have hu : U x = X p := hvX
+  have hv : V x = Y p := hvY
+  have hw : W x = Z p := hvZ
+  have eY : chartIntrinsicField (chartIntrinsicCovariantDerivative G Y Z) p =ᶠ[𝓝 x] DY := heY
+  have eX : chartIntrinsicField (chartIntrinsicCovariantDerivative G X Z) p =ᶠ[𝓝 x] DX := heX
+  have hbr : VectorField.mlieBracket I4 X Y p =
+      fderiv ℝ V x (U x) - fderiv ℝ U x (V x) := by
+    rw [hu, hv]
+    exact chart_intrinsic_bracket X Y p
+  have h1 : chartIntrinsicCovariantDerivative G X (chartIntrinsicCovariantDerivative G Y Z) p =
+      chartCovariantDerivative (fun z a b => C z a b) DY x (U x) := by
+    change fderiv ℝ (chartIntrinsicField (chartIntrinsicCovariantDerivative G Y Z) p) x (X p) +
+      C x (X p) (chartIntrinsicField (chartIntrinsicCovariantDerivative G Y Z) p x) = _
+    rw [eY.fderiv_eq (𝕜 := ℝ), eY.eq_of_nhds, hu] <;> rfl
+  have h2 : chartIntrinsicCovariantDerivative G Y (chartIntrinsicCovariantDerivative G X Z) p =
+      chartCovariantDerivative (fun z a b => C z a b) DX x (V x) := by
+    change fderiv ℝ (chartIntrinsicField (chartIntrinsicCovariantDerivative G X Z) p) x (Y p) +
+      C x (Y p) (chartIntrinsicField (chartIntrinsicCovariantDerivative G X Z) p x) = _
+    rw [eX.fderiv_eq (𝕜 := ℝ), eX.eq_of_nhds, hv] <;> rfl
+  have h3 : chartIntrinsicCovariantDerivative G (VectorField.mlieBracket I4 X Y) Z p =
+      chartCovariantDerivative (fun z a b => C z a b) W x
+        (fderiv ℝ V x (U x) - fderiv ℝ U x (V x)) := by
+    change fderiv ℝ W x (VectorField.mlieBracket I4 X Y p) +
+      C x (VectorField.mlieBracket I4 X Y p) (W x) = _
+    rw [hbr] <;> rfl
+  have H := chart_local_curvature_commutator C U V W x hC
     ((chart_smooth_transition_c2 _ _ (hX p p hp)).differentiableAt (by norm_num))
     ((chart_smooth_transition_c2 _ _ (hY p p hp)).differentiableAt (by norm_num))
     (chart_smooth_transition_c2 _ _ (hZ p p hp))
   change chartIntrinsicRiemann G X Y Z p = chartLocalCurvature C x (X p) (Y p) (Z p)
-  change
-    (fderiv ℝ (chartIntrinsicField (chartIntrinsicCovariantDerivative G Y Z) p) x (X p) +
-      C x (X p) (chartIntrinsicField (chartIntrinsicCovariantDerivative G Y Z) p x)) -
-    (fderiv ℝ (chartIntrinsicField (chartIntrinsicCovariantDerivative G X Z) p) x (Y p) +
-      C x (Y p) (chartIntrinsicField (chartIntrinsicCovariantDerivative G X Z) p x)) -
-    (fderiv ℝ (chartIntrinsicField Z p) x (VectorField.mlieBracket I4 X Y p) +
-      C x (VectorField.mlieBracket I4 X Y p) (chartIntrinsicField Z p x)) = _
-  rw [heY.fderiv_eq (𝕜 := ℝ), heY.eq_of_nhds,
-    heX.fderiv_eq (𝕜 := ℝ), heX.eq_of_nhds, chart_intrinsic_bracket X Y p]
-  change _ = chartLocalCurvature C x (X p) (Y p) (Z p)
-  simp only [chartCovariantDerivative] at H ⊢
-  rw [hvX, hvY, hvZ] at H
-  rw [hvX, hvY, hvZ] <;> exact H
+  unfold chartIntrinsicRiemann
+  rw [h1, h2, h3]
+  calc
+    _ = chartLocalCurvature C x (U x) (V x) (W x) := H
+    _ = chartLocalCurvature C x (X p) (Y p) (Z p) := by rw [hu, hv, hw]
 
 end Manifold
 end MicroMacro
