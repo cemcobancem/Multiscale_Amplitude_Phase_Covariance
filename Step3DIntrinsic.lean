@@ -9,6 +9,7 @@ namespace MicroMacro
 -- Nested continuous linear maps and dependent tangent fields require
 -- more elaboration resources; this does not change any proof obligation.
 set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 2048
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 4096
 open scoped BigOperators Topology Manifold ContDiff
@@ -87,6 +88,20 @@ theorem chart_local_curvature_smooth (C : Coeff4) (U V W : E4 → E4) (x : E4)
     (hU : ContDiffAt ℝ ∞ U x) (hV : ContDiffAt ℝ ∞ V x)
     (hW : ContDiffAt ℝ ∞ W x) :
     ContDiffAt ℝ ∞ (fun y => chartLocalCurvature C y (U y) (V y) (W y)) x := by
+  -- Stage canonical instances for the three levels of continuous linear
+  -- maps instead of rebuilding the entire instance tree at each use.
+  letI : NormedAddCommGroup (E4 →L[ℝ] E4) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (E4 →L[ℝ] E4) :=
+    ContinuousLinearMap.toNormedSpace
+  letI : NormedAddCommGroup (E4 →L[ℝ] E4 →L[ℝ] E4) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (E4 →L[ℝ] E4 →L[ℝ] E4) :=
+    ContinuousLinearMap.toNormedSpace
+  letI : NormedAddCommGroup (E4 →L[ℝ] E4 →L[ℝ] E4 →L[ℝ] E4) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (E4 →L[ℝ] E4 →L[ℝ] E4 →L[ℝ] E4) :=
+    ContinuousLinearMap.toNormedSpace
   have horder : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by simp
   have hD : ContDiffAt ℝ ∞ (fderiv ℝ C) x := hC.fderiv_right horder
   unfold chartLocalCurvature
