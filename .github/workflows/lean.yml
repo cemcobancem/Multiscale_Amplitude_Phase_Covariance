@@ -213,7 +213,7 @@ jobs:
               latest = list(csv.reader(f, delimiter="\t"))[1:]
           assert len(latest) == 393
           assert len({r[0] for r in latest}) == 393
-          assert {r[0] for r in latest} == set(names) - set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step3DRicci.lean").read_text(), re.M))
+          assert {r[0] for r in latest} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean"]), re.M))
           for name, kind, module, push, pr in latest:
               reports = [r for n, r in all_reports if n == name]
               assert reports, name
