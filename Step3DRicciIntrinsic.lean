@@ -48,6 +48,7 @@ theorem chart_frame_trace_invariant (L : E4 →ₗ[ℝ] E4) (e : E4 ≃ₗ[ℝ] 
       ∑ j : Fin 4, e (b i) j * e.symm (L (b j)) i := by
     rw [chart_linear_basis_expand L (e (b i))]
     simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    rfl
   simp_rw [H]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
@@ -97,9 +98,9 @@ theorem chart_metric_skew_trace_zero (L : E4 →ₗ[ℝ] E4)
   have hz : e z = L (e b) := e.apply_symm_apply _
   rw [← hz, he, he] at H
   have h1 : coordinateMetricPair minkowskiMetric z b = minkowskiMetric i i * z i := by
-    simp [coordinateMetricPair, minkowskiMetric, b, Pi.single_apply, Finset.sum_mul, mul_comm]
+    fin_cases i <;> simp [coordinateMetricPair, minkowskiMetric, b, Fin.sum_univ_succ, Pi.single_apply] <;> ring
   have h2 : coordinateMetricPair minkowskiMetric b z = minkowskiMetric i i * z i := by
-    simp [coordinateMetricPair, minkowskiMetric, b, Pi.single_apply, mul_comm]
+    fin_cases i <;> simp [coordinateMetricPair, minkowskiMetric, b, Fin.sum_univ_succ, Pi.single_apply] <;> ring
   rw [h1, h2] at H
   have hn : minkowskiMetric i i ≠ 0 := by fin_cases i <;> norm_num [minkowskiMetric]
   have H0 : minkowskiMetric i i * z i = 0 := by linarith only [H]
