@@ -49,6 +49,7 @@ jobs:
           test "$(git hash-object Step3DTensor.lean)" = f079a229c295a32d1cccbab7409b4fdbf9f77145
           test "$(git hash-object Step3DIntrinsic.lean)" = 1d5527c0652bd7e47e2b1328b3bdf7e307c420b1
           test "$(git hash-object Step3DSymmetry.lean)" = d339d285b5e33b3e6385dd6b8075493b19462738
+          test "$(git hash-object Step3DRicci.lean)" = 740bddff728a20f027c814c3efc7ae37e0fa0e61
           lake env lean Covariance.lean | tee axiom-audit.log
           lake env lean Step3A.lean | tee -a axiom-audit.log
           lake env lean Step3B.lean | tee -a axiom-audit.log
@@ -64,18 +65,19 @@ jobs:
           lake env lean Step3DIntrinsic.lean | tee -a axiom-audit.log
           lake env lean Step3DSymmetry.lean | tee -a axiom-audit.log
           lake env lean Step3DRicci.lean | tee -a axiom-audit.log
+          lake env lean Step3DRicciIntrinsic.lean | tee -a axiom-audit.log
           python3 - <<'PY'
           import re
           from pathlib import Path
-          source = Path("Covariance.lean").read_text() + "\n" + Path("Step3A.lean").read_text() + "\n" + Path("Step3B.lean").read_text() + "\n" + Path("Step3C.lean").read_text() + "\n" + Path("Step3CAtlas.lean").read_text() + "\n" + Path("Step3CManifold.lean").read_text() + "\n" + Path("Step3CSmooth.lean").read_text() + "\n" + Path("Step3CIntrinsic.lean").read_text() + "\n" + Path("Step3CLeviCivita.lean").read_text() + "\n" + Path("Step3D.lean").read_text() + "\n" + Path("Step3DBianchi.lean").read_text() + "\n" + Path("Step3DTensor.lean").read_text() + "\n" + Path("Step3DIntrinsic.lean").read_text() + "\n" + Path("Step3DSymmetry.lean").read_text() + "\n" + Path("Step3DRicci.lean").read_text()
+          source = Path("Covariance.lean").read_text() + "\n" + Path("Step3A.lean").read_text() + "\n" + Path("Step3B.lean").read_text() + "\n" + Path("Step3C.lean").read_text() + "\n" + Path("Step3CAtlas.lean").read_text() + "\n" + Path("Step3CManifold.lean").read_text() + "\n" + Path("Step3CSmooth.lean").read_text() + "\n" + Path("Step3CIntrinsic.lean").read_text() + "\n" + Path("Step3CLeviCivita.lean").read_text() + "\n" + Path("Step3D.lean").read_text() + "\n" + Path("Step3DBianchi.lean").read_text() + "\n" + Path("Step3DTensor.lean").read_text() + "\n" + Path("Step3DIntrinsic.lean").read_text() + "\n" + Path("Step3DSymmetry.lean").read_text() + "\n" + Path("Step3DRicci.lean").read_text() + "\n" + Path("Step3DRicciIntrinsic.lean").read_text()
           out = Path("axiom-audit.log").read_text()
           names = re.findall(r"^#print axioms (MicroMacro\.\w+)$", source, re.M)
           theorems = re.findall(r"^theorem (\w+)", source, re.M)
           definitions = re.findall(r"^(?:noncomputable )?def (\w+)", source, re.M)
           declarations = theorems + definitions
-          assert len(theorems) == 336
-          assert len(definitions) == 66
-          assert len(declarations) == 402
+          assert len(theorems) == 342
+          assert len(definitions) == 70
+          assert len(declarations) == 412
           assert len(names) == len(declarations)
           assert len(set(names)) == len(names)
           assert {x.split(".")[-1] for x in names} == set(declarations)
@@ -218,6 +220,17 @@ jobs:
               for report in reports:
                   assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
           print("Step 3D 393-declaration checkpoint ledger matched")
+          with Path("STEP3D_402_AXIOM_AUDIT.tsv").open() as f:
+              ricci_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(ricci_checkpoint) == 402
+          assert len({r[0] for r in ricci_checkpoint}) == 402
+          assert {r[0] for r in ricci_checkpoint} == set(names) - set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step3DRicciIntrinsic.lean").read_text(), re.M))
+          for name, kind, module, push, pr in ricci_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 402-declaration checkpoint ledger matched")
           assert "sorryAx" not in out
           print("Axiom audit passed for all", len(theorems), "theorems and", len(definitions), "definitions")
           PY
