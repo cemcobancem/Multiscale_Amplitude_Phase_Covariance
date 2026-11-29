@@ -64,6 +64,8 @@ theorem chart_local_metric_curvature_skew (B : MetricCoord4) (C : Coeff4)
     simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.flip_apply, fderiv_const, ContinuousLinearMap.zero_apply,
       map_zero, zero_add, add_zero] at h
+    rw [show fderiv ℝ (fun _ : E4 => b) x = 0 by exact fderiv_const _ _] at h
+    simp only [ContinuousLinearMap.zero_apply, map_zero, zero_add] at h
     change chartHessian F x a b = _ at h
     rw [chart_covariant_metric_fields B C (fun y => C y b w) (fun _ => t) x a
       hdB (hfield b w) (differentiableAt_const t) hc,
@@ -78,6 +80,7 @@ theorem chart_local_metric_curvature_skew (B : MetricCoord4) (C : Coeff4)
   unfold chartLocalCurvature
   simp only [map_add, map_sub, ContinuousLinearMap.add_apply,
     ContinuousLinearMap.sub_apply]
+  simp only [map_add, ContinuousLinearMap.add_apply] at h
   linarith only [h]
 
 /-- Algebraic pair exchange from the two skew symmetries and first
@@ -174,8 +177,12 @@ theorem chart_intrinsic_curvature_arbitrary_chart (G : Metric4)
     change chartCovariantDerivative (fun z u v => C z u v) V x (U x) -
       chartCovariantDerivative (fun z u v => C z u v) U x (V x) = _
     unfold chartCovariantDerivative
-    rw [chart_constructed_coefficients_symmetric g (chart_intrinsic_components_symmetric G hs a) x
-      (U x) (V x)]
+    change fderiv ℝ V x (U x) + C x (U x) (V x) -
+      (fderiv ℝ U x (V x) + C x (V x) (U x)) = _
+    have hsym : C x (U x) (V x) = C x (V x) (U x) :=
+      chart_constructed_coefficients_symmetric g (chart_intrinsic_components_symmetric G hs a) x
+        (U x) (V x)
+    rw [hsym]
     abel
   have h1 : L (chartIntrinsicCovariantDerivative G X (chartIntrinsicCovariantDerivative G Y Z) p) =
       chartCovariantDerivative (fun z u v => C z u v) DY x (U x) := by
