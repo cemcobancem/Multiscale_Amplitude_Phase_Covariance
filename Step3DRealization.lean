@@ -22,8 +22,8 @@ local notation "Metric4" => (∀ p : M, TangentSpace I4 p →L[ℝ] TangentSpace
 /-- A constant frame vector is a smooth local section on its chart. -/
 theorem chart_constant_frame_section (p : M) (v : E4) :
     ContMDiffOn I4 (ModelWithCorners.prod I4 I4) ∞
-      (fun q => TotalSpace.mk' E4 q (tangentCoordChange I4 p q q v :
-        TangentSpace I4 q)) (extChartAt I4 p).source := by
+      (fun q => (TotalSpace.mk' E4 q (tangentCoordChange I4 p q q v :
+        TangentSpace I4 q) : TotalSpace E4 (TangentSpace I4))) (extChartAt I4 p).source := by
   let X : Field4 := fun q => tangentCoordChange I4 p q q v
   let e := trivializationAt E4 (TangentSpace I4) p
   have hb : e.baseSet = (extChartAt I4 p).source := by
