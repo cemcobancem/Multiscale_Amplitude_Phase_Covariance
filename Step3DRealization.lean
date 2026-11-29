@@ -21,14 +21,14 @@ local notation "Metric4" => (∀ p : M, TangentSpace I4 p →L[ℝ] TangentSpace
 
 /-- A constant frame vector is a smooth local section on its chart. -/
 theorem chart_constant_frame_section (p : M) (v : E4) :
-    ContMDiffOn I4 (I4.prod I4) ∞
+    ContMDiffOn I4 (ModelWithCorners.prod I4 I4) ∞
       (fun q => TotalSpace.mk' E4 q (tangentCoordChange I4 p q q v :
         TangentSpace I4 q)) (extChartAt I4 p).source := by
   let X : Field4 := fun q => tangentCoordChange I4 p q q v
   let e := trivializationAt E4 (TangentSpace I4) p
   have hb : e.baseSet = (extChartAt I4 p).source := by
     rw [show e.baseSet = (chartAt E4 p).source from rfl, extChartAt_source]
-  change ContMDiffOn I4 (I4.prod I4) ∞ (fun q => TotalSpace.mk' E4 q (X q))
+  change ContMDiffOn I4 (ModelWithCorners.prod I4 I4) ∞ (fun q => TotalSpace.mk' E4 q (X q))
     (extChartAt I4 p).source
   rw [← hb]
   apply (e.contMDiffOn_section_baseSet_iff).2
@@ -41,7 +41,7 @@ theorem chart_constant_frame_section (p : M) (v : E4) :
 
 /-- Actual chart representatives of a globally smooth section are smooth. -/
 theorem chart_smooth_section_realizes_rep (X : Field4)
-    (hX : ContMDiff I4 (I4.prod I4) ∞ (fun q => TotalSpace.mk' E4 q (X q))) :
+    (hX : ContMDiff I4 (ModelWithCorners.prod I4 I4) ∞ (fun q => TotalSpace.mk' E4 q (X q))) :
     chartCurvatureSmoothField X := by
   intro a p ha
   let e := trivializationAt E4 (TangentSpace I4) a
@@ -70,9 +70,9 @@ theorem chart_global_smooth_field_exists [T2Space M] (p : M) (v : E4) :
     (Filter.univ_mem : (Set.univ : Set M) ∈ 𝓝 p)
   let Y : Field4 := fun q => tangentCoordChange I4 p q q v
   let X : Field4 := fun q => f q • Y q
-  have hY : ContMDiffOn I4 (I4.prod I4) ∞ (fun q => TotalSpace.mk' E4 q (Y q))
+  have hY : ContMDiffOn I4 (ModelWithCorners.prod I4 I4) ∞ (fun q => TotalSpace.mk' E4 q (Y q))
       (extChartAt I4 p).source := chart_constant_frame_section p v
-  have hX : ContMDiff I4 (I4.prod I4) ∞ (fun q => TotalSpace.mk' E4 q (X q)) :=
+  have hX : ContMDiff I4 (ModelWithCorners.prod I4 I4) ∞ (fun q => TotalSpace.mk' E4 q (X q)) :=
     ContMDiffOn.smul_section_of_tsupport f.contMDiff.contMDiffOn
       (isOpen_extChartAt_source p) f.tsupport_subset_extChartAt_source hY
   refine ⟨X, chart_smooth_section_realizes_rep X hX, ?_⟩
