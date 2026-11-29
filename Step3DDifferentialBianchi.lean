@@ -31,11 +31,31 @@ theorem chart_curvature_directional_partial (C : Coeff4) (x a u v w : E4)
   rw [fderiv_sub ((H u v w).sub (H v u w) |>.add (K u v)) (K v u),
     fderiv_add ((H u v w).sub (H v u w)) (K u v),
     fderiv_sub (H u v w) (H v u w)]
-  simp only [fderiv_clm_apply, hD, hd, differentiableAt_const,
-    DifferentiableAt.clm_apply, fderiv_const, ContinuousLinearMap.zero_apply,
-    map_zero, zero_add, add_zero, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.sub_apply, ContinuousLinearMap.flip_apply,
-    ContinuousLinearMap.comp_apply, chartHessian]
+  have hconst (b : E4) : fderiv ℝ (fun _ : E4 => b) x = 0 := by
+    exact congrFun (show fderiv ℝ (Function.const E4 b) = 0 from fderiv_const b) x
+  have H' (b c d : E4) :
+      fderiv ℝ (fun y => fderiv ℝ C y b c d) x a =
+        chartHessian C x a b c d := by
+    rw [fderiv_clm_apply ((hD.clm_apply (differentiableAt_const b)).clm_apply
+      (differentiableAt_const c)) (differentiableAt_const d),
+      fderiv_clm_apply (hD.clm_apply (differentiableAt_const b)) (differentiableAt_const c),
+      fderiv_clm_apply hD (differentiableAt_const b)]
+    simp only [hconst, ContinuousLinearMap.zero_apply, map_zero, zero_add, add_zero,
+      ContinuousLinearMap.add_apply, ContinuousLinearMap.flip_apply,
+      ContinuousLinearMap.comp_apply, chartHessian]
+  have K' (b c : E4) :
+      fderiv ℝ (fun y => C y b (C y c w)) x a =
+        fderiv ℝ C x a b (C x c w) + C x b (fderiv ℝ C x a c w) := by
+    rw [fderiv_clm_apply (hd.clm_apply (differentiableAt_const b))
+      ((hd.clm_apply (differentiableAt_const c)).clm_apply (differentiableAt_const w)),
+      fderiv_clm_apply hd (differentiableAt_const b),
+      fderiv_clm_apply (hd.clm_apply (differentiableAt_const c)) (differentiableAt_const w),
+      fderiv_clm_apply hd (differentiableAt_const c)]
+    simp only [hconst, ContinuousLinearMap.zero_apply, map_zero, zero_add, add_zero,
+      ContinuousLinearMap.add_apply, ContinuousLinearMap.flip_apply,
+      ContinuousLinearMap.comp_apply]
+    abel
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, H', K']
   abel
 
 /-- Covariant differentiation of the actual (1,3) curvature action
