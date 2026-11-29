@@ -64,7 +64,7 @@ theorem chart_local_metric_curvature_skew (B : MetricCoord4) (C : Coeff4)
     simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.flip_apply, fderiv_const, ContinuousLinearMap.zero_apply,
       map_zero, zero_add, add_zero] at h
-    rw [show fderiv ℝ (fun _ : E4 => b) x = 0 by exact fderiv_const _ _] at h
+    rw [show fderiv ℝ (fun _ : E4 => b) x = 0 by exact congrFun (show fderiv ℝ (Function.const E4 b) = 0 from fderiv_const b) x] at h
     simp only [ContinuousLinearMap.zero_apply, map_zero, zero_add] at h
     change chartHessian F x a b = _ at h
     rw [chart_covariant_metric_fields B C (fun y => C y b w) (fun _ => t) x a
@@ -74,7 +74,12 @@ theorem chart_local_metric_curvature_skew (B : MetricCoord4) (C : Coeff4)
     simp only [chartCovariantDerivative, fderiv_const, ContinuousLinearMap.zero_apply,
       zero_add, chart_curvature_constant_derivative C x a b w hC,
       chart_curvature_constant_derivative C x a b t hC] at h
-    exact h
+    have hw : fderiv ℝ (fun _ : E4 => w) x = 0 := by
+      exact congrFun (show fderiv ℝ (Function.const E4 w) = 0 from fderiv_const w) x
+    have ht : fderiv ℝ (fun _ : E4 => t) x = 0 := by
+      exact congrFun (show fderiv ℝ (Function.const E4 t) = 0 from fderiv_const t) x
+    rw [hw, ht] at h
+    simpa only [ContinuousLinearMap.zero_apply, zero_add] using h
   have h := chart_hessian_symmetric_c2 F x u v hF
   rw [hstep u v, hstep v u] at h
   unfold chartLocalCurvature
