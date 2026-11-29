@@ -1,0 +1,2 @@
+# Ricci atlas candidate
+Actual chart transport is conditional on pointwise realization by globally chart-smooth fields (hr); this hypothesis must be discharged or explicitly retained in the final mathematical scope. Scalar and Einstein definitions are canonical-fiber contractions; scalar chart invariance and differential Bianchi/conservation remain open. No physical emergence or new physical law is claimed.
