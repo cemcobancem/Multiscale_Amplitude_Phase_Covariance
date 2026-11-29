@@ -20,15 +20,17 @@ theorem chart_curvature_directional_partial (C : Coeff4) (x a u v w : E4)
     (by norm_num : (1 : WithTop ℕ∞) ≤ 1)
   have H (b c d : E4) :
       DifferentiableAt ℝ (fun y => fderiv ℝ C y b c d) x :=
-    ((hD.clm_apply differentiableAt_const).clm_apply differentiableAt_const).clm_apply
-      differentiableAt_const
+    ((hD.clm_apply (differentiableAt_const b)).clm_apply (differentiableAt_const c)).clm_apply
+      (differentiableAt_const d)
   have K (b c : E4) : DifferentiableAt ℝ (fun y => C y b (C y c w)) x :=
-    (hd.clm_apply differentiableAt_const).clm_apply
-      ((hd.clm_apply differentiableAt_const).clm_apply differentiableAt_const)
+    (hd.clm_apply (differentiableAt_const b)).clm_apply
+      ((hd.clm_apply (differentiableAt_const c)).clm_apply (differentiableAt_const w))
   unfold chartLocalCurvature
-  rw [fderiv_fun_sub ((H u v w).sub (H v u w) |>.add (K u v)) (K v u),
-    fderiv_fun_add ((H u v w).sub (H v u w)) (K u v),
-    fderiv_fun_sub (H u v w) (H v u w)]
+  change fderiv ℝ ((fun y => fderiv ℝ C y u v w) - (fun y => fderiv ℝ C y v u w) +
+    (fun y => C y u (C y v w)) - (fun y => C y v (C y u w))) x a = _
+  rw [fderiv_sub ((H u v w).sub (H v u w) |>.add (K u v)) (K v u),
+    fderiv_add ((H u v w).sub (H v u w)) (K u v),
+    fderiv_sub (H u v w) (H v u w)]
   simp only [fderiv_clm_apply, hD, hd, differentiableAt_const,
     DifferentiableAt.clm_apply, fderiv_const, ContinuousLinearMap.zero_apply,
     map_zero, zero_add, add_zero, ContinuousLinearMap.add_apply,
