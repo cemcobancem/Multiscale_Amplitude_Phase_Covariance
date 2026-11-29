@@ -1,0 +1,2 @@
+# Step 3D scalar atlas checkpoint
+Source 57d352273fed519296a5da9ba7b91c6c4e1c834b; push 46256843851 and PR 46256847138 succeeded. All 432 dependencies agree; fourteen historical ledgers matched; 359 theorems, 73 definitions, no forbidden axioms. Freeze Step3DScalarAtlas.lean blob 39f66ec63dc3369b39a84fdcfa15658601a2d638. Constructed inverse raising and actual scalar chart transport verified, latter conditional on global smooth field realization. Differential Bianchi and conservation remain open. No merge authorization.
