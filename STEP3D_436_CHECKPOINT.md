@@ -1,0 +1,2 @@
+# Step 3D realization checkpoint
+Source 6576d2072737b481352255ec84433d7a88c19b1e; both runs 46265702205 and 46265706253 succeeded. All 436 dependencies agree; 363 theorems, 73 definitions, fifteen historical ledgers matched. Freeze Step3DRealization.lean blob 859a7aef85b21275bce33e73547fc153e30cf2fa. Smooth tangent-field realization and scalar chart transport on Hausdorff smooth manifolds verified. Differential Bianchi and conservation remain open. No merge authorization.
