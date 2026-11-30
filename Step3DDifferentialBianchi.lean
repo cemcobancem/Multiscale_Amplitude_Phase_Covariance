@@ -6,6 +6,9 @@ namespace MicroMacro
 open scoped BigOperators Topology Manifold ContDiff
 open Filter Set Bundle
 set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 2048
+set_option maxRecDepth 4096
 local notation "E4" => (Fin 4 → ℝ)
 local notation "Coeff4" => (E4 → E4 →L[ℝ] E4 →L[ℝ] E4)
 
