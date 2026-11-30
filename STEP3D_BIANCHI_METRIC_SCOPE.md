@@ -1,0 +1,2 @@
+# Metric differential Bianchi candidate
+Specialize the actual local cyclic identity to the constructed Levi-Civita coefficients of smooth metric representatives in arbitrary charts. Construct the field-level covariant derivative of intrinsic curvature and establish its smoothness and the neighborhood curvature correspondence. The field-to-pointwise derivative correspondence, tensoriality, intrinsic Bianchi, contracted Bianchi and conservation remain open until explicitly established. No physical emergence or dynamics claimed. Candidate pending CI.
