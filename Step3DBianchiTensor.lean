@@ -55,7 +55,9 @@ theorem chart_curvature_partial_smul_left (C : Coeff4) (x a u v w : E4) (k : ℝ
   rw [chart_curvature_directional_partial C x a (k • u) v w hC,
     chart_curvature_directional_partial C x a u v w hC]
   simp only [chartHessian,
-    chartLocalCurvature, map_smul, ContinuousLinearMap.smul_apply, smul_add, smul_sub]
+    chartLocalCurvature, map_add, map_sub, map_smul,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.smul_apply, smul_add, smul_sub] <;> abel
 
 theorem chart_curvature_partial_add_middle (C : Coeff4) (x a u v w q : E4)
     (hC : ContDiffAt ℝ (2 : WithTop ℕ∞) C x) :
@@ -79,7 +81,9 @@ theorem chart_curvature_partial_smul_middle (C : Coeff4) (x a u v w : E4) (k : �
   rw [chart_curvature_directional_partial C x a u (k • v) w hC,
     chart_curvature_directional_partial C x a u v w hC]
   simp only [chartHessian,
-    chartLocalCurvature, map_smul, ContinuousLinearMap.smul_apply, smul_add, smul_sub]
+    chartLocalCurvature, map_add, map_sub, map_smul,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.smul_apply, smul_add, smul_sub] <;> abel
 
 theorem chart_curvature_partial_add_right (C : Coeff4) (x a u v w q : E4)
     (hC : ContDiffAt ℝ (2 : WithTop ℕ∞) C x) :
@@ -103,7 +107,9 @@ theorem chart_curvature_partial_smul_right (C : Coeff4) (x a u v w : E4) (k : �
   rw [chart_curvature_directional_partial C x a u v (k • w) hC,
     chart_curvature_directional_partial C x a u v w hC]
   simp only [chartHessian,
-    chartLocalCurvature, map_smul, ContinuousLinearMap.smul_apply, smul_add, smul_sub]
+    chartLocalCurvature, map_add, map_sub, map_smul,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.smul_apply, smul_add, smul_sub] <;> abel
 
 section Manifold
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E4 M]
