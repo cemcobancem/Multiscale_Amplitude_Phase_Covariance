@@ -12,3 +12,14 @@ All entries open unless linked to a verified theorem and scope review. Paper I: 
 | E08 | III time and gauge | operational relational clock if used, physical observables, constraint closure/anomalies or alternative consistency |
 | E09 | III entropy/UV | independent statistical construction, area coefficient and regime if claimed; regulator and finiteness claims justified |
 A negative theorem is admissible research output. If E01/E02 remain open, Paper I must explicitly delimit claims; no forced emergence theorem. Maintain Step 3D dependency order; do not advance to later mathematical stages before clean compilation and full ledger match.
+
+## BBGM-specific Paper I extension (all open)
+| ID | Target | Acceptance |
+|---|---|---|
+| E10 | Toroidal coordinates and modulus | distinguish t, theta, tau and quantum phase; construct modular change and invariant observable |
+| E11 | Emergent time | operational relational clock, recurrence obstruction, no extra observable timelike dimension assumed |
+| E12 | Phase spectral benchmark | derive torus spectrum and modular basis invariance; identify assumptions and known KK equivalence |
+| E13 | Physical mass mechanism | independent scale/operator/dynamics; Paper I conditional toy only, II/III physical spectrum |
+| E14 | F-inspired bridge | explicit mathematical role; actual F-theory embedding separate unless fully constructed |
+| E15 | Experiment | channel consistency and nonidentifiability test, independently derived prediction or explicit scope reduction |
+See PAPER_I_SCIENTIFIC_CHARTER.md and PAPER_I_EXPERIMENT_PROTOCOL.md.

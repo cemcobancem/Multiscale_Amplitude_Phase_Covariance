@@ -11,3 +11,12 @@ Companion to, not replacement for, Lean dependency ledgers. A clean axiom audit 
 | A07 | Quantum probabilities, clocks, dynamics and matter coupling | open | construct or identify independently justified postulates |
 | A08 | RH-related counting estimates | conditional mathematical input | no RH proof or physical implication claimed |
 Audit every new theorem's explicit and implicit hypotheses, definitions, typeclasses, witnesses, and dependency direction. Check for vacuity, circular definitions, hidden signature/dynamics assumptions, and countermodels. Keep historical ledgers immutable. No physical claim may be promoted solely on CI success.
+
+## BBGM extension
+| ID | Premise | Status | Required disposition |
+|---|---|---|---|
+| A09 | Internal torus geometry | candidate definition | E10; not physical time evidence |
+| A10 | Auxiliary clock/one time | model choice | E11; derive observed time or retain assumption |
+| A11 | Positive internal metric, compactification length and free scalar dynamics | conditional toy input | E12–13; no mass origin claim |
+| A12 | Modular geometry from F-theory | analogy | E14; no physical embedding assumed |
+| A13 | Extra visibility factor and control mapping | phenomenological ansatz | E15; calibration, channel equivalence, independent prediction |
