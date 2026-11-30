@@ -23,7 +23,10 @@ theorem chart_metric_differential_bianchi
       chartCurvatureCovariantPartial (chartConstructedCoefficients g) x u v a w +
       chartCurvatureCovariantPartial (chartConstructedCoefficients g) x v a u w = 0 := by
   apply chart_local_differential_bianchi
-  · exact chart_constructed_coefficients_regular_at g x 2 ∞ (by simp) hg hsig
+  · have horder : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by simp
+    have hC : ContDiffAt ℝ ∞ (chartConstructedCoefficients g) x :=
+      chart_constructed_coefficients_regular_at g x ∞ ∞ horder hg hsig
+    exact hC.of_le (inferInstance : ENat.LEInfty (2 : WithTop ℕ∞)).out
   · exact chart_constructed_coefficients_symmetric g hs
 
 section Manifold
