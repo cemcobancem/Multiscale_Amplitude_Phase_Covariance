@@ -36,10 +36,17 @@ theorem chart_curvature_moving_derivative (C : Coeff4) (U V W : E4 → E4)
     (hd.clm_apply hb).clm_apply ((hd.clm_apply hc).clm_apply hW)
   rw [chart_curvature_directional_partial C x a (U x) (V x) (W x) hC]
   unfold chartLocalCurvature
-  rw [fderiv_fun_sub (((H U V hU hV).sub (H V U hV hU)).add (K U V hU hV))
+  -- Normalize the pointwise lambda expression to function-space
+  -- addition/subtraction, as in the certified fixed-argument proof.
+  change fderiv ℝ
+    ((fun y => fderiv ℝ C y (U y) (V y) (W y)) -
+     (fun y => fderiv ℝ C y (V y) (U y) (W y)) +
+     (fun y => C y (U y) (C y (V y) (W y))) -
+     (fun y => C y (V y) (C y (U y) (W y)))) x a = _
+  rw [fderiv_sub (((H U V hU hV).sub (H V U hV hU)).add (K U V hU hV))
       (K V U hV hU),
-    fderiv_fun_add ((H U V hU hV).sub (H V U hV hU)) (K U V hU hV),
-    fderiv_fun_sub (H U V hU hV) (H V U hV hU)]
+    fderiv_add ((H U V hU hV).sub (H V U hV hU)) (K U V hU hV),
+    fderiv_sub (H U V hU hV) (H V U hV hU)]
   have H' (B D : E4 → E4) (hb : DifferentiableAt ℝ B x)
       (hc : DifferentiableAt ℝ D x) :
       fderiv ℝ (fun y => fderiv ℝ C y (B y) (D y) (W y)) x a =
