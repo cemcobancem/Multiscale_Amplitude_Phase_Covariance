@@ -39,7 +39,10 @@ theorem chart_curvature_partial_add_left (C : Coeff4) (x a u v w q : E4)
       chartCurvatureCovariantPartial C x a u v w +
       chartCurvatureCovariantPartial C x a q v w := by
   unfold chartCurvatureCovariantPartial
-  simp only [chart_curvature_directional_partial C _ _ _ _ _ hC, chartHessian,
+  rw [chart_curvature_directional_partial C x a (u + q) v w hC,
+    chart_curvature_directional_partial C x a u v w hC,
+    chart_curvature_directional_partial C x a q v w hC]
+  simp only [chartHessian,
     chartLocalCurvature, map_add, map_sub, ContinuousLinearMap.add_apply,
     ContinuousLinearMap.sub_apply]
   abel
@@ -49,7 +52,9 @@ theorem chart_curvature_partial_smul_left (C : Coeff4) (x a u v w : E4) (k : ℝ
     chartCurvatureCovariantPartial C x a (k • u) v w =
       k • chartCurvatureCovariantPartial C x a u v w := by
   unfold chartCurvatureCovariantPartial
-  simp only [chart_curvature_directional_partial C _ _ _ _ _ hC, chartHessian,
+  rw [chart_curvature_directional_partial C x a (k • u) v w hC,
+    chart_curvature_directional_partial C x a u v w hC]
+  simp only [chartHessian,
     chartLocalCurvature, map_smul, ContinuousLinearMap.smul_apply, smul_add, smul_sub]
 
 theorem chart_curvature_partial_add_middle (C : Coeff4) (x a u v w q : E4)
@@ -58,7 +63,10 @@ theorem chart_curvature_partial_add_middle (C : Coeff4) (x a u v w q : E4)
       chartCurvatureCovariantPartial C x a u v w +
       chartCurvatureCovariantPartial C x a u q w := by
   unfold chartCurvatureCovariantPartial
-  simp only [chart_curvature_directional_partial C _ _ _ _ _ hC, chartHessian,
+  rw [chart_curvature_directional_partial C x a u (v + q) w hC,
+    chart_curvature_directional_partial C x a u v w hC,
+    chart_curvature_directional_partial C x a u q w hC]
+  simp only [chartHessian,
     chartLocalCurvature, map_add, map_sub, ContinuousLinearMap.add_apply,
     ContinuousLinearMap.sub_apply]
   abel
@@ -68,7 +76,9 @@ theorem chart_curvature_partial_smul_middle (C : Coeff4) (x a u v w : E4) (k : �
     chartCurvatureCovariantPartial C x a u (k • v) w =
       k • chartCurvatureCovariantPartial C x a u v w := by
   unfold chartCurvatureCovariantPartial
-  simp only [chart_curvature_directional_partial C _ _ _ _ _ hC, chartHessian,
+  rw [chart_curvature_directional_partial C x a u (k • v) w hC,
+    chart_curvature_directional_partial C x a u v w hC]
+  simp only [chartHessian,
     chartLocalCurvature, map_smul, ContinuousLinearMap.smul_apply, smul_add, smul_sub]
 
 theorem chart_curvature_partial_add_right (C : Coeff4) (x a u v w q : E4)
@@ -77,7 +87,10 @@ theorem chart_curvature_partial_add_right (C : Coeff4) (x a u v w q : E4)
       chartCurvatureCovariantPartial C x a u v w +
       chartCurvatureCovariantPartial C x a u v q := by
   unfold chartCurvatureCovariantPartial
-  simp only [chart_curvature_directional_partial C _ _ _ _ _ hC, chartHessian,
+  rw [chart_curvature_directional_partial C x a u v (w + q) hC,
+    chart_curvature_directional_partial C x a u v w hC,
+    chart_curvature_directional_partial C x a u v q hC]
+  simp only [chartHessian,
     chartLocalCurvature, map_add, map_sub, ContinuousLinearMap.add_apply,
     ContinuousLinearMap.sub_apply]
   abel
@@ -87,7 +100,9 @@ theorem chart_curvature_partial_smul_right (C : Coeff4) (x a u v w : E4) (k : �
     chartCurvatureCovariantPartial C x a u v (k • w) =
       k • chartCurvatureCovariantPartial C x a u v w := by
   unfold chartCurvatureCovariantPartial
-  simp only [chart_curvature_directional_partial C _ _ _ _ _ hC, chartHessian,
+  rw [chart_curvature_directional_partial C x a u v (k • w) hC,
+    chart_curvature_directional_partial C x a u v w hC]
+  simp only [chartHessian,
     chartLocalCurvature, map_smul, ContinuousLinearMap.smul_apply, smul_add, smul_sub]
 
 section Manifold
