@@ -1,6 +1,6 @@
 name = "PaperI"
 version = "0.2.0"
-defaultTargets = ["Covariance", "Step3A", "Step3B", "Step3C", "Step3CAtlas", "Step3CManifold", "Step3CSmooth", "Step3CIntrinsic", "Step3CLeviCivita", "Step3D", "Step3DBianchi", "Step3DTensor", "Step3DIntrinsic", "Step3DSymmetry", "Step3DRicci", "Step3DRicciIntrinsic", "Step3DRicciAtlas", "Step3DScalar", "Step3DScalarAtlas", "Step3DRealization", "Step3DDifferentialBianchi", "Step3DBianchiMetric", "Step3DBianchiIntrinsic", "Step3DBianchiTensor", "Step3DLoweredDerivative"]
+defaultTargets = ["Covariance", "Step3A", "Step3B", "Step3C", "Step3CAtlas", "Step3CManifold", "Step3CSmooth", "Step3CIntrinsic", "Step3CLeviCivita", "Step3D", "Step3DBianchi", "Step3DTensor", "Step3DIntrinsic", "Step3DSymmetry", "Step3DRicci", "Step3DRicciIntrinsic", "Step3DRicciAtlas", "Step3DScalar", "Step3DScalarAtlas", "Step3DRealization", "Step3DDifferentialBianchi", "Step3DBianchiMetric", "Step3DBianchiIntrinsic", "Step3DBianchiTensor", "Step3DLoweredDerivative", "Step3DContractionAlgebra"]
 
 [[require]]
 name = "mathlib"
@@ -81,3 +81,6 @@ name = "Step3DBianchiTensor"
 
 [[lean_lib]]
 name = "Step3DLoweredDerivative"
+
+[[lean_lib]]
+name = "Step3DContractionAlgebra"
