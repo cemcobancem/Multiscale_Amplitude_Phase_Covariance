@@ -6,11 +6,11 @@ This repository contains Lean 4 formalization and scientific research records in
 
 ## Status — 1 December 2026
 
-**Step 3D principal geometric conservation and derivative transport verified: 508 explicit declarations (423 theorems, 85 definitions).** Both [push #247](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46719986999) and [PR #248](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46720001624) passed at source commit 8cafe63b142fd1b00590827539e06a488ea02d81. All 26 prior audit ledgers matched, with no unauthorized dependencies in the audited targets. [508 checkpoint](STEP3D_508_CHECKPOINT.md) · [declaration ledger](STEP3D_508_AXIOM_AUDIT.tsv) · [final review](STEP3D_FINAL_REVIEW.md). The 508 inventory has been frozen; Step 3D v1.0 consolidation is pending the nonflat regression and direct derivative closure requirements. Main still contains the previously merged Step 3C baseline.
+**Step 3D principal geometric conservation and derivative transport verified: 508 explicit declarations (423 theorems, 85 definitions).** Both [push #247](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46719986999) and [PR #248](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46720001624) passed at source commit 8cafe63b142fd1b00590827539e06a488ea02d81. All 26 prior audit ledgers matched, with no unauthorized dependencies in the audited targets. [508 checkpoint](STEP3D_508_CHECKPOINT.md) · [declaration ledger](STEP3D_508_AXIOM_AUDIT.tsv) · [final review](STEP3D_FINAL_REVIEW.md). The 508 inventory has been frozen; Step 3D v1.0 consolidation is pending the nonflat regression and direct derivative closure requirements. Main still contains the previously merged Step 3C baseline. [Minimal derivative closure candidate](STEP3D_CLOSURE_SCOPE.md): 526 declarations awaiting verification; 508 remain certified.
 
 ## 1. The scientific question
 
-For complex amplitudes \(\psi_j=A_j e^{i\phi_j}\), amplitude and phase variations carry information that is lost by keeping only their means. For normalized nonnegative weights \(p_j\), define \(\langle a\rangle=\sum_jp_ja_j\) and
+For complex amplitudes $\psi_j=A_j e^{i\phi_j}$, amplitude and phase variations carry information that is lost by keeping only their means. For normalized nonnegative weights $p_j$, define $\langle a\rangle=\sum_jp_ja_j$ and
 
 $$
 \operatorname{Cov}_p(a,b)=\sum_jp_j(a_j-\langle a\rangle)(b_j-\langle b\rangle).
@@ -22,7 +22,7 @@ $$
 Q_{\mu\nu}=\langle \partial_\mu\psi\mid(1-|\psi\rangle\langle\psi|)\partial_\nu\psi\rangle.
 $$
 
-Its real part is positive semidefinite and the projection removes the redundant common phase. On nonzero polar components, with \(p_j=|\psi_j|^2\), \(\alpha_{j\mu}=\partial_\mu\log A_j\), \(\beta_{j\mu}=\partial_\mu\phi_j\),
+Its real part is positive semidefinite and the projection removes the redundant common phase. On nonzero polar components, with $p_j=|\psi_j|^2$, $\alpha_{j\mu}=\partial_\mu\log A_j$, $\beta_{j\mu}=\partial_\mu\phi_j$,
 
 $$
 \operatorname{Re}Q_{\mu\nu}=\sum_jp_j\alpha_{j\mu}\alpha_{j\nu}+\operatorname{Cov}_p(\beta_\mu,\beta_\nu).
@@ -32,7 +32,7 @@ The first term is one quarter of the classical Fisher information on the nonzero
 
 ## 2. Why build classical geometry first?
 
-A proposal for emergent spacetime must eventually produce a smooth nondegenerate Lorentzian metric \(g\), and the geometry built from it must be consistent. We have formally verified the classical dependency chain:
+A proposal for emergent spacetime must eventually produce a smooth nondegenerate Lorentzian metric $g$, and the geometry built from it must be consistent. We have formally verified the classical dependency chain:
 
 $$
 g\longrightarrow\nabla\longrightarrow R(X,Y)Z\longrightarrow\operatorname{Ric},\mathcal R\longrightarrow G.
@@ -44,7 +44,7 @@ $$
 \Gamma^\rho_{\mu\nu}=\tfrac12g^{\rho\sigma}(\partial_\mu g_{\nu\sigma}+\partial_\nu g_{\mu\sigma}-\partial_\sigma g_{\mu\nu}).
 $$
 
-Our curvature convention is \(R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z\). With \(\operatorname{Ric}(Y,Z)=\operatorname{tr}[X\mapsto R(X,Y)Z]\), \(\mathcal R=g^{\mu\nu}R_{\mu\nu}\), the Einstein tensor is
+Our curvature convention is $R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$. With $\operatorname{Ric}(Y,Z)=\operatorname{tr}[X\mapsto R(X,Y)Z]$, $\mathcal R=g^{\mu\nu}R_{\mu\nu}$, the Einstein tensor is
 
 $$
 G_{\mu\nu}=R_{\mu\nu}-\tfrac12g_{\mu\nu}\mathcal R.
@@ -57,7 +57,7 @@ $$
 \boxed{\nabla^\mu G_{\mu\nu}=0}.
 $$
 
-The last identity is verified for the actual intrinsic Einstein tensor representative in arbitrary metric charts and Lorentz-orthonormal frames, on Hausdorff smooth real four-manifolds with the stated metric hypotheses. Full Ricci, scalar and Einstein derivative transport is also verified. These are **geometric identities**, not gravitational field equations; they neither determine \(g\) from information nor establish quantum dynamics or stress-energy sourcing.
+The last identity is verified for the actual intrinsic Einstein tensor representative in arbitrary metric charts and Lorentz-orthonormal frames, on Hausdorff smooth real four-manifolds with the stated metric hypotheses. Full Ricci, scalar and Einstein derivative transport is also verified. These are **geometric identities**, not gravitational field equations; they neither determine $g$ from information nor establish quantum dynamics or stress-energy sourcing.
 
 ## 3. How BBGM will use this foundation
 
@@ -70,9 +70,9 @@ The last identity is verified for the actual intrinsic Einstein tensor represent
 | 4E | Information-to-spacetime bridge | Discharge the metric hypotheses of Step 3D using a nontrivial model |
 | 4F | Experimental falsifiability | Conventional benchmarks and a distinguishable quantitative observable |
 
-For an internal two-torus \(T^2_\tau=\mathbb C/(\mathbb Z+\tau\mathbb Z)\), \(\operatorname{Im}\tau>0\), an ordinary pullback from a positive metric on a fixed torus cannot alone produce nondegenerate four-dimensional Lorentzian geometry: its rank is at most two and it remains positive semidefinite. A separate physically motivated mechanism is necessary.
+For an internal two-torus $T^2_\tau=\mathbb C/(\mathbb Z+\tau\mathbb Z)$, $\operatorname{Im}\tau>0$, an ordinary pullback from a positive metric on a fixed torus cannot alone produce nondegenerate four-dimensional Lorentzian geometry: its rank is at most two and it remains positive semidefinite. A separate physically motivated mechanism is necessary.
 
-For dimensionless angles and a positive internal metric \(H\) with units of length squared, free scalar compactification gives the conditional benchmark
+For dimensionless angles and a positive internal metric $H$ with units of length squared, free scalar compactification gives the conditional benchmark
 
 $$
 -\Delta_Hu_n=\lambda_nu_n,\quad u_n=e^{in^T\theta},\quad

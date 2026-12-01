@@ -16,3 +16,6 @@ Repository-based internal review of the original five gates in [STEP3D_CURVATURE
 - Construct concrete smooth nonflat Lorentzian metric, prove regularity/signature and nonzero curvature and contraction regression using actual constructed inverse and coefficients, not a freely chosen jet. Instantiate conservation in a nonzero Einstein tensor example if possible.
 - Review exact hypotheses, signs, end-to-end scope. Freeze final inventory, require successful push/PR checks including every old ledger, consolidate v1.0 and merge only after gates and applicable owner approval. Check fresh main CI before Step 4A.
 No further broad classical development outside these closure tasks. Geometry is conditional on the supplied metric; emergence and physical dynamics remain open.
+
+## Implementation update
+The representative bridges and slot-linearity proofs have been submitted in Step3DClosure.lean (18 candidate declarations; see STEP3D_CLOSURE_SCOPE.md). They remain uncertified pending CI. The nonflat regression has not yet been formalized.
