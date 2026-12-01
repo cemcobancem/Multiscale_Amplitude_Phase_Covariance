@@ -23,3 +23,6 @@ A negative theorem is admissible research output. If E01/E02 remain open, Paper 
 | E14 | F-inspired bridge | explicit mathematical role; actual F-theory embedding separate unless fully constructed |
 | E15 | Experiment | channel consistency and nonidentifiability test, independently derived prediction or explicit scope reduction |
 See PAPER_I_SCIENTIFIC_CHARTER.md and PAPER_I_EXPERIMENT_PROTOCOL.md.
+
+## E03 status update — 1 December 2026
+Principal classical geometry and conservation verified at 508 declarations. E03 remains conditional on the supplied smooth Lorentz metric and pending original final benchmark/completeness gates in STEP3D_FINAL_REVIEW.md. E01/E02 remain open; the proof does not supply the metric or its physical interpretation. See PAPER_I_MATHEMATICAL_FOUNDATION.md for the reuse contract.

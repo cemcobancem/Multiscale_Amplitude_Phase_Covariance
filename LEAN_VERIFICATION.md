@@ -1,5 +1,9 @@
 # Paper I — Lean verification
 
+## Current checkpoint — 1 December 2026
+
+508 explicit targets (423 theorems, 85 definitions) verified at 8cafe63b142fd1b00590827539e06a488ea02d81. Both [#247](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46719986999) and [#248](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46720001624) passed; 508/508 matching dependencies, 26 historical ledgers passed, no unauthorized reported axioms. [Permanent ledger](STEP3D_508_AXIOM_AUDIT.tsv), [source manifest](STEP3D_508_CHECKPOINT.md), [scope review](STEP3D_FINAL_REVIEW.md). New freeze workflow CI pending. Build: lake update; lake exe cache get; lake build; lake env lean Step3DDerivativeTransport.lean. Historical instructions below apply to their original checkpoints. No final Step 3D release or physical proof yet.
+
 ## Step 3B certified mathematical checkpoint
 
 [Step 3B v1.0](STEP3B_BASELINE_V1.0.md): 179 theorems and 38 definitions passed both corrected runs. Full regression against both prior ledgers; [217-declaration permanent ledger](STEP3B_AXIOM_AUDIT.tsv). Both consolidation runs passed and owner-approved PR #19 was merged into main. See the baseline for fresh main CI.

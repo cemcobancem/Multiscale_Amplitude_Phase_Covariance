@@ -1,18 +1,120 @@
-# Multiscale_Amplitude_Phase_Covariance
-My Thesis on Multiscale Amplitude Phase Covariance
+# Information–Phase Covariance and Effective Spacetime Geometry
 
-## Paper I — verified Step 2 baseline
+**BBGM research programme — Paper I:** Modular phase structures, mathematical constraints and experimental tests (working subtitle).
 
-See [Step 2 v1.0 baseline](STEP2_BASELINE_V1.0.md) and the [174-declaration audit](STEP2_AXIOM_AUDIT.tsv). Both integration workflows passed; the owner-approved baseline has been merged into main via PR #17. See the baseline document for fresh main CI evidence. No claim of physical unification or RH proof is made.
+This repository contains Lean 4 formalization and scientific research records investigating whether information and phase structure can constrain or generate effective spacetime geometry. It is a research programme, not an established quantum gravity theory. We distinguish mathematical theorems, physical hypotheses and experimental evidence.
 
-## Paper I — Step 3A verified coordinate foundations
+## Status — 1 December 2026
 
-The 198-declaration checkpoint passed both corrected Lean workflows. See [Step 3A v1.0 baseline](STEP3A_BASELINE_V1.0.md) and [expanded dependency ledger](STEP3A_AXIOM_AUDIT.tsv). Both consolidation runs passed and owner-approved PR #18 was merged into main. See the baseline for fresh main verification evidence. The Step 2 and Step 3A sources are frozen.
+**Step 3D principal geometric conservation and derivative transport verified: 508 explicit declarations (423 theorems, 85 definitions).** Both [push #247](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46719986999) and [PR #248](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46720001624) passed at source commit 8cafe63b142fd1b00590827539e06a488ea02d81. All 26 prior audit ledgers matched, with no unauthorized dependencies in the audited targets. [508 checkpoint](STEP3D_508_CHECKPOINT.md) · [declaration ledger](STEP3D_508_AXIOM_AUDIT.tsv) · [final review](STEP3D_FINAL_REVIEW.md). The 508 inventory has been frozen; Step 3D v1.0 consolidation is pending the nonflat regression and direct derivative closure requirements. Main still contains the previously merged Step 3C baseline.
 
-## Paper I — Step 3B verified coordinate Levi-Civita foundations
+## 1. The scientific question
 
-The 217-declaration mathematical checkpoint passed both corrected workflows. See [Step 3B v1.0 baseline](STEP3B_BASELINE_V1.0.md) and [permanent dependency ledger](STEP3B_AXIOM_AUDIT.tsv). Both consolidation workflows passed and owner-approved PR #19 was merged into main. See the baseline for fresh main CI evidence. Step 3C was subsequently certified and merged via PR #20.
+For complex amplitudes \(\psi_j=A_j e^{i\phi_j}\), amplitude and phase variations carry information that is lost by keeping only their means. For normalized nonnegative weights \(p_j\), define \(\langle a\rangle=\sum_jp_ja_j\) and
 
-## Paper I — Step 3C verified intrinsic connection
+$$
+\operatorname{Cov}_p(a,b)=\sum_jp_j(a_j-\langle a\rangle)(b_j-\langle b\rangle).
+$$
 
-[Baseline](STEP3C_BASELINE_V1.0.md), [323-declaration ledger](STEP3C_AXIOM_AUDIT.tsv), main verification [46124949894](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46124949894). Step 3D candidate scope is described in [STEP3D_CURVATURE.md](STEP3D_CURVATURE.md).
+For a normalized differentiable state family, the horizontal quantum geometric tensor has the standard form
+
+$$
+Q_{\mu\nu}=\langle \partial_\mu\psi\mid(1-|\psi\rangle\langle\psi|)\partial_\nu\psi\rangle.
+$$
+
+Its real part is positive semidefinite and the projection removes the redundant common phase. On nonzero polar components, with \(p_j=|\psi_j|^2\), \(\alpha_{j\mu}=\partial_\mu\log A_j\), \(\beta_{j\mu}=\partial_\mu\phi_j\),
+
+$$
+\operatorname{Re}Q_{\mu\nu}=\sum_jp_j\alpha_{j\mu}\alpha_{j\nu}+\operatorname{Cov}_p(\beta_\mu,\beta_\nu).
+$$
+
+The first term is one quarter of the classical Fisher information on the nonzero support where logarithmic slopes are defined. The intrinsic formulation is required at component zeros. These are mathematical identities, not evidence of extra physical time directions.
+
+## 2. Why build classical geometry first?
+
+A proposal for emergent spacetime must eventually produce a smooth nondegenerate Lorentzian metric \(g\), and the geometry built from it must be consistent. We have formally verified the classical dependency chain:
+
+$$
+g\longrightarrow\nabla\longrightarrow R(X,Y)Z\longrightarrow\operatorname{Ric},\mathcal R\longrightarrow G.
+$$
+
+The connection is torsion-free and metric-compatible; its coefficients are
+
+$$
+\Gamma^\rho_{\mu\nu}=\tfrac12g^{\rho\sigma}(\partial_\mu g_{\nu\sigma}+\partial_\nu g_{\mu\sigma}-\partial_\sigma g_{\mu\nu}).
+$$
+
+Our curvature convention is \(R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z\). With \(\operatorname{Ric}(Y,Z)=\operatorname{tr}[X\mapsto R(X,Y)Z]\), \(\mathcal R=g^{\mu\nu}R_{\mu\nu}\), the Einstein tensor is
+
+$$
+G_{\mu\nu}=R_{\mu\nu}-\tfrac12g_{\mu\nu}\mathcal R.
+$$
+
+The differential Bianchi identity and its contraction yield
+
+$$
+\nabla^\mu R_{\mu\nu}=\tfrac12\nabla_\nu\mathcal R,\qquad
+\boxed{\nabla^\mu G_{\mu\nu}=0}.
+$$
+
+The last identity is verified for the actual intrinsic Einstein tensor representative in arbitrary metric charts and Lorentz-orthonormal frames, on Hausdorff smooth real four-manifolds with the stated metric hypotheses. Full Ricci, scalar and Einstein derivative transport is also verified. These are **geometric identities**, not gravitational field equations; they neither determine \(g\) from information nor establish quantum dynamics or stress-energy sourcing.
+
+## 3. How BBGM will use this foundation
+
+| Stage | Research task | Output or rejection gate |
+|---|---|---|
+| 4A | Information geometry limitations | PSD and rank obstructions; independently justify additional structures |
+| 4B | Toroidal phase geometry | Distinguish physical time, internal angles, complex modulus and quantum phase |
+| 4C | Modular symmetry and phase eigenmodes | Conditional spectral benchmarks and independent predictions |
+| 4D | Effective time and causality | Operational clock, stable dynamics, independent Lorentz metric or no-go |
+| 4E | Information-to-spacetime bridge | Discharge the metric hypotheses of Step 3D using a nontrivial model |
+| 4F | Experimental falsifiability | Conventional benchmarks and a distinguishable quantitative observable |
+
+For an internal two-torus \(T^2_\tau=\mathbb C/(\mathbb Z+\tau\mathbb Z)\), \(\operatorname{Im}\tau>0\), an ordinary pullback from a positive metric on a fixed torus cannot alone produce nondegenerate four-dimensional Lorentzian geometry: its rank is at most two and it remains positive semidefinite. A separate physically motivated mechanism is necessary.
+
+For dimensionless angles and a positive internal metric \(H\) with units of length squared, free scalar compactification gives the conditional benchmark
+
+$$
+-\Delta_Hu_n=\lambda_nu_n,\quad u_n=e^{in^T\theta},\quad
+\lambda_n=n^TH^{-1}n,\qquad m_n^2=m_0^2+\frac{\hbar^2}{c^2}\lambda_n.
+$$
+
+This is known Kaluza–Klein-type mathematics, not a derivation of observed particle masses. F-theory motivates modular geometry, not a claim of two physical times or a completed F-theory embedding. Novelty requires an independent mathematical result or discriminating physical prediction beyond these baselines.
+
+## 4. Three papers and evidence
+
+Paper I develops mathematical and experimental foundations. Paper II investigates scale dependence and controlled effective limits. Paper III investigates quantum dynamics, matter coupling, time and gravitational consistency after the necessary prerequisites are established.
+
+Published temporal diffraction, interference, neutron gravitational phase and equivalence-principle experiments constrain the programme. They are evidence for their demonstrated standard-physics results, **not direct evidence for BBGM**. Our proposed interferometer protocol remains unexecuted; visibility-only residuals can be equivalent to ordinary dephasing.
+
+## 5. Documentation and reproducibility
+
+| Document | Purpose |
+|---|---|
+| [Scientific mathematical foundation](PAPER_I_MATHEMATICAL_FOUNDATION.md) | Equations, hypotheses, Lean traceability and research use |
+| [Research programme](RESEARCH_PROGRAM.md) | Paper I–III gates |
+| [Scientific charter](PAPER_I_SCIENTIFIC_CHARTER.md) | Toroidal time, modular phase and mass hypotheses |
+| [Final Step 3D review](STEP3D_FINAL_REVIEW.md) | Completeness, nonvacuity and release gates |
+| [Nonflat benchmark](STEP3D_NONFLAT_BENCHMARK.md) | Analytic sign and contraction regression; Lean certification pending |
+| [Lean verification](LEAN_VERIFICATION.md) | Reproduce builds and audits |
+| [Verification ledger](VERIFICATION_LEDGER.md) | Historical evidence |
+| [Assumptions](PHYSICAL_ASSUMPTIONS_LEDGER.md), [emergence obligations](EMERGENCE_PROOF_OBLIGATIONS.md) | Separate formal premises from physical claims |
+| [Evidence register](PAPER_I_EXPERIMENTAL_EVIDENCE.md), [experimental protocol](PAPER_I_EXPERIMENT_PROTOCOL.md) | Published experiments and candidate test |
+| [Novelty and falsifiability](NOVELTY_AND_FALSIFIABILITY.md), [gravity obstacles](QUANTUM_GRAVITY_OBSTACLES.md) | Scientific acceptance |
+
+Lean 4.24.0 and Mathlib v4.24.0 are pinned. Reproduce with:
+
+```sh
+lake update
+lake exe cache get
+lake build
+lake env lean Step3DDerivativeTransport.lean
+```
+
+CI checks the explicit audit inventory, historical dependency ledgers and frozen source hashes. The 508 count is cumulative explicit project audit inventory, not all imported Mathlib declarations or a percentage of physical theory completion.
+
+### Historical baselines
+
+[Step 2 v1.0](STEP2_BASELINE_V1.0.md) (174 declarations, PR #17); [Step 3A](STEP3A_BASELINE_V1.0.md) (198, PR #18); [Step 3B](STEP3B_BASELINE_V1.0.md) (217, PR #19); [Step 3C](STEP3C_BASELINE_V1.0.md) (323, PR #20; [main CI](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46124949894)). [Step 3D history](STEP3D_CURVATURE.md).
+
+No proof of the Riemann Hypothesis, physical unification, black-hole microstate counting or completed quantum gravity theory is claimed.

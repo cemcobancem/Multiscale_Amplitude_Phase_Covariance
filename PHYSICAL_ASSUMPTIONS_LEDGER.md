@@ -20,3 +20,6 @@ Audit every new theorem's explicit and implicit hypotheses, definitions, typecla
 | A11 | Positive internal metric, compactification length and free scalar dynamics | conditional toy input | E12–13; no mass origin claim |
 | A12 | Modular geometry from F-theory | analogy | E14; no physical embedding assumed |
 | A13 | Extra visibility factor and control mapping | phenomenological ansatz | E15; calibration, channel equivalence, independent prediction |
+
+## Step 3D checkpoint update
+A02–A04 are explicit inputs to the 508-declaration classical geometry formalization; they have not been discharged by BBGM. A05 is not promoted to physical conservation by the geometric Bianchi identity. The nonflat analytic witness checks mathematical realizability only; its Lean regression remains open. E01/E02 must be addressed independently before claiming an emergent metric.

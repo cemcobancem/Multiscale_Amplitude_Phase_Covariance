@@ -1,8 +1,8 @@
-# BBGM research programme — revised 2026-11-30
+# BBGM research programme — revised 2026-12-01
 Owner approved the explicit toroidal time, phase-matter/mass, and F-theory-inspired research pillars. Prior governance gates remain mandatory. Paper I is the immediate publication target; no claim of a completed quantum gravity theory.
 
 ## Paper I: Information–Phase Covariance and Effective Spacetime Geometry: Modular Phase Structures, Mathematical Constraints and Experimental Tests (working subtitle)
-Finish Step 3D before Step 4 implementation. Runs 46366479336 and 46366485475 at 085f401ab6c9081312aaa7fb10b0e2c84e6a7237 report success; 444 candidate declarations compiled and CI passed, but the separate 444 checkpoint ledger has not been frozen in this documentation-only revision. Preserve main, all existing Lean sources, workflow checks and historical axiom ledgers.
+Step 3D principal identities and derivative transport verified at 508 declarations (423 theorems, 85 definitions), source 8cafe63b142fd1b00590827539e06a488ea02d81, #247/#248. See [checkpoint](STEP3D_508_CHECKPOINT.md) and [final review](STEP3D_FINAL_REVIEW.md). Complete the nonflat/representative/tensoriality closure gates, final consolidation and fresh main CI before Step 4 implementation. Preserve main and all frozen sources/ledgers until those gates pass. The [scientific foundation](PAPER_I_MATHEMATICAL_FOUNDATION.md) defines how Step 4 will instantiate metric hypotheses without circular reasoning.
 - 4A: PSD pullback and rank obstruction, phase gauge, explicit mathematical witnesses.
 - 4B: internal two-cycle torus, distinguish angles from modulus, define metric and modular basis changes.
 - 4C: construct phase covariance and modular observables; derive exact toy spectral results, compare to known Kaluza–Klein and quantum geometry.

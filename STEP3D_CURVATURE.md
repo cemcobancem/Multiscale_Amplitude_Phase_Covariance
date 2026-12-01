@@ -29,3 +29,6 @@ Commit c62f9878bea200b0e6ee0cf34c4fe7503db839e4 passed push 46180542830 and PR 4
 ## Certified 379 checkpoint and symmetry candidates
 
 Commit be67914eab81fb3f39b2c97800322e27ac6cefe2 passed push 46233116373 and PR 46233120472. All 379 declarations clean, 758 reports per run, exact agreement and all eight previous ledgers matched. Frozen STEP3D_379_AXIOM_AUDIT.tsv; Step3DIntrinsic.lean at 1d5527c0652bd7e47e2b1328b3bdf7e307c420b1. Step3DSymmetry.lean adds 13 theorem candidates and 1 definition (393 total). Actual arbitrary-chart comparison and overlap for smooth intrinsic fields; metric-skew curvature derived by differentiating LC compatibility and using Hessian symmetry; lowered skew and pair exchange plus lowered Bianchi. Await compilation; unrestricted fiber-level overlap, Ricci contraction symmetry, second and contracted Bianchi, conservation and nonflat benchmark remain obligations. No merge.
+
+## Current status — 1 December 2026 (supersedes earlier candidate language)
+508 declarations verified in #247/#248; principal geometric conservation and derivative transport achieved. See [508 checkpoint](STEP3D_508_CHECKPOINT.md), [final review](STEP3D_FINAL_REVIEW.md), and [nonflat regression](STEP3D_NONFLAT_BENCHMARK.md). Original benchmark and final release gates remain in force. No main merge or Step 4 start yet.

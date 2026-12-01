@@ -15,3 +15,6 @@ Inspired by Jonathan Oppenheim, “Has AI come for quantum gravity?” (26 Nov 2
 | Q11 | Emergence of Lorentzian signature | I–II | open; positive metric obstruction and independent mechanism |
 | Q12 | Empirical discrimination | II–III | open; quantitative uncertainty and falsification criterion |
 For each entry mark solved only with exact proof/evidence, otherwise conditional, sidestepped (explain scope), assumed, open or not applicable (justify). Require independent adversarial review; no AI reviewer consensus is certification.
+
+## Q05 checkpoint update
+Classical chart covariance of actual curvature, Ricci, scalar and Einstein derivatives and geometric conservation is verified at 508 declarations. Full physical action/observable symmetry and quantum diffeomorphism invariance are not established. Q06 classical limit and all quantum dynamics, time, entropy and UV obligations remain open.
