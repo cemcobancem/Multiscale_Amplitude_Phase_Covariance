@@ -60,6 +60,7 @@ jobs:
           test "$(git hash-object Step3DBianchiIntrinsic.lean)" = 4ae548558d1f63f59ebab784d09442946c9174b8
           test "$(git hash-object Step3DBianchiTensor.lean)" = 352f71ab5a37314060e2eae8b6f66446487286e3
           test "$(git hash-object Step3DLoweredDerivative.lean)" = 7f2e86f24e5755b530ea55ee095bd3fce37020d8
+          test "$(git hash-object Step3DContractionAlgebra.lean)" = e68d80e36c6d5724856743bd2592b01e88e2fedf
           lake env lean Covariance.lean | tee axiom-audit.log
           lake env lean Step3A.lean | tee -a axiom-audit.log
           lake env lean Step3B.lean | tee -a axiom-audit.log
@@ -86,18 +87,19 @@ jobs:
           lake env lean Step3DBianchiTensor.lean | tee -a axiom-audit.log
           lake env lean Step3DLoweredDerivative.lean | tee -a axiom-audit.log
           lake env lean Step3DContractionAlgebra.lean | tee -a axiom-audit.log
+          lake env lean Step3DRicciDerivative.lean | tee -a axiom-audit.log
           python3 - <<'PY'
           import re
           from pathlib import Path
-          source = Path("Covariance.lean").read_text() + "\n" + Path("Step3A.lean").read_text() + "\n" + Path("Step3B.lean").read_text() + "\n" + Path("Step3C.lean").read_text() + "\n" + Path("Step3CAtlas.lean").read_text() + "\n" + Path("Step3CManifold.lean").read_text() + "\n" + Path("Step3CSmooth.lean").read_text() + "\n" + Path("Step3CIntrinsic.lean").read_text() + "\n" + Path("Step3CLeviCivita.lean").read_text() + "\n" + Path("Step3D.lean").read_text() + "\n" + Path("Step3DBianchi.lean").read_text() + "\n" + Path("Step3DTensor.lean").read_text() + "\n" + Path("Step3DIntrinsic.lean").read_text() + "\n" + Path("Step3DSymmetry.lean").read_text() + "\n" + Path("Step3DRicci.lean").read_text() + "\n" + Path("Step3DRicciIntrinsic.lean").read_text() + "\n" + Path("Step3DRicciAtlas.lean").read_text() + "\n" + Path("Step3DScalar.lean").read_text() + "\n" + Path("Step3DScalarAtlas.lean").read_text() + "\n" + Path("Step3DRealization.lean").read_text() + "\n" + Path("Step3DDifferentialBianchi.lean").read_text() + "\n" + Path("Step3DBianchiMetric.lean").read_text() + "\n" + Path("Step3DBianchiIntrinsic.lean").read_text() + "\n" + Path("Step3DBianchiTensor.lean").read_text() + "\n" + Path("Step3DLoweredDerivative.lean").read_text() + "\n" + Path("Step3DContractionAlgebra.lean").read_text()
+          source = Path("Covariance.lean").read_text() + "\n" + Path("Step3A.lean").read_text() + "\n" + Path("Step3B.lean").read_text() + "\n" + Path("Step3C.lean").read_text() + "\n" + Path("Step3CAtlas.lean").read_text() + "\n" + Path("Step3CManifold.lean").read_text() + "\n" + Path("Step3CSmooth.lean").read_text() + "\n" + Path("Step3CIntrinsic.lean").read_text() + "\n" + Path("Step3CLeviCivita.lean").read_text() + "\n" + Path("Step3D.lean").read_text() + "\n" + Path("Step3DBianchi.lean").read_text() + "\n" + Path("Step3DTensor.lean").read_text() + "\n" + Path("Step3DIntrinsic.lean").read_text() + "\n" + Path("Step3DSymmetry.lean").read_text() + "\n" + Path("Step3DRicci.lean").read_text() + "\n" + Path("Step3DRicciIntrinsic.lean").read_text() + "\n" + Path("Step3DRicciAtlas.lean").read_text() + "\n" + Path("Step3DScalar.lean").read_text() + "\n" + Path("Step3DScalarAtlas.lean").read_text() + "\n" + Path("Step3DRealization.lean").read_text() + "\n" + Path("Step3DDifferentialBianchi.lean").read_text() + "\n" + Path("Step3DBianchiMetric.lean").read_text() + "\n" + Path("Step3DBianchiIntrinsic.lean").read_text() + "\n" + Path("Step3DBianchiTensor.lean").read_text() + "\n" + Path("Step3DLoweredDerivative.lean").read_text() + "\n" + Path("Step3DContractionAlgebra.lean").read_text() + "\n" + Path("Step3DRicciDerivative.lean").read_text()
           out = Path("axiom-audit.log").read_text()
           names = re.findall(r"^#print axioms (MicroMacro\.\w+)$", source, re.M)
           theorems = re.findall(r"^theorem (\w+)", source, re.M)
           definitions = re.findall(r"^(?:noncomputable )?def (\w+)", source, re.M)
           declarations = theorems + definitions
-          assert len(theorems) == 395
-          assert len(definitions) == 77
-          assert len(declarations) == 472
+          assert len(theorems) == 400
+          assert len(definitions) == 78
+          assert len(declarations) == 478
           assert len(names) == len(declarations)
           assert len(set(names)) == len(names)
           assert {x.split(".")[-1] for x in names} == set(declarations)
@@ -361,6 +363,17 @@ jobs:
               for report in reports:
                   assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
           print("Step 3D 467-declaration checkpoint ledger matched")
+          with Path("STEP3D_472_AXIOM_AUDIT.tsv").open() as f:
+              contraction_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(contraction_checkpoint) == 472
+          assert len({r[0] for r in contraction_checkpoint}) == 472
+          assert {r[0] for r in contraction_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean","Step3DLoweredDerivative.lean","Step3DContractionAlgebra.lean"]), re.M))
+          for name, kind, module, push, pr in contraction_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 472-declaration checkpoint ledger matched")
           assert "sorryAx" not in out
           print("Axiom audit passed for all", len(theorems), "theorems and", len(definitions), "definitions")
           PY
