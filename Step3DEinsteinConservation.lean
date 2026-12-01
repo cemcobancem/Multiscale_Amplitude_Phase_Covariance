@@ -107,8 +107,28 @@ theorem chart_einstein_covariant_partial_product
     fderiv ℝ (fun y => chartLocalRicci C y u v) x a -
       chartLocalRicci C x (C x a u) v - chartLocalRicci C x u (C x a v) -
       (1 / 2 : ℝ) * B x u v * fderiv ℝ S x a
-  rw [fderiv_fun_sub hR (hhalf.mul hS), fderiv_fun_mul hhalf hS,
-    fderiv_fun_mul (differentiableAt_const (1 / 2 : ℝ)) hBuv, hz]
+  -- Give the pointwise product its explicit lambda type before
+  -- applying the differentiation lemmas. This avoids rewrite matching
+  -- against the definitionally equal function-space multiplication.
+  have hP : DifferentiableAt ℝ (fun y => (1 / 2 : ℝ) * B y u v * S y) x :=
+    hhalf.mul hS
+  have hsub :
+      fderiv ℝ (fun y => chartLocalRicci C y u v -
+        (1 / 2 : ℝ) * B y u v * S y) x =
+        fderiv ℝ (fun y => chartLocalRicci C y u v) x -
+          fderiv ℝ (fun y => (1 / 2 : ℝ) * B y u v * S y) x :=
+    fderiv_fun_sub hR hP
+  have hmul :
+      fderiv ℝ (fun y => (1 / 2 : ℝ) * B y u v * S y) x =
+        ((1 / 2 : ℝ) * B x u v) • fderiv ℝ S x +
+          S x • fderiv ℝ (fun y => (1 / 2 : ℝ) * B y u v) x :=
+    fderiv_fun_mul hhalf hS
+  have hhalfder :
+      fderiv ℝ (fun y => (1 / 2 : ℝ) * B y u v) x =
+        (1 / 2 : ℝ) • fderiv ℝ (fun y => B y u v) x +
+          B x u v • fderiv ℝ (fun _ : E4 => (1 / 2 : ℝ)) x :=
+    fderiv_fun_mul (differentiableAt_const (1 / 2 : ℝ)) hBuv
+  rw [hsub, hmul, hhalfder, hz]
   simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
     ContinuousLinearMap.smul_apply, ContinuousLinearMap.zero_apply, smul_eq_mul,
     mul_zero, add_zero]
