@@ -24,8 +24,7 @@ theorem chart_ricci_partial_add_direction (C : Coeff4) (x a u v q : E4) (hC : Co
   rw [← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [chart_curvature_partial_add_direction C x a (Pi.single i (1 : ℝ)) u v q h2]
-  rfl
+  rw [chart_curvature_partial_add_direction C x a (Pi.single i (1 : ℝ)) u v q h2] <;> rfl
 
 theorem chart_ricci_partial_smul_direction (C : Coeff4) (x a u v : E4) (k : ℝ)
     (hC : ContDiffAt ℝ ∞ C x) :
@@ -39,8 +38,7 @@ theorem chart_ricci_partial_smul_direction (C : Coeff4) (x a u v : E4) (k : ℝ)
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [chart_curvature_partial_smul_direction C x a (Pi.single i (1 : ℝ)) u v k h2]
-  rfl
+  rw [chart_curvature_partial_smul_direction C x a (Pi.single i (1 : ℝ)) u v k h2] <;> rfl
 
 theorem chart_ricci_partial_add_left (C : Coeff4) (x a u v q : E4) (hC : ContDiffAt ℝ ∞ C x) :
     chartRicciCovariantPartial C x a (u + q) v =
@@ -52,8 +50,7 @@ theorem chart_ricci_partial_add_left (C : Coeff4) (x a u v q : E4) (hC : ContDif
   rw [← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [chart_curvature_partial_add_middle C x a (Pi.single i (1 : ℝ)) u v q h2]
-  rfl
+  rw [chart_curvature_partial_add_middle C x a (Pi.single i (1 : ℝ)) u v q h2] <;> rfl
 
 theorem chart_ricci_partial_smul_left (C : Coeff4) (x a u v : E4) (k : ℝ)
     (hC : ContDiffAt ℝ ∞ C x) :
@@ -67,8 +64,7 @@ theorem chart_ricci_partial_smul_left (C : Coeff4) (x a u v : E4) (k : ℝ)
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [chart_curvature_partial_smul_middle C x a (Pi.single i (1 : ℝ)) u v k h2]
-  rfl
+  rw [chart_curvature_partial_smul_middle C x a (Pi.single i (1 : ℝ)) u v k h2] <;> rfl
 
 theorem chart_ricci_partial_add_right (C : Coeff4) (x a u v q : E4) (hC : ContDiffAt ℝ ∞ C x) :
     chartRicciCovariantPartial C x a u (v + q) =
@@ -80,8 +76,7 @@ theorem chart_ricci_partial_add_right (C : Coeff4) (x a u v q : E4) (hC : ContDi
   rw [← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [chart_curvature_partial_add_right C x a (Pi.single i (1 : ℝ)) u v q h2]
-  rfl
+  rw [chart_curvature_partial_add_right C x a (Pi.single i (1 : ℝ)) u v q h2] <;> rfl
 
 theorem chart_ricci_partial_smul_right (C : Coeff4) (x a u v : E4) (k : ℝ)
     (hC : ContDiffAt ℝ ∞ C x) :
@@ -95,8 +90,7 @@ theorem chart_ricci_partial_smul_right (C : Coeff4) (x a u v : E4) (k : ℝ)
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [chart_curvature_partial_smul_right C x a (Pi.single i (1 : ℝ)) u v k h2]
-  rfl
+  rw [chart_curvature_partial_smul_right C x a (Pi.single i (1 : ℝ)) u v k h2] <;> rfl
 
 theorem chart_einstein_partial_add_direction
     (g : E4 → Fin 4 → Fin 4 → ℝ) (C : Coeff4) (x a u v q : E4)
