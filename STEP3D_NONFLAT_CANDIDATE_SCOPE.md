@@ -1,0 +1,2 @@
+# Nonflat benchmark candidate
+19 new declarations (16 theorems, 3 definitions); 545 candidate audit targets. Actual warped metric, explicit Lorentz frame, smoothness, actual matrix inverse, metric partials, constructed Christoffel and origin derivatives, Riemann/Ricci/scalar/Einstein regression and actual chart Einstein divergence. All candidate proofs pending CI. Existing 526 declarations preserved. No new axiom, no physical emergence or vacuum field-equation claim. Final audit and consolidation only after certification.

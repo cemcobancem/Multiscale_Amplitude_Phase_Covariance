@@ -19,3 +19,6 @@ No further broad classical development outside these closure tasks. Geometry is 
 
 ## Implementation update
 The representative bridges and slot-linearity proofs have been submitted in Step3DClosure.lean (18 candidate declarations; see STEP3D_CLOSURE_SCOPE.md). They remain uncertified pending CI. The nonflat regression has not yet been formalized.
+
+## Latest closure update
+526 declarations passed #253/#254/#256; all 27 prior ledgers passed. Direct representative bridges and slot-linearity theorems are verified; see STEP3D_526_CHECKPOINT.md. The nonflat benchmark has now been submitted as a candidate in Step3DNonflatBenchmark.lean. Final release remains gated by successful verification and review.

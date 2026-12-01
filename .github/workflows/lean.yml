@@ -99,18 +99,19 @@ jobs:
           lake env lean Step3DEinsteinConservation.lean | tee -a axiom-audit.log
           lake env lean Step3DDerivativeTransport.lean | tee -a axiom-audit.log
           lake env lean Step3DClosure.lean | tee -a axiom-audit.log
+          lake env lean Step3DNonflatBenchmark.lean | tee -a axiom-audit.log
           python3 - <<'PY'
           import re
           from pathlib import Path
-          source = Path("Covariance.lean").read_text() + "\n" + Path("Step3A.lean").read_text() + "\n" + Path("Step3B.lean").read_text() + "\n" + Path("Step3C.lean").read_text() + "\n" + Path("Step3CAtlas.lean").read_text() + "\n" + Path("Step3CManifold.lean").read_text() + "\n" + Path("Step3CSmooth.lean").read_text() + "\n" + Path("Step3CIntrinsic.lean").read_text() + "\n" + Path("Step3CLeviCivita.lean").read_text() + "\n" + Path("Step3D.lean").read_text() + "\n" + Path("Step3DBianchi.lean").read_text() + "\n" + Path("Step3DTensor.lean").read_text() + "\n" + Path("Step3DIntrinsic.lean").read_text() + "\n" + Path("Step3DSymmetry.lean").read_text() + "\n" + Path("Step3DRicci.lean").read_text() + "\n" + Path("Step3DRicciIntrinsic.lean").read_text() + "\n" + Path("Step3DRicciAtlas.lean").read_text() + "\n" + Path("Step3DScalar.lean").read_text() + "\n" + Path("Step3DScalarAtlas.lean").read_text() + "\n" + Path("Step3DRealization.lean").read_text() + "\n" + Path("Step3DDifferentialBianchi.lean").read_text() + "\n" + Path("Step3DBianchiMetric.lean").read_text() + "\n" + Path("Step3DBianchiIntrinsic.lean").read_text() + "\n" + Path("Step3DBianchiTensor.lean").read_text() + "\n" + Path("Step3DLoweredDerivative.lean").read_text() + "\n" + Path("Step3DContractionAlgebra.lean").read_text() + "\n" + Path("Step3DRicciDerivative.lean").read_text() + "\n" + Path("Step3DScalarDerivative.lean").read_text() + "\n" + Path("Step3DContractedBianchi.lean").read_text() + "\n" + Path("Step3DEinsteinConservation.lean").read_text() + "\n" + Path("Step3DDerivativeTransport.lean").read_text() + "\n" + Path("Step3DClosure.lean").read_text()
+          source = Path("Covariance.lean").read_text() + "\n" + Path("Step3A.lean").read_text() + "\n" + Path("Step3B.lean").read_text() + "\n" + Path("Step3C.lean").read_text() + "\n" + Path("Step3CAtlas.lean").read_text() + "\n" + Path("Step3CManifold.lean").read_text() + "\n" + Path("Step3CSmooth.lean").read_text() + "\n" + Path("Step3CIntrinsic.lean").read_text() + "\n" + Path("Step3CLeviCivita.lean").read_text() + "\n" + Path("Step3D.lean").read_text() + "\n" + Path("Step3DBianchi.lean").read_text() + "\n" + Path("Step3DTensor.lean").read_text() + "\n" + Path("Step3DIntrinsic.lean").read_text() + "\n" + Path("Step3DSymmetry.lean").read_text() + "\n" + Path("Step3DRicci.lean").read_text() + "\n" + Path("Step3DRicciIntrinsic.lean").read_text() + "\n" + Path("Step3DRicciAtlas.lean").read_text() + "\n" + Path("Step3DScalar.lean").read_text() + "\n" + Path("Step3DScalarAtlas.lean").read_text() + "\n" + Path("Step3DRealization.lean").read_text() + "\n" + Path("Step3DDifferentialBianchi.lean").read_text() + "\n" + Path("Step3DBianchiMetric.lean").read_text() + "\n" + Path("Step3DBianchiIntrinsic.lean").read_text() + "\n" + Path("Step3DBianchiTensor.lean").read_text() + "\n" + Path("Step3DLoweredDerivative.lean").read_text() + "\n" + Path("Step3DContractionAlgebra.lean").read_text() + "\n" + Path("Step3DRicciDerivative.lean").read_text() + "\n" + Path("Step3DScalarDerivative.lean").read_text() + "\n" + Path("Step3DContractedBianchi.lean").read_text() + "\n" + Path("Step3DEinsteinConservation.lean").read_text() + "\n" + Path("Step3DDerivativeTransport.lean").read_text() + "\n" + Path("Step3DClosure.lean").read_text() + "\n" + Path("Step3DNonflatBenchmark.lean").read_text()
           out = Path("axiom-audit.log").read_text()
           names = re.findall(r"^#print axioms (MicroMacro\.\w+)$", source, re.M)
           theorems = re.findall(r"^theorem (\w+)", source, re.M)
           definitions = re.findall(r"^(?:noncomputable )?def (\w+)", source, re.M)
           declarations = theorems + definitions
-          assert len(theorems) == 439
-          assert len(definitions) == 87
-          assert len(declarations) == 526
+          assert len(theorems) == 455
+          assert len(definitions) == 90
+          assert len(declarations) == 545
           assert len(names) == len(declarations)
           assert len(set(names)) == len(names)
           assert {x.split(".")[-1] for x in names} == set(declarations)
