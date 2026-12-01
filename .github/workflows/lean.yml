@@ -66,6 +66,7 @@ jobs:
           test "$(git hash-object Step3DContractedBianchi.lean)" = 7455ce427a5c8367e0448485e04cdf61a7c5f2ac
           test "$(git hash-object Step3DEinsteinConservation.lean)" = 82d9d6ba9a16bee0f6d648ddbd1c6bdbf004847a
           test "$(git hash-object Step3DDerivativeTransport.lean)" = 975480071e46adddc46ae9f3b15499130dd78783
+          test "$(git hash-object Step3DClosure.lean)" = c04e19c9d98bc5477002b2d80a9043d8a47cf5fc
           lake env lean Covariance.lean | tee axiom-audit.log
           lake env lean Step3A.lean | tee -a axiom-audit.log
           lake env lean Step3B.lean | tee -a axiom-audit.log
@@ -439,6 +440,17 @@ jobs:
               for report in reports:
                   assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
           print("Step 3D 508-declaration checkpoint ledger matched")
+          with Path("STEP3D_526_AXIOM_AUDIT.tsv").open() as f:
+              closure_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(closure_checkpoint) == 526
+          assert len({r[0] for r in closure_checkpoint}) == 526
+          assert {r[0] for r in closure_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean","Step3DLoweredDerivative.lean","Step3DContractionAlgebra.lean","Step3DRicciDerivative.lean","Step3DScalarDerivative.lean","Step3DContractedBianchi.lean","Step3DEinsteinConservation.lean","Step3DDerivativeTransport.lean","Step3DClosure.lean"]), re.M))
+          for name, kind, module, push, pr in closure_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 526-declaration checkpoint ledger matched")
           assert "sorryAx" not in out
           print("Axiom audit passed for all", len(theorems), "theorems and", len(definitions), "definitions")
           PY
