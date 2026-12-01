@@ -186,7 +186,8 @@ theorem chart_lowered_partial_symmetries_open (B : MetricCoord4) (C : Coeff4)
     filter_upwards [ho.mem_nhds hx] with y hy
     intro U V W T
     have hnear : ∀ᶠ z in 𝓝 y, chartLCAt (fun z u v => B z u v) z (fun u v => C z u v) :=
-      (ho.mem_nhds hy).mono (fun z hz => hc z hz)
+      Filter.Eventually.mono (show ∀ᶠ z in 𝓝 y, z ∈ s from ho.mem_nhds hy)
+        (fun z hz => hc z hz)
     have H := chart_local_metric_curvature_skew B C y U V W T
       ((hB y hy).of_le (inferInstance : ENat.LEInfty (2 : WithTop ℕ∞)).out)
       ((hC y hy).differentiableAt (by simp)) (hc y hy) hnear
