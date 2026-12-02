@@ -1,7 +1,7 @@
 name: Lean proof check
 on:
   push:
-    branches: [paper-i-lean-verification, main, paper-i-intrinsic-local, paper-i-local-conservation, paper-i-step2-projective-geometry, paper-i-step2-projective-charts, paper-i-step2-zero-safe-atlas, paper-i-step2-manifold-polar, paper-i-step2-global-tensor, paper-i-step2-tangent-field, paper-i-step2-consolidation-v1.0, paper-i-step3-lorentzian-foundations, paper-i-step3b-connection-uniqueness, paper-i-step3c-chart-compatibility, paper-i-step3d-curvature]
+    branches: [paper-i-lean-verification, main, paper-i-intrinsic-local, paper-i-local-conservation, paper-i-step2-projective-geometry, paper-i-step2-projective-charts, paper-i-step2-zero-safe-atlas, paper-i-step2-manifold-polar, paper-i-step2-global-tensor, paper-i-step2-tangent-field, paper-i-step2-consolidation-v1.0, paper-i-step3-lorentzian-foundations, paper-i-step3b-connection-uniqueness, paper-i-step3c-chart-compatibility, paper-i-step3d-curvature, paper-i-step4a-information-obstruction]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -491,6 +491,42 @@ jobs:
           assert "sorryAx" not in out
           print("Axiom audit passed for all", len(theorems), "theorems and", len(definitions), "definitions")
           PY
+      - name: Verify Step 4A candidate and audit every new declaration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object STEP3D_545_AXIOM_AUDIT.tsv)" = 4fe05364ec49852d75745d53e9a89772329b990e
+          lake env lean Step4A.lean | tee step4a-axiom-audit.log
+          python3 - <<'PY'
+          import re, csv
+          from pathlib import Path
+          source = Path("Step4A.lean").read_text()
+          out = Path("step4a-axiom-audit.log").read_text()
+          names = {"MicroMacro." + n: k for k, n in re.findall(r"^(theorem|def) (\w+)", source, re.M)}
+          printed = re.findall(r"^#print axioms (MicroMacro\.\w+)$", source, re.M)
+          assert len(names) == 14 == len(printed) == len(set(printed))
+          assert set(names) == set(printed)
+          assert sum(k == "theorem" for k in names.values()) == 12
+          assert sum(k == "def" for k in names.values()) == 2
+          assert not re.search(r"\b(sorry|admit|axiom|unsafe)\b", source)
+          assert "sorryAx" not in out
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          reports = {}
+          for name in names:
+              matches = re.findall(r"'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", out)
+              empty = "'" + name + "' does not depend on any axioms" in out
+              assert bool(matches) != empty, name
+              deps = {x.strip() for x in matches[0].split(",") if x.strip()} if matches else set()
+              assert deps <= allowed, (name, deps)
+              assert all({x.strip() for x in m.split(",") if x.strip()} == deps for m in matches)
+              reports[name] = ";".join(sorted(deps))
+          with Path("step4a-axiom-audit.tsv").open("w") as f:
+              w = csv.writer(f, delimiter="\t", lineterminator="\n")
+              w.writerow(["declaration", "kind", "module", "axioms"])
+              for name, kind in names.items():
+                  w.writerow([name, kind, "Step4A.lean", reports[name]])
+          print("Step 4A candidate audit passed:", len(names), "new declarations; 545 prior targets checked separately")
+          PY
       - name: Record toolchain
         run: |
           lean --version | tee lean-version.log
@@ -501,6 +537,8 @@ jobs:
           name: proof-verification
           path: |
             axiom-audit.log
+            step4a-axiom-audit.log
+            step4a-axiom-audit.tsv
             lean-version.log
             lake-version.log
             lake-manifest.json
