@@ -25,8 +25,12 @@ theorem benchmark_warp_positive (x : E4) : 0 < benchmarkWarp x := by
 
 theorem benchmark_metric_symmetric (x : E4) (i j : Fin 4) :
     benchmarkMetric x i j = benchmarkMetric x j i := by
-  simp only [benchmarkMetric]
-  rw [and_comm (a := i = 3), minkowski_symmetric]
+  by_cases h : i = 3 ∧ j = 3
+  · have h' : j = 3 ∧ i = 3 := ⟨h.2, h.1⟩
+    simp only [benchmarkMetric, if_pos h, if_pos h']
+  · have h' : ¬ (j = 3 ∧ i = 3) := fun q => h ⟨q.2, q.1⟩
+    simp only [benchmarkMetric, if_neg h, if_neg h']
+    exact minkowski_symmetric i j
 
 theorem benchmark_metric_regular (x : E4) (i j : Fin 4) :
     ContDiffAt ℝ ∞ (fun y => benchmarkMetric y i j) x := by
@@ -80,19 +84,20 @@ theorem benchmark_inverse_eval (x : E4) (i j : Fin 4) :
   have H := chart_constructed_inverse_at benchmarkMetric x
     (benchmark_metric_signature x) i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [benchmarkMetric, minkowskiMetric, Fin.sum_univ_succ] at H ⊢ <;>
+    simp (disch := decide) [benchmarkMetric, minkowskiMetric, Fin.sum_univ_succ,
+      Fin.ext_iff] at H ⊢ <;>
     first
     | exact H
     | linarith only [H]
-    | apply (eq_div_iff hf).2
-      exact H
     | exact (mul_eq_zero.mp H).resolve_right hf
     | apply (eq_div_iff hf).2
       simpa using H
+    | field_simp [hf]
+      <;> linarith only [H]
 
 theorem benchmark_warp_hasFDerivAt (x : E4) :
     HasFDerivAt benchmarkWarp ((2 * x 1) • P1) x := by
-  have hp : HasFDerivAt (fun y : E4 => y 1) P1 x := P1.hasFDerivAt
+  have hp : HasFDerivAt (fun y : E4 => y 1) P1 x := (P1).hasFDerivAt
   have H := (hasFDerivAt_const (1 : ℝ) x).add (hp.mul hp)
   convert H using 1
   · funext y
@@ -117,11 +122,13 @@ theorem benchmark_metric_partial (x : E4) (k i j : Fin 4) :
     rcases h with ⟨hi,hj⟩
     subst i
     subst j
-    fin_cases k <;> norm_num [ContinuousLinearMap.add_apply,
-      ContinuousLinearMap.smul_apply, smul_eq_mul, Pi.single_apply] <;> ring
-  · have hd : HasFDerivAt (fun y => benchmarkMetric y i j) 0 x := by
-      simpa only [benchmarkMetric, if_neg h] using
-        (hasFDerivAt_const (minkowskiMetric i j) x)
+    fin_cases k <;> simp (disch := decide) [ContinuousLinearMap.add_apply,
+      ContinuousLinearMap.smul_apply, smul_eq_mul, Pi.single_apply, Fin.ext_iff] <;> ring
+  · have hd : HasFDerivAt (fun y : E4 => benchmarkMetric y i j)
+        (0 : E4 →L[ℝ] ℝ) x := by
+      have hc : HasFDerivAt (fun _ : E4 => minkowskiMetric i j)
+          (0 : E4 →L[ℝ] ℝ) x := hasFDerivAt_const (minkowskiMetric i j) x
+      simpa only [benchmarkMetric, if_neg h] using hc
     unfold metricPartial
     rw [hd.fderiv]
     simp [h]
@@ -136,10 +143,10 @@ theorem benchmark_christoffel_eval (x : E4) (i j k : Fin 4) :
       else 0 := by
   have hf := ne_of_gt (benchmark_warp_positive x)
   fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    norm_num [metricChristoffel, christoffelFromJet, christoffelFirst,
+    simp (disch := decide) [metricChristoffel, christoffelFromJet, christoffelFirst,
       benchmark_inverse_eval, benchmark_metric_partial, minkowskiMetric,
-      Fin.sum_univ_succ] <;>
-    field_simp <;> ring
+      Fin.sum_univ_succ, Fin.ext_iff] <;>
+    field_simp [hf] <;> ring
 
 theorem benchmark_christoffel_origin (i j k : Fin 4) :
     metricChristoffel benchmarkMetric (coordinateMetricInverse benchmarkMetric)
@@ -157,11 +164,16 @@ theorem benchmark_connection_partial_origin (a i j k : Fin 4) :
       else if a = 1 ∧ ((i = 1 ∧ j = 3) ∨ (i = 3 ∧ j = 1)) ∧ k = 3 then 2
       else 0 := by
   let x : E4 := 0
-  have hp : HasFDerivAt (fun y : E4 => y 1) P1 x := P1.hasFDerivAt
+  have hp : HasFDerivAt (fun y : E4 => y 1) P1 x := (P1).hasFDerivAt
   have hw := benchmark_warp_hasFDerivAt x
-  have hn := ((hasFDerivAt_const (-2 : ℝ) x).mul hw).mul hp
-  have hd := ((hasFDerivAt_const (2 : ℝ) x).mul hp).div hw
-    (ne_of_gt (benchmark_warp_positive x))
+  have hm2 : HasFDerivAt (fun _ : E4 => (-2 : ℝ)) (0 : E4 →L[ℝ] ℝ) x :=
+    hasFDerivAt_const (-2 : ℝ) x
+  have hp2 : HasFDerivAt (fun _ : E4 => (2 : ℝ)) (0 : E4 →L[ℝ] ℝ) x :=
+    hasFDerivAt_const (2 : ℝ) x
+  have hn := (hm2.fun_mul hw).fun_mul hp
+  have hinv : DifferentiableAt ℝ (fun y : E4 => (benchmarkWarp y)⁻¹) x :=
+    hw.differentiableAt.fun_inv (ne_of_gt (benchmark_warp_positive x))
+  have hd := (hp2.fun_mul hp).fun_mul hinv.hasFDerivAt
   have hneg : fderiv ℝ (fun y : E4 => -2 * benchmarkWarp y * y 1) x =
       (-2 : ℝ) • P1 := by
     rw [hn.fderiv]
@@ -170,9 +182,10 @@ theorem benchmark_connection_partial_origin (a i j k : Fin 4) :
       ContinuousLinearMap.smul_apply, smul_eq_mul]
   have hpos : fderiv ℝ (fun y : E4 => 2 * y 1 / benchmarkWarp y) x =
       (2 : ℝ) • P1 := by
+    simp only [div_eq_mul_inv]
     rw [hd.fderiv]
     ext v
-    simp [x, benchmarkWarp, ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
+    simp [x, benchmarkWarp, ContinuousLinearMap.add_apply,
       ContinuousLinearMap.smul_apply, smul_eq_mul]
   unfold curvatureConnectionPartial
   simp_rw [benchmark_christoffel_eval]
@@ -180,13 +193,13 @@ theorem benchmark_connection_partial_origin (a i j k : Fin 4) :
   by_cases h1 : i = 3 ∧ j = 3 ∧ k = 1
   · simp only [if_pos h1]
     rw [hneg]
-    fin_cases a <;> norm_num [h1, ContinuousLinearMap.smul_apply, Pi.single_apply,
-      smul_eq_mul]
+    fin_cases a <;> simp (disch := decide) [h1, ContinuousLinearMap.smul_apply,
+      Pi.single_apply, smul_eq_mul, Fin.ext_iff]
   · by_cases h2 : ((i = 1 ∧ j = 3) ∨ (i = 3 ∧ j = 1)) ∧ k = 3
     · simp only [if_neg h1, if_pos h2]
       rw [hpos]
-      fin_cases a <;> norm_num [h1, h2, ContinuousLinearMap.smul_apply,
-        Pi.single_apply, smul_eq_mul]
+      fin_cases a <;> simp (disch := decide) [h1, h2, ContinuousLinearMap.smul_apply,
+        Pi.single_apply, smul_eq_mul, Fin.ext_iff]
     · simp only [if_neg h1, if_neg h2]
       have hz : fderiv ℝ (fun _ : E4 => (0 : ℝ)) x = 0 :=
         (hasFDerivAt_const (0 : ℝ) x).fderiv
@@ -197,31 +210,33 @@ theorem benchmark_riemann_nonzero :
     coordinateRiemann
       (metricChristoffel benchmarkMetric (coordinateMetricInverse benchmarkMetric))
       (0 : E4) 1 3 3 1 = -2 := by
-  norm_num [coordinateRiemann, benchmark_connection_partial_origin,
-    benchmark_christoffel_origin]
+  simp (disch := decide) [coordinateRiemann, benchmark_connection_partial_origin,
+    benchmark_christoffel_origin, Fin.ext_iff]
 
 theorem benchmark_ricci_origin (i j : Fin 4) :
     coordinateRicci
       (metricChristoffel benchmarkMetric (coordinateMetricInverse benchmarkMetric))
       (0 : E4) i j = if i = j ∧ (i = 1 ∨ i = 3) then -2 else 0 := by
   fin_cases i <;> fin_cases j <;>
-    norm_num [coordinateRicci, coordinateRiemann, benchmark_connection_partial_origin,
-      benchmark_christoffel_origin, Fin.sum_univ_succ]
+    simp (disch := decide) [coordinateRicci, coordinateRiemann,
+      benchmark_connection_partial_origin, benchmark_christoffel_origin,
+      Fin.sum_univ_succ, Fin.ext_iff] <;> norm_num
 
 theorem benchmark_scalar_origin :
     coordinateScalarCurvature (coordinateMetricInverse benchmarkMetric (0 : E4))
       (metricChristoffel benchmarkMetric (coordinateMetricInverse benchmarkMetric))
       (0 : E4) = -4 := by
-  norm_num [coordinateScalarCurvature, benchmark_inverse_eval, benchmark_ricci_origin,
-    benchmarkWarp, minkowskiMetric, Fin.sum_univ_succ]
+  simp (disch := decide) [coordinateScalarCurvature, benchmark_inverse_eval,
+    benchmark_ricci_origin, benchmarkWarp, minkowskiMetric, Fin.sum_univ_succ,
+    Fin.ext_iff] <;> norm_num
 
 theorem benchmark_einstein_nonzero :
     coordinateEinstein (benchmarkMetric (0 : E4))
       (coordinateMetricInverse benchmarkMetric (0 : E4))
       (metricChristoffel benchmarkMetric (coordinateMetricInverse benchmarkMetric))
       (0 : E4) 0 0 = -2 := by
-  norm_num [coordinateEinstein, benchmark_ricci_origin, benchmark_scalar_origin,
-    benchmarkMetric, minkowskiMetric]
+  simp (disch := decide) [coordinateEinstein, benchmark_ricci_origin,
+    benchmark_scalar_origin, benchmarkMetric, minkowskiMetric, Fin.ext_iff] <;> norm_num
 
 /-- Actual chart Einstein tensor, not merely an independent component
 array, satisfies the verified divergence identity on this metric. -/
