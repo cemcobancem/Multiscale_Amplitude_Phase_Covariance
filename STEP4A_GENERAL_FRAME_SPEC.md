@@ -13,3 +13,5 @@ Use dimensionless model coordinates and s(x)=2+(x_1)^2 so s>1 everywhere. Define
 
 ## 4. Remaining physical obligations
 Independent justification of u, lambda and h; gauge and coordinate covariance for the added fields, units, operational clock and causality. Step 4B must distinguish torus angles, modular parameter and physical time. No physical emergence claim follows from an algebraic signature flip. Complete review, paired CI and cumulative dependency freeze before consolidation.
+
+The 579 entry gate has passed. See [579 checkpoint and new candidate](STEP4A_579_CHECKPOINT.md).
