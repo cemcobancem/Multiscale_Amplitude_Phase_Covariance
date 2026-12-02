@@ -24,6 +24,33 @@ jobs:
           lake update
       - name: Fetch Mathlib compiled dependencies
         run: lake exe cache get
+      - name: Check Step 4A observed ledger and candidate inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object STEP4A_569_OBSERVED_AUDIT.tsv)" = 0c22a120bfc2764d99fe99981b1d0826dc52b497
+          python3 - <<'PY'
+          import csv, re
+          from pathlib import Path
+          modules = ["Step4A.lean", "Step4ASignature.lean", "Step4AFrame.lean"]
+          entries = []
+          for module in modules:
+              source = Path(module).read_text()
+              ds = [("MicroMacro." + n, "theorem" if k == "theorem" else "definition", module)
+                    for k, n in re.findall(r"^(theorem|(?:noncomputable )?def) (\w+)", source, re.M)]
+              prints = re.findall(r"^#print axioms (MicroMacro\.\w+)$", source, re.M)
+              assert len(ds) == len(prints) == len(set(prints)), module
+              assert {r[0] for r in ds} == set(prints), module
+              assert not re.search(r"\b(sorry|admit|axiom|unsafe)\b", source), module
+              entries.extend(ds)
+          assert len(entries) == 34 and len({r[0] for r in entries}) == 34
+          assert sum(r[1] == "theorem" for r in entries) == 30
+          with Path("STEP4A_569_OBSERVED_AUDIT.tsv").open() as f:
+              rows = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(rows) == 569 and len({r[0] for r in rows}) == 569
+          assert {tuple(r[:3]) for r in rows[545:]} == set(entries[:24])
+          print("Static inventory verified: 569 observed prior targets, 10 new frame candidates")
+          PY
       - name: Compile Step 4A early (fail fast)
         run: lake build Step4AFrame
       - name: Build library explicitly
