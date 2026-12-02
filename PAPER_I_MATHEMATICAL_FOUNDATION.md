@@ -79,7 +79,7 @@ $$
 (\nabla_AG)(U,V)=(\nabla_A\operatorname{Ric})(U,V)-\tfrac12g(U,V)d\mathcal R(A),\qquad\operatorname{div}_gG=0.
 $$
 
-The inverse metric is not treated as constant; raising and differentiating commute because the connection is metric-compatible. Zero divergence uses the actual intrinsic Einstein representative and equality on a chart neighborhood. All three slots of its derivative transform under actual frame change. Direct intrinsic Ricci and scalar representative derivative bridges are final explicit closure tasks.
+The inverse metric is not treated as constant; raising and differentiating commute because the connection is metric-compatible. Zero divergence uses the actual intrinsic Einstein representative and equality on a chart neighborhood. All three slots of its derivative transform under actual frame change. Direct intrinsic Ricci and scalar representative derivative bridges and Ricci/Einstein derivative multilinearity are now verified in Step3DClosure.lean.
 
 | Result | Lean evidence (MicroMacro namespace) |
 |---|---|
@@ -94,7 +94,10 @@ The inverse metric is not treated as constant; raising and differentiating commu
 | Einstein divergence | Step3DEinsteinConservation.lean: chart_intrinsic_einstein_conservation |
 | Full Ricci, scalar and Einstein transport | Step3DDerivativeTransport.lean: chart_intrinsic_ricci_partial_frame_transport, chart_intrinsic_scalar_derivative_transport, chart_intrinsic_einstein_partial_frame_transport |
 
-The [508 ledger](STEP3D_508_AXIOM_AUDIT.tsv) records verified names and dependencies. The [final review](STEP3D_FINAL_REVIEW.md) records outstanding closure requirements.
+The [545 ledger](STEP3D_545_AXIOM_AUDIT.tsv) records verified names and dependencies. See the [final review](STEP3D_FINAL_REVIEW.md).
+
+### Nonflat regression
+The metric $ds^2=-dt^2+dx^2+dy^2+(1+x^2)^2dz^2$ has an actual constructed inverse and Christoffel coefficients. At the origin, $R^x{}_{zxz}=-2$, $R_{xx}=R_{zz}=-2$, $\mathcal R=-4$, and $G_{tt}=-2$ are verified. The theorem benchmark_constructed_conservation verifies divergence zero throughout the coordinate domain. These are mathematical regression results, not evidence that BBGM generates this metric.
 
 ## 4. How Step 4 reuses the foundation
 

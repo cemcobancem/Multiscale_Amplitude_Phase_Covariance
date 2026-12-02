@@ -4,9 +4,9 @@
 
 This repository contains Lean 4 formalization and scientific research records investigating whether information and phase structure can constrain or generate effective spacetime geometry. It is a research programme, not an established quantum gravity theory. We distinguish mathematical theorems, physical hypotheses and experimental evidence.
 
-## Status — 1 December 2026
+## Status — 2 December 2026
 
-**Step 3D principal geometric conservation and derivative transport verified: 508 explicit declarations (423 theorems, 85 definitions).** Both [push #247](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46719986999) and [PR #248](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46720001624) passed at source commit 8cafe63b142fd1b00590827539e06a488ea02d81. All 26 prior audit ledgers matched, with no unauthorized dependencies in the audited targets. [508 checkpoint](STEP3D_508_CHECKPOINT.md) · [declaration ledger](STEP3D_508_AXIOM_AUDIT.tsv) · [final review](STEP3D_FINAL_REVIEW.md). The 526-declaration derivative closure is now verified (439 theorems, 87 definitions; [checkpoint](STEP3D_526_CHECKPOINT.md)); the original 508 inventory remains frozen. Step 3D v1.0 is pending nonflat regression verification and final consolidation. Main still contains the previously merged Step 3C baseline. [Nonflat regression candidate](STEP3D_NONFLAT_CANDIDATE_SCOPE.md): 545 declarations awaiting verification; 526 verified.
+**Step 3D mathematical scope complete: 545 verified declarations (455 theorems, 90 definitions).** [Push #267](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46840896677) and [PR #268](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46840906634) passed at source beecb48fac48e47af6363d962289b705faa954df. All 545 dependencies agree, all 526 preceding dependencies and 28 historical ledgers are preserved, and no unauthorized axioms are reported. [Final checkpoint](STEP3D_545_CHECKPOINT.md) · [audit ledger](STEP3D_545_AXIOM_AUDIT.tsv) · [scope review](STEP3D_FINAL_REVIEW.md) · [v1.0 release record](STEP3D_BASELINE_V1.0.md). Final freeze and documentation CI must pass before merging PR #21; fresh main CI is required before Step 4A implementation. Main remains at Step 3C until integration.
 
 ## 1. The scientific question
 
@@ -59,6 +59,8 @@ $$
 
 The last identity is verified for the actual intrinsic Einstein tensor representative in arbitrary metric charts and Lorentz-orthonormal frames, on Hausdorff smooth real four-manifolds with the stated metric hypotheses. Full Ricci, scalar and Einstein derivative transport is also verified. These are **geometric identities**, not gravitational field equations; they neither determine $g$ from information nor establish quantum dynamics or stress-energy sourcing.
 
+The concrete nonflat benchmark $ds^2=-dt^2+dx^2+dy^2+(1+x^2)^2dz^2$ verifies $\mathcal R(0)=-4$, $G_{tt}(0)=-2$ and vanishing chart Einstein divergence throughout the domain. Both flat and curved regression tests pass. This metric is not a vacuum solution or a BBGM prediction.
+
 ## 3. How BBGM will use this foundation
 
 | Stage | Research task | Output or rejection gate |
@@ -95,7 +97,7 @@ Published temporal diffraction, interference, neutron gravitational phase and eq
 | [Research programme](RESEARCH_PROGRAM.md) | Paper I–III gates |
 | [Scientific charter](PAPER_I_SCIENTIFIC_CHARTER.md) | Toroidal time, modular phase and mass hypotheses |
 | [Final Step 3D review](STEP3D_FINAL_REVIEW.md) | Completeness, nonvacuity and release gates |
-| [Nonflat benchmark](STEP3D_NONFLAT_BENCHMARK.md) | Analytic sign and contraction regression; Lean certification pending |
+| [Nonflat benchmark](STEP3D_NONFLAT_BENCHMARK.md) | Verified nonflat sign and contraction regression |
 | [Lean verification](LEAN_VERIFICATION.md) | Reproduce builds and audits |
 | [Verification ledger](VERIFICATION_LEDGER.md) | Historical evidence |
 | [Assumptions](PHYSICAL_ASSUMPTIONS_LEDGER.md), [emergence obligations](EMERGENCE_PROOF_OBLIGATIONS.md) | Separate formal premises from physical claims |
@@ -108,10 +110,10 @@ Lean 4.24.0 and Mathlib v4.24.0 are pinned. Reproduce with:
 lake update
 lake exe cache get
 lake build
-lake env lean Step3DDerivativeTransport.lean
+lake env lean Step3DNonflatBenchmark.lean
 ```
 
-CI checks the explicit audit inventory, historical dependency ledgers and frozen source hashes. The 508 count is cumulative explicit project audit inventory, not all imported Mathlib declarations or a percentage of physical theory completion.
+CI checks the explicit audit inventory, historical dependency ledgers and frozen source hashes. The 545 count is cumulative explicit project audit inventory, not all imported Mathlib declarations or a percentage of physical theory completion.
 
 ### Historical baselines
 

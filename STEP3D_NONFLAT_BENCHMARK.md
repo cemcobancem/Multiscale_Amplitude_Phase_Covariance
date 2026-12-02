@@ -1,4 +1,4 @@
-# Nonflat regression target — analytic benchmark (not Lean-certified)
+# Nonflat regression — verified benchmark (2 December 2026)
 
 Consider the smooth Lorentzian warped product on $\mathbb R^4$, coordinates $(t,x,y,z)$, in dimensionless reference-length units,
 
@@ -22,4 +22,5 @@ $$
 
 Then $R_{xx}=-f''/f$, $R_{zz}=-ff''$, all other Ricci components vanish, and $\mathcal R=-2f''/f$. At $x=0$, $f=1,f'=0,f''=2$, so the $x$ component of $R(\partial_x,\partial_z)\partial_z$ is $-2$, $R_{xx}=R_{zz}=-2$, and $\mathcal R=-4$. Einstein components $G_{tt}=-f''/f,\ G_{yy}=f''/f,\ G_{xx}=G_{zz}=0$ are nonzero but divergence-free. This is a geometric benchmark, not a vacuum Einstein solution. For $f\equiv1$, all curvature vanishes.
 
-Formal acceptance: construct metric data and the inverse using repository definitions; establish smoothness and signature; evaluate actual Christoffel and curvature derivatives; verify a nonzero Riemann component, Ricci/scalar/Einstein signs, and instantiate conservation. Do not assume the expected curvature values. The derivation is an analytic regression specification, not a corresponding Lean-certified benchmark or external experiment.
+## Formal acceptance — passed
+Step3DNonflatBenchmark.lean, source beecb48fac48e47af6363d962289b705faa954df, passed #267 and #268. Verified smooth Lorentz metric, orthonormal frame, actual constructed inverse, metric partials, Christoffel coefficients, connection derivatives at the origin, Riemann/Ricci/scalar/Einstein origin values, and actual chart Einstein divergence everywhere. No expected curvature value is a hypothesis. Full analytic curvature profiles away from the origin above are not separately formalized as full-domain component formulas. No external experiment or physical field equation is claimed.
