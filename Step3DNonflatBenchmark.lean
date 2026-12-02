@@ -83,17 +83,18 @@ theorem benchmark_inverse_eval (x : E4) (i j : Fin 4) :
     pow_ne_zero _ (ne_of_gt (benchmark_warp_positive x))
   have H := chart_constructed_inverse_at benchmarkMetric x
     (benchmark_metric_signature x) i j
+  -- Expand the dimension-four sum once, before numerical evaluation.
+  -- Do not recursively simplify Fin.sum_univ_succ.
+  simp only [Fin.sum_univ_four, benchmarkMetric, minkowskiMetric] at H
+  simp only [minkowskiMetric]
   fin_cases i <;> fin_cases j <;>
-    norm_num [benchmarkMetric, minkowskiMetric, Fin.sum_univ_succ,
-      Fin.ext_iff, Fin.val_succ, Fin.val_natCast] at H ⊢ <;>
+    norm_num [Fin.ext_iff, Fin.val_natCast] at H ⊢ <;>
     first
     | exact H
     | linarith only [H]
     | exact (mul_eq_zero.mp H).resolve_right hf
     | apply (eq_div_iff hf).2
       simpa using H
-    | rw [← one_div]
-      exact (eq_div_iff hf).2 H
     | field_simp [hf]
       <;> linarith only [H]
 
@@ -144,10 +145,10 @@ theorem benchmark_christoffel_eval (x : E4) (i j k : Fin 4) :
         2 * x 1 / benchmarkWarp x
       else 0 := by
   have hf := ne_of_gt (benchmark_warp_positive x)
+  simp only [metricChristoffel, christoffelFromJet, Fin.sum_univ_four,
+    christoffelFirst, benchmark_inverse_eval, benchmark_metric_partial, minkowskiMetric]
   fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    norm_num [metricChristoffel, christoffelFromJet, christoffelFirst,
-      benchmark_inverse_eval, benchmark_metric_partial, minkowskiMetric,
-      Fin.sum_univ_succ, Fin.ext_iff, Fin.val_succ, Fin.val_natCast] <;>
+    norm_num [Fin.ext_iff, Fin.val_natCast] <;>
     field_simp [hf] <;> ring
 
 theorem benchmark_christoffel_origin (i j k : Fin 4) :
@@ -222,18 +223,19 @@ theorem benchmark_ricci_origin (i j : Fin 4) :
     coordinateRicci
       (metricChristoffel benchmarkMetric (coordinateMetricInverse benchmarkMetric))
       (0 : E4) i j = if i = j ∧ (i = 1 ∨ i = 3) then -2 else 0 := by
+  simp only [coordinateRicci, coordinateRiemann, Fin.sum_univ_four,
+    benchmark_connection_partial_origin, benchmark_christoffel_origin,
+    zero_mul, sub_self, add_zero]
   fin_cases i <;> fin_cases j <;>
-    norm_num [coordinateRicci, coordinateRiemann,
-      benchmark_connection_partial_origin, benchmark_christoffel_origin,
-      Fin.sum_univ_succ, Fin.ext_iff, Fin.val_succ, Fin.val_natCast] <;> norm_num
+    norm_num [Fin.ext_iff, Fin.val_natCast]
 
 theorem benchmark_scalar_origin :
     coordinateScalarCurvature (coordinateMetricInverse benchmarkMetric (0 : E4))
       (metricChristoffel benchmarkMetric (coordinateMetricInverse benchmarkMetric))
       (0 : E4) = -4 := by
-  norm_num [coordinateScalarCurvature, benchmark_inverse_eval,
-    benchmark_ricci_origin, benchmarkWarp, minkowskiMetric, Fin.sum_univ_succ,
-    Fin.ext_iff, Fin.val_succ, Fin.val_natCast] <;> norm_num
+  simp only [coordinateScalarCurvature, Fin.sum_univ_four,
+    benchmark_inverse_eval, benchmark_ricci_origin, benchmarkWarp, minkowskiMetric]
+  norm_num [Fin.ext_iff, Fin.val_natCast]
 
 theorem benchmark_einstein_nonzero :
     coordinateEinstein (benchmarkMetric (0 : E4))
