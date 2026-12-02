@@ -1,0 +1,2 @@
+# Minimal derivative closure candidate
+18 new explicit declarations: twelve slot-linearity theorems (six Ricci and six Einstein), two actual intrinsic representatives and four value/derivative correspondence theorems. Total 526 candidate declarations (439 theorems, 87 definitions), 508 certified. All pending CI. The nonflat benchmark in STEP3D_NONFLAT_BENCHMARK.md remains the next formal obligation; no final v1.0 merge or Step 4 start. No prior theorem changed and no new axioms introduced.

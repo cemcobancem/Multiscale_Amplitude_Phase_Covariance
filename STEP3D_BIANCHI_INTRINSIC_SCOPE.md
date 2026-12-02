@@ -1,0 +1,2 @@
+# Intrinsic differential Bianchi candidate
+Moving-field curvature derivative product rule and cancellation of argument derivatives; actual intrinsic derivative pointwise correspondence and cyclic identity on smooth fields. All claims pending compilation and audit. Arbitrary-chart derivative transport, full pointwise tensoriality, contracted Bianchi and Einstein conservation remain open. No physical emergence claims; Step 4 gated on completion of Step 3D.

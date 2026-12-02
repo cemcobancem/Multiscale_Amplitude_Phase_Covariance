@@ -1,0 +1,2 @@
+# Differentiated curvature symmetry candidate
+Actual metric-lowered derivative and product rule, preservation of both skew symmetries and first algebraic Bianchi under differentiation, derived together with pair exchange from smooth LC data on an open domain. Lowered differential Bianchi also submitted. All pending CI. Application to the actual intrinsic chart metrics and differentiated Ricci/inverse-metric contractions remain open. No independent curvature symmetry assumed in the open-domain theorem. No physical emergence claims; Step 4 remains gated.

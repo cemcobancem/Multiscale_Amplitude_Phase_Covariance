@@ -1,7 +1,7 @@
 name: Lean proof check
 on:
   push:
-    branches: [paper-i-lean-verification, main, paper-i-intrinsic-local, paper-i-local-conservation, paper-i-step2-projective-geometry, paper-i-step2-projective-charts, paper-i-step2-zero-safe-atlas, paper-i-step2-manifold-polar, paper-i-step2-global-tensor, paper-i-step2-tangent-field, paper-i-step2-consolidation-v1.0, paper-i-step3-lorentzian-foundations, paper-i-step3b-connection-uniqueness, paper-i-step3c-chart-compatibility]
+    branches: [paper-i-lean-verification, main, paper-i-intrinsic-local, paper-i-local-conservation, paper-i-step2-projective-geometry, paper-i-step2-projective-charts, paper-i-step2-zero-safe-atlas, paper-i-step2-manifold-polar, paper-i-step2-global-tensor, paper-i-step2-tangent-field, paper-i-step2-consolidation-v1.0, paper-i-step3-lorentzian-foundations, paper-i-step3b-connection-uniqueness, paper-i-step3c-chart-compatibility, paper-i-step3d-curvature]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -41,6 +41,57 @@ jobs:
           test "$(git hash-object Step3CManifold.lean)" = 4121d3efe10ccb38f62e8f20f008bc505ebfa006
           test "$(git hash-object Step3CSmooth.lean)" = 62085d8fb1b7ddc790d45db32426d6da6868b50c
           test "$(git hash-object Step3CIntrinsic.lean)" = 31b3505564fbba2a52d77e9d64e453a70103ee96
+          test "$(git hash-object Step3CLeviCivita.lean)" = a4ce60ffff2f7619d04c4a4ccffa61ded28883a4
+          test "$(git hash-object STEP3C_309_AXIOM_AUDIT.tsv)" = 2b2420015eb8d7a24e2c11369a58d0e2a14ef7c2
+          test "$(git hash-object STEP3C_AXIOM_AUDIT.tsv)" = 38e99b63b53e93bf18b1cae44640a8da043a8273
+          test "$(git hash-object Step3D.lean)" = 4ebb428a44a86474559a781ed1ff7a0086f0ecea
+          test "$(git hash-object Step3DBianchi.lean)" = 0dac2ab381a1d6c4dc6adb4027922639301cec5f
+          test "$(git hash-object Step3DTensor.lean)" = f079a229c295a32d1cccbab7409b4fdbf9f77145
+          test "$(git hash-object Step3DIntrinsic.lean)" = 1d5527c0652bd7e47e2b1328b3bdf7e307c420b1
+          test "$(git hash-object Step3DSymmetry.lean)" = d339d285b5e33b3e6385dd6b8075493b19462738
+          test "$(git hash-object Step3DRicci.lean)" = 740bddff728a20f027c814c3efc7ae37e0fa0e61
+          test "$(git hash-object Step3DRicciIntrinsic.lean)" = 9e31f9e8dfa2882827987a86a3dd057e703a562a
+          test "$(git hash-object Step3DRicciAtlas.lean)" = d665904413a6e666bbb0b4f02968613379c69983
+          test "$(git hash-object Step3DScalar.lean)" = 0e496de1d5a61b33749c759c6e4567aa266ffe9f
+          test "$(git hash-object Step3DScalarAtlas.lean)" = 39f66ec63dc3369b39a84fdcfa15658601a2d638
+          test "$(git hash-object Step3DRealization.lean)" = 859a7aef85b21275bce33e73547fc153e30cf2fa
+          test "$(git hash-object Step3DDifferentialBianchi.lean)" = c4c205d8f91c3b5148f4c7c081964d15d1f6c75c
+          test "$(git hash-object Step3DBianchiMetric.lean)" = 361fdf34b5105474f7d9c9162d13fa9ca011fe3c
+          test "$(git hash-object Step3DBianchiIntrinsic.lean)" = 4ae548558d1f63f59ebab784d09442946c9174b8
+          test "$(git hash-object Step3DBianchiTensor.lean)" = 352f71ab5a37314060e2eae8b6f66446487286e3
+          test "$(git hash-object Step3DLoweredDerivative.lean)" = 7f2e86f24e5755b530ea55ee095bd3fce37020d8
+          test "$(git hash-object Step3DContractionAlgebra.lean)" = e68d80e36c6d5724856743bd2592b01e88e2fedf
+          test "$(git hash-object Step3DRicciDerivative.lean)" = 729d99897099b00772df0f3dfc24437790216498
+          test "$(git hash-object Step3DScalarDerivative.lean)" = f5b489ee34123dda48a2b1ca2fa55d7bdf6f5155
+          test "$(git hash-object Step3DContractedBianchi.lean)" = 7455ce427a5c8367e0448485e04cdf61a7c5f2ac
+          test "$(git hash-object Step3DEinsteinConservation.lean)" = 82d9d6ba9a16bee0f6d648ddbd1c6bdbf004847a
+          test "$(git hash-object Step3DDerivativeTransport.lean)" = 975480071e46adddc46ae9f3b15499130dd78783
+          test "$(git hash-object Step3DClosure.lean)" = c04e19c9d98bc5477002b2d80a9043d8a47cf5fc
+          test "$(git hash-object STEP3D_335_AXIOM_AUDIT.tsv)" = 552b4e921b8ba1c6e22f6b5cab809be11614a76d
+          test "$(git hash-object STEP3D_341_AXIOM_AUDIT.tsv)" = 4a58084e642d1035d70ff7661de2b3455a062ee6
+          test "$(git hash-object STEP3D_358_AXIOM_AUDIT.tsv)" = 714b0e108ee73fd28f26d2236372659244f43fd0
+          test "$(git hash-object STEP3D_379_AXIOM_AUDIT.tsv)" = cb1745914bf7112493e4a0bfa7af5fd07d46d872
+          test "$(git hash-object STEP3D_393_AXIOM_AUDIT.tsv)" = 20eddd6d61e65e6dc3ce15d059d4b6888b3f3f68
+          test "$(git hash-object STEP3D_402_AXIOM_AUDIT.tsv)" = d00c7f77e78b628cbc3e223eddd3b128f21f2552
+          test "$(git hash-object STEP3D_412_AXIOM_AUDIT.tsv)" = 3773209104941a4afb9f2ca8443165ae1bf611dd
+          test "$(git hash-object STEP3D_421_AXIOM_AUDIT.tsv)" = bc1c23c4856e977f1c3a5c9d83cf378cc4024c96
+          test "$(git hash-object STEP3D_427_AXIOM_AUDIT.tsv)" = 22e1125a3ef8487d1963533ca26093b74a34725c
+          test "$(git hash-object STEP3D_432_AXIOM_AUDIT.tsv)" = 10b6df435ecf1b2d9ef998840977d3c71227055e
+          test "$(git hash-object STEP3D_436_AXIOM_AUDIT.tsv)" = ad625a408439c5e4185972b0067d4110d12e29df
+          test "$(git hash-object STEP3D_439_AXIOM_AUDIT.tsv)" = 58a39c2452fa353c80ddd6496cd751c66eb0332c
+          test "$(git hash-object STEP3D_444_AXIOM_AUDIT.tsv)" = 14c1ad0eb57f28ad36e8ad8937fe0f9ce041668a
+          test "$(git hash-object STEP3D_448_AXIOM_AUDIT.tsv)" = c7296e384e2c48555312a98cff1c9331e257ba78
+          test "$(git hash-object STEP3D_458_AXIOM_AUDIT.tsv)" = 883d80e6e665df7ea81673630990c7b41c699a28
+          test "$(git hash-object STEP3D_467_AXIOM_AUDIT.tsv)" = b79262c7646efdf2119dcca3062f9a6fb2136294
+          test "$(git hash-object STEP3D_472_AXIOM_AUDIT.tsv)" = 95c4a9636274b29bedf0b6a0d410f056d3240c62
+          test "$(git hash-object STEP3D_478_AXIOM_AUDIT.tsv)" = 7aad22abbdf9155310bd98c7562603520c37da03
+          test "$(git hash-object STEP3D_486_AXIOM_AUDIT.tsv)" = e4dc4159fc21628c8e9104494e3c191b13aebe6d
+          test "$(git hash-object STEP3D_490_AXIOM_AUDIT.tsv)" = 3d886f891ecf7fd51b1b0b7a8f3028e1a87ac8e6
+          test "$(git hash-object STEP3D_501_AXIOM_AUDIT.tsv)" = 0df290e463f0ab67c736887d8c0df15988bf328c
+          test "$(git hash-object STEP3D_508_AXIOM_AUDIT.tsv)" = 53281bc55d36743dfa722e6677a6b9e044717d98
+          test "$(git hash-object STEP3D_526_AXIOM_AUDIT.tsv)" = 5f586c757b008a7cee57166219f90666a206c857
+          test "$(git hash-object Step3DNonflatBenchmark.lean)" = c2559d91f48ad38e5384f4f2bd00eb9acd054170
+          test "$(git hash-object lean-toolchain)" = c00a53503cc3cc776c290056ed21ce7e5d80b083
           lake env lean Covariance.lean | tee axiom-audit.log
           lake env lean Step3A.lean | tee -a axiom-audit.log
           lake env lean Step3B.lean | tee -a axiom-audit.log
@@ -50,18 +101,42 @@ jobs:
           lake env lean Step3CSmooth.lean | tee -a axiom-audit.log
           lake env lean Step3CIntrinsic.lean | tee -a axiom-audit.log
           lake env lean Step3CLeviCivita.lean | tee -a axiom-audit.log
+          lake env lean Step3D.lean | tee -a axiom-audit.log
+          lake env lean Step3DBianchi.lean | tee -a axiom-audit.log
+          lake env lean Step3DTensor.lean | tee -a axiom-audit.log
+          lake env lean Step3DIntrinsic.lean | tee -a axiom-audit.log
+          lake env lean Step3DSymmetry.lean | tee -a axiom-audit.log
+          lake env lean Step3DRicci.lean | tee -a axiom-audit.log
+          lake env lean Step3DRicciIntrinsic.lean | tee -a axiom-audit.log
+          lake env lean Step3DRicciAtlas.lean | tee -a axiom-audit.log
+          lake env lean Step3DScalar.lean | tee -a axiom-audit.log
+          lake env lean Step3DScalarAtlas.lean | tee -a axiom-audit.log
+          lake env lean Step3DRealization.lean | tee -a axiom-audit.log
+          lake env lean Step3DDifferentialBianchi.lean | tee -a axiom-audit.log
+          lake env lean Step3DBianchiMetric.lean | tee -a axiom-audit.log
+          lake env lean Step3DBianchiIntrinsic.lean | tee -a axiom-audit.log
+          lake env lean Step3DBianchiTensor.lean | tee -a axiom-audit.log
+          lake env lean Step3DLoweredDerivative.lean | tee -a axiom-audit.log
+          lake env lean Step3DContractionAlgebra.lean | tee -a axiom-audit.log
+          lake env lean Step3DRicciDerivative.lean | tee -a axiom-audit.log
+          lake env lean Step3DScalarDerivative.lean | tee -a axiom-audit.log
+          lake env lean Step3DContractedBianchi.lean | tee -a axiom-audit.log
+          lake env lean Step3DEinsteinConservation.lean | tee -a axiom-audit.log
+          lake env lean Step3DDerivativeTransport.lean | tee -a axiom-audit.log
+          lake env lean Step3DClosure.lean | tee -a axiom-audit.log
+          lake env lean Step3DNonflatBenchmark.lean | tee -a axiom-audit.log
           python3 - <<'PY'
           import re
           from pathlib import Path
-          source = Path("Covariance.lean").read_text() + "\n" + Path("Step3A.lean").read_text() + "\n" + Path("Step3B.lean").read_text() + "\n" + Path("Step3C.lean").read_text() + "\n" + Path("Step3CAtlas.lean").read_text() + "\n" + Path("Step3CManifold.lean").read_text() + "\n" + Path("Step3CSmooth.lean").read_text() + "\n" + Path("Step3CIntrinsic.lean").read_text() + "\n" + Path("Step3CLeviCivita.lean").read_text()
+          source = Path("Covariance.lean").read_text() + "\n" + Path("Step3A.lean").read_text() + "\n" + Path("Step3B.lean").read_text() + "\n" + Path("Step3C.lean").read_text() + "\n" + Path("Step3CAtlas.lean").read_text() + "\n" + Path("Step3CManifold.lean").read_text() + "\n" + Path("Step3CSmooth.lean").read_text() + "\n" + Path("Step3CIntrinsic.lean").read_text() + "\n" + Path("Step3CLeviCivita.lean").read_text() + "\n" + Path("Step3D.lean").read_text() + "\n" + Path("Step3DBianchi.lean").read_text() + "\n" + Path("Step3DTensor.lean").read_text() + "\n" + Path("Step3DIntrinsic.lean").read_text() + "\n" + Path("Step3DSymmetry.lean").read_text() + "\n" + Path("Step3DRicci.lean").read_text() + "\n" + Path("Step3DRicciIntrinsic.lean").read_text() + "\n" + Path("Step3DRicciAtlas.lean").read_text() + "\n" + Path("Step3DScalar.lean").read_text() + "\n" + Path("Step3DScalarAtlas.lean").read_text() + "\n" + Path("Step3DRealization.lean").read_text() + "\n" + Path("Step3DDifferentialBianchi.lean").read_text() + "\n" + Path("Step3DBianchiMetric.lean").read_text() + "\n" + Path("Step3DBianchiIntrinsic.lean").read_text() + "\n" + Path("Step3DBianchiTensor.lean").read_text() + "\n" + Path("Step3DLoweredDerivative.lean").read_text() + "\n" + Path("Step3DContractionAlgebra.lean").read_text() + "\n" + Path("Step3DRicciDerivative.lean").read_text() + "\n" + Path("Step3DScalarDerivative.lean").read_text() + "\n" + Path("Step3DContractedBianchi.lean").read_text() + "\n" + Path("Step3DEinsteinConservation.lean").read_text() + "\n" + Path("Step3DDerivativeTransport.lean").read_text() + "\n" + Path("Step3DClosure.lean").read_text() + "\n" + Path("Step3DNonflatBenchmark.lean").read_text()
           out = Path("axiom-audit.log").read_text()
           names = re.findall(r"^#print axioms (MicroMacro\.\w+)$", source, re.M)
           theorems = re.findall(r"^theorem (\w+)", source, re.M)
           definitions = re.findall(r"^(?:noncomputable )?def (\w+)", source, re.M)
           declarations = theorems + definitions
-          assert len(theorems) == 268
-          assert len(definitions) == 55
-          assert len(declarations) == 323
+          assert len(theorems) == 455
+          assert len(definitions) == 90
+          assert len(declarations) == 545
           assert len(names) == len(declarations)
           assert len(set(names)) == len(names)
           assert {x.split(".")[-1] for x in names} == set(declarations)
@@ -138,6 +213,281 @@ jobs:
                   assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
           assert all({n: (k, mod, p, q) for n, k, mod, p, q in checkpoint}[n] == v for n, v in current.items())
           print("Step 3C 309-declaration checkpoint ledger matched")
+          with Path("STEP3C_AXIOM_AUDIT.tsv").open() as f:
+              frozen = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(frozen) == 323
+          assert len({r[0] for r in frozen}) == 323
+          assert {r[0] for r in frozen} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean"]), re.M))
+          for name, kind, module, push, pr in frozen:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3C permanent ledger matched for all 323 declarations")
+          with Path("STEP3D_335_AXIOM_AUDIT.tsv").open() as f:
+              curvature_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(curvature_checkpoint) == 335
+          assert len({r[0] for r in curvature_checkpoint}) == 335
+          assert {r[0] for r in curvature_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean"]), re.M))
+          for name, kind, module, push, pr in curvature_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 335-declaration checkpoint ledger matched")
+          with Path("STEP3D_341_AXIOM_AUDIT.tsv").open() as f:
+              tensor_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(tensor_checkpoint) == 341
+          assert len({r[0] for r in tensor_checkpoint}) == 341
+          assert {r[0] for r in tensor_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean"]), re.M))
+          for name, kind, module, push, pr in tensor_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 341-declaration checkpoint ledger matched")
+          with Path("STEP3D_358_AXIOM_AUDIT.tsv").open() as f:
+              intrinsic_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(intrinsic_checkpoint) == 358
+          assert len({r[0] for r in intrinsic_checkpoint}) == 358
+          assert {r[0] for r in intrinsic_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean"]), re.M))
+          for name, kind, module, push, pr in intrinsic_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 358-declaration checkpoint ledger matched")
+          with Path("STEP3D_379_AXIOM_AUDIT.tsv").open() as f:
+              symmetry_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(symmetry_checkpoint) == 379
+          assert len({r[0] for r in symmetry_checkpoint}) == 379
+          assert {r[0] for r in symmetry_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean"]), re.M))
+          for name, kind, module, push, pr in symmetry_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 379-declaration checkpoint ledger matched")
+          with Path("STEP3D_393_AXIOM_AUDIT.tsv").open() as f:
+              latest = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(latest) == 393
+          assert len({r[0] for r in latest}) == 393
+          assert {r[0] for r in latest} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean"]), re.M))
+          for name, kind, module, push, pr in latest:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 393-declaration checkpoint ledger matched")
+          with Path("STEP3D_402_AXIOM_AUDIT.tsv").open() as f:
+              ricci_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(ricci_checkpoint) == 402
+          assert len({r[0] for r in ricci_checkpoint}) == 402
+          assert {r[0] for r in ricci_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean"]), re.M))
+          for name, kind, module, push, pr in ricci_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 402-declaration checkpoint ledger matched")
+          with Path("STEP3D_412_AXIOM_AUDIT.tsv").open() as f:
+              frame_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(frame_checkpoint) == 412
+          assert len({r[0] for r in frame_checkpoint}) == 412
+          assert {r[0] for r in frame_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean"]), re.M))
+          for name, kind, module, push, pr in frame_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 412-declaration checkpoint ledger matched")
+          with Path("STEP3D_421_AXIOM_AUDIT.tsv").open() as f:
+              atlas_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(atlas_checkpoint) == 421
+          assert len({r[0] for r in atlas_checkpoint}) == 421
+          assert {r[0] for r in atlas_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean"]), re.M))
+          for name, kind, module, push, pr in atlas_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 421-declaration checkpoint ledger matched")
+          with Path("STEP3D_427_AXIOM_AUDIT.tsv").open() as f:
+              scalar_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(scalar_checkpoint) == 427
+          assert len({r[0] for r in scalar_checkpoint}) == 427
+          assert {r[0] for r in scalar_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean"]), re.M))
+          for name, kind, module, push, pr in scalar_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 427-declaration checkpoint ledger matched")
+          with Path("STEP3D_432_AXIOM_AUDIT.tsv").open() as f:
+              scalar_atlas_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(scalar_atlas_checkpoint) == 432
+          assert len({r[0] for r in scalar_atlas_checkpoint}) == 432
+          assert {r[0] for r in scalar_atlas_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean"]), re.M))
+          for name, kind, module, push, pr in scalar_atlas_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 432-declaration checkpoint ledger matched")
+          with Path("STEP3D_436_AXIOM_AUDIT.tsv").open() as f:
+              realization_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(realization_checkpoint) == 436
+          assert len({r[0] for r in realization_checkpoint}) == 436
+          assert {r[0] for r in realization_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean"]), re.M))
+          for name, kind, module, push, pr in realization_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 436-declaration checkpoint ledger matched")
+          with Path("STEP3D_439_AXIOM_AUDIT.tsv").open() as f:
+              differential_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(differential_checkpoint) == 439
+          assert len({r[0] for r in differential_checkpoint}) == 439
+          assert {r[0] for r in differential_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean"]), re.M))
+          for name, kind, module, push, pr in differential_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 439-declaration checkpoint ledger matched")
+          with Path("STEP3D_444_AXIOM_AUDIT.tsv").open() as f:
+              metric_bianchi_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(metric_bianchi_checkpoint) == 444
+          assert len({r[0] for r in metric_bianchi_checkpoint}) == 444
+          assert {r[0] for r in metric_bianchi_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean"]), re.M))
+          for name, kind, module, push, pr in metric_bianchi_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 444-declaration checkpoint ledger matched")
+          with Path("STEP3D_448_AXIOM_AUDIT.tsv").open() as f:
+              intrinsic_bianchi_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(intrinsic_bianchi_checkpoint) == 448
+          assert len({r[0] for r in intrinsic_bianchi_checkpoint}) == 448
+          assert {r[0] for r in intrinsic_bianchi_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean"]), re.M))
+          for name, kind, module, push, pr in intrinsic_bianchi_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 448-declaration checkpoint ledger matched")
+          with Path("STEP3D_458_AXIOM_AUDIT.tsv").open() as f:
+              derivative_tensor_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(derivative_tensor_checkpoint) == 458
+          assert len({r[0] for r in derivative_tensor_checkpoint}) == 458
+          assert {r[0] for r in derivative_tensor_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean"]), re.M))
+          for name, kind, module, push, pr in derivative_tensor_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 458-declaration checkpoint ledger matched")
+          with Path("STEP3D_467_AXIOM_AUDIT.tsv").open() as f:
+              lowered_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(lowered_checkpoint) == 467
+          assert len({r[0] for r in lowered_checkpoint}) == 467
+          assert {r[0] for r in lowered_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean","Step3DLoweredDerivative.lean"]), re.M))
+          for name, kind, module, push, pr in lowered_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 467-declaration checkpoint ledger matched")
+          with Path("STEP3D_472_AXIOM_AUDIT.tsv").open() as f:
+              contraction_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(contraction_checkpoint) == 472
+          assert len({r[0] for r in contraction_checkpoint}) == 472
+          assert {r[0] for r in contraction_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean","Step3DLoweredDerivative.lean","Step3DContractionAlgebra.lean"]), re.M))
+          for name, kind, module, push, pr in contraction_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 472-declaration checkpoint ledger matched")
+          with Path("STEP3D_478_AXIOM_AUDIT.tsv").open() as f:
+              ricci_derivative_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(ricci_derivative_checkpoint) == 478
+          assert len({r[0] for r in ricci_derivative_checkpoint}) == 478
+          assert {r[0] for r in ricci_derivative_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean","Step3DLoweredDerivative.lean","Step3DContractionAlgebra.lean","Step3DRicciDerivative.lean"]), re.M))
+          for name, kind, module, push, pr in ricci_derivative_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 478-declaration checkpoint ledger matched")
+          with Path("STEP3D_486_AXIOM_AUDIT.tsv").open() as f:
+              scalar_derivative_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(scalar_derivative_checkpoint) == 486
+          assert len({r[0] for r in scalar_derivative_checkpoint}) == 486
+          assert {r[0] for r in scalar_derivative_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean","Step3DLoweredDerivative.lean","Step3DContractionAlgebra.lean","Step3DRicciDerivative.lean","Step3DScalarDerivative.lean"]), re.M))
+          for name, kind, module, push, pr in scalar_derivative_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 486-declaration checkpoint ledger matched")
+          with Path("STEP3D_490_AXIOM_AUDIT.tsv").open() as f:
+              contracted_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(contracted_checkpoint) == 490
+          assert len({r[0] for r in contracted_checkpoint}) == 490
+          assert {r[0] for r in contracted_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean","Step3DLoweredDerivative.lean","Step3DContractionAlgebra.lean","Step3DRicciDerivative.lean","Step3DScalarDerivative.lean","Step3DContractedBianchi.lean"]), re.M))
+          for name, kind, module, push, pr in contracted_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 490-declaration checkpoint ledger matched")
+          with Path("STEP3D_501_AXIOM_AUDIT.tsv").open() as f:
+              conservation_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(conservation_checkpoint) == 501
+          assert len({r[0] for r in conservation_checkpoint}) == 501
+          assert {r[0] for r in conservation_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean","Step3DLoweredDerivative.lean","Step3DContractionAlgebra.lean","Step3DRicciDerivative.lean","Step3DScalarDerivative.lean","Step3DContractedBianchi.lean","Step3DEinsteinConservation.lean"]), re.M))
+          for name, kind, module, push, pr in conservation_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 501-declaration checkpoint ledger matched")
+          with Path("STEP3D_508_AXIOM_AUDIT.tsv").open() as f:
+              transport_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(transport_checkpoint) == 508
+          assert len({r[0] for r in transport_checkpoint}) == 508
+          assert {r[0] for r in transport_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean","Step3DLoweredDerivative.lean","Step3DContractionAlgebra.lean","Step3DRicciDerivative.lean","Step3DScalarDerivative.lean","Step3DContractedBianchi.lean","Step3DEinsteinConservation.lean","Step3DDerivativeTransport.lean"]), re.M))
+          for name, kind, module, push, pr in transport_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 508-declaration checkpoint ledger matched")
+          with Path("STEP3D_526_AXIOM_AUDIT.tsv").open() as f:
+              closure_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(closure_checkpoint) == 526
+          assert len({r[0] for r in closure_checkpoint}) == 526
+          assert {r[0] for r in closure_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean","Step3DLoweredDerivative.lean","Step3DContractionAlgebra.lean","Step3DRicciDerivative.lean","Step3DScalarDerivative.lean","Step3DContractedBianchi.lean","Step3DEinsteinConservation.lean","Step3DDerivativeTransport.lean","Step3DClosure.lean"]), re.M))
+          for name, kind, module, push, pr in closure_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 526-declaration checkpoint ledger matched")
+          with Path("STEP3D_545_AXIOM_AUDIT.tsv").open() as f:
+              final_step3d_checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(final_step3d_checkpoint) == 545
+          assert len({r[0] for r in final_step3d_checkpoint}) == 545
+          assert {r[0] for r in final_step3d_checkpoint} == set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", "\n".join(Path(p).read_text() for p in ["Covariance.lean","Step3A.lean","Step3B.lean","Step3C.lean","Step3CAtlas.lean","Step3CManifold.lean","Step3CSmooth.lean","Step3CIntrinsic.lean","Step3CLeviCivita.lean","Step3D.lean","Step3DBianchi.lean","Step3DTensor.lean","Step3DIntrinsic.lean","Step3DSymmetry.lean","Step3DRicci.lean","Step3DRicciIntrinsic.lean","Step3DRicciAtlas.lean","Step3DScalar.lean","Step3DScalarAtlas.lean","Step3DRealization.lean","Step3DDifferentialBianchi.lean","Step3DBianchiMetric.lean","Step3DBianchiIntrinsic.lean","Step3DBianchiTensor.lean","Step3DLoweredDerivative.lean","Step3DContractionAlgebra.lean","Step3DRicciDerivative.lean","Step3DScalarDerivative.lean","Step3DContractedBianchi.lean","Step3DEinsteinConservation.lean","Step3DDerivativeTransport.lean","Step3DClosure.lean","Step3DNonflatBenchmark.lean"]), re.M))
+          for name, kind, module, push, pr in final_step3d_checkpoint:
+              reports = [r for n, r in all_reports if n == name]
+              assert reports, name
+              for report in reports:
+                  assert ";".join(sorted(x.strip() for x in report.split(",") if x.strip())) == push == pr, name
+          print("Step 3D 545-declaration final checkpoint ledger matched")
           assert "sorryAx" not in out
           print("Axiom audit passed for all", len(theorems), "theorems and", len(definitions), "definitions")
           PY

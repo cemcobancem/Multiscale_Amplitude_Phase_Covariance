@@ -1,0 +1,2 @@
+# Nonflat benchmark — verified scope
+All 19 declarations (16 theorems, 3 definitions) passed #267/#268 at beecb48fac48e47af6363d962289b705faa954df. Actual metric, inverse, frame, regularity, signature, Christoffel evaluations and derivatives, nonzero curvature regression and actual chart conservation certified. 545 total audited targets; 28 earlier ledgers preserved. See STEP3D_545_CHECKPOINT.md. Release integration remains; no physical emergence claim.

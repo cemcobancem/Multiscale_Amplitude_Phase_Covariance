@@ -1,0 +1,2 @@
+# Step 3D scalar frame checkpoint
+Source 77ff082e7ddf23dfc5bc302d5241ae64b241d943; both push 46253688001 and PR 46253691466 succeeded. All 427 dependencies agree; thirteen historical ledgers matched; 354 theorems, 73 definitions, no forbidden axioms. Freeze Step3DScalar.lean blob 0e496de1d5a61b33749c759c6e4567aa266ffe9f. Scalar frame invariance conditional on raising equations and compatible metric/Ricci transport. Constructed inverse raising, actual scalar chart independence and smooth tangent-field realization remain open. No merge authorization.

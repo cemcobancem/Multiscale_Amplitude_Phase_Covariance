@@ -1,5 +1,9 @@
 # Paper I verification ledger
 
+## Step 3D checkpoint — 1 December 2026
+
+Source 8cafe63b142fd1b00590827539e06a488ea02d81 passed [push #247](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46719986999) and [PR #248](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46720001624). 508 explicit targets (423 theorems, 85 definitions), exact cross-run dependency agreement, 26 prior ledgers passed. [508 ledger](STEP3D_508_AXIOM_AUDIT.tsv); [checkpoint](STEP3D_508_CHECKPOINT.md); [scope review](STEP3D_FINAL_REVIEW.md). Main remains at Step 3C. Final nonflat/representative/tensoriality closure and consolidation pending. No new physics claim.
+
 ## Step 3C checkpoint — 27 November 2026
 
 Commit 9f174c8fde55d87b76eb8faa3861d153d22f8b90 passed push [46048362407](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46048362407) and PR [46048372589](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46048372589). All 323 explicit targets (268 theorems, 55 definitions) audited; zero forbidden dependencies, exact cross-run agreement and all four prior ledgers matched. See [baseline](STEP3C_BASELINE_V1.0.md), [permanent ledger](STEP3C_AXIOM_AUDIT.tsv) and [mathematical review](STEP3C_MATHEMATICAL_REVIEW.md). Source verified; documentation consolidation only; not merged. No Step 3D.
