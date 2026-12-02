@@ -79,8 +79,10 @@ theorem benchmark_inverse_eval (x : E4) (i j : Fin 4) :
     coordinateMetricInverse benchmarkMetric x i j =
       if j = 3 then (if i = j then (1 : ℝ) else 0) / benchmarkWarp x ^ 2
       else minkowskiMetric i j := by
+  have hw : benchmarkWarp x ≠ 0 :=
+    ne_of_gt (benchmark_warp_positive x)
   have hf : benchmarkWarp x ^ 2 ≠ 0 :=
-    pow_ne_zero _ (ne_of_gt (benchmark_warp_positive x))
+    pow_ne_zero _ hw
   have H := chart_constructed_inverse_at benchmarkMetric x
     (benchmark_metric_signature x) i j
   -- Expand the dimension-four sum once, before numerical evaluation.
@@ -91,12 +93,13 @@ theorem benchmark_inverse_eval (x : E4) (i j : Fin 4) :
     norm_num [Fin.ext_iff, Fin.val_natCast] at H ⊢ <;>
     first
     | exact H
-    | linarith only [H]
+    -- norm_num has already factored the zero product into a disjunction.
+    | exact H.resolve_right hw
     | exact (mul_eq_zero.mp H).resolve_right hf
-    | apply (eq_div_iff hf).2
-      simpa using H
-    | field_simp [hf]
-      <;> linarith only [H]
+    -- Handle the diagonal even if norm_num has rewritten division as inverse.
+    | exact (eq_div_iff hf).2 H
+    | simpa only [one_div] using (eq_div_iff hf).2 H
+    | linarith only [H]
 
 theorem benchmark_warp_hasFDerivAt (x : E4) :
     HasFDerivAt benchmarkWarp ((2 * x 1) • P1) x := by
