@@ -29,9 +29,11 @@ theorem step4a_global_tensor_nonnegative {E : Type*}
     (p : Projectivization ℂ E)
     (v : TangentSpace (modelWithCornersSelf ℂ (Fin (Module.finrank ℂ E-1) → ℂ)) p) :
     0 ≤ (projectiveGlobalTensor p v v).re := by
-  unfold projectiveGlobalTensor
-  rw [projective_bilinear_tensor_apply]
-  exact projective_tensor_nonnegative _ _ _
+  -- Force the concrete preferred-chart model, avoiding typeclass search on the tangent alias.
+  change 0 ≤ (projectiveTensor (V := Fin (Module.finrank ℂ E-1) → ℂ)
+    (projectivePreferredLift p) (projectivePreferredChart p p) v v).re
+  exact projective_tensor_nonnegative (V := Fin (Module.finrank ℂ E-1) → ℂ)
+    (projectivePreferredLift p) (projectivePreferredChart p p) v
 
 theorem step4a_real_tensor_phase_invariance {V E : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -89,11 +91,11 @@ theorem step4a_nonzero_kernel (L : (Fin 4 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ)) 
         exact h ⟨v, hn, hz⟩
       simp [hv0]
     · intro hv
-      have hv0 : v = 0 := Submodule.mem_bot.mp hv
+      have hv0 : v = 0 := by simpa using hv
       simp [hv0]
   have hdim := step4a_kernel_dimension L
   rw [hk] at hdim
-  simpa using hdim
+  simp at hdim
 
 theorem step4a_two_dimensional_pullback_degenerate
     (L : (Fin 4 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ))

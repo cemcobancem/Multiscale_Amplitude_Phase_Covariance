@@ -12,3 +12,6 @@ Entry gate: [main CI #273](https://github.com/cemcobancem/Multiscale_Amplitude_P
 A3 full signature and nondegeneracy theorem, explicit witnesses, smooth field and operational assumptions; A4 gauge-invariant physical clock justification remains open. Literature comparison, full checkpoint ledger, freeze and review before Step 4B. No evidence for two physical times or quantum gravity is inferred.
 
 The existing baseline audit runs unchanged. A separate audit checks every new candidate and emits a dependency TSV. Compare push/PR artifacts before recording a permanent checkpoint. No merge at this stage.
+
+## Stabilization of #274/#275
+Both runs failed during compilation of Step4A.lean only. The correction explicitly instantiates the preferred-chart vector model for the global tensor diagonal proof; bottom-submodule membership is eliminated by simplification instead of an invalid lemma name. All 14 declarations and mathematical statements remain unchanged. Early candidate compilation now precedes the full build; historical audit and the separate 14-target audit remain mandatory. Corrected execution results are pending.

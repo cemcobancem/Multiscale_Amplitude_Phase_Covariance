@@ -24,6 +24,8 @@ jobs:
           lake update
       - name: Fetch Mathlib compiled dependencies
         run: lake exe cache get
+      - name: Compile Step 4A early (fail fast)
+        run: lake build Step4A
       - name: Build library explicitly
         run: lake build
       - name: Verify and audit theorem dependencies
