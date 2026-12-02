@@ -12,8 +12,10 @@ theorem step4a_positive_form_dual_exists_unique
     ∃! e : E4, ∀ w, h e w = u w := by
   have hinj : Function.Injective h := by
     intro v w hvw
+    have hzmap : h (v - w) = 0 := by
+      rw [map_sub, hvw, sub_self]
     have hz : h (v - w) (v - w) = 0 := by
-      rw [map_sub, hvw]
+      rw [hzmap]
       simp
     have hv : v - w = 0 := by
       by_contra hn
@@ -32,7 +34,7 @@ theorem step4a_positive_form_dual_exists_unique
   · intro v hv
     apply hinj
     calc
-      h v = u := by ext w; exact hv w
+      h v = u := LinearMap.ext fun z => hv z
       _ = h e := he.symm
 
 theorem step4a_nonzero_dual
@@ -40,8 +42,9 @@ theorem step4a_nonzero_dual
     (hu : u ≠ 0) (e : E4) (he : ∀ w, h e w = u w) : e ≠ 0 := by
   intro he0
   apply hu
-  ext w
-  rw [← he w, he0]
+  apply LinearMap.ext
+  intro z
+  rw [← he z, he0]
   simp
 
 theorem step4a_rank_one_bilinear_split
@@ -149,7 +152,8 @@ theorem step4a_variable_constructed_conservation (x v : E4) :
     Set.univ isOpen_univ x v (Set.mem_univ x)
     (fun y i j => step4a_diagonal_symmetric (step4aVariableStrength y) i j)
     (fun y _ => step4a_diagonal_lorentz_signature _ (step4a_variable_supercritical y))
-    (fun y _ i j => (step4a_variable_metric_smooth i j).contDiffAt)
+    (fun y _ i j => ((step4a_variable_metric_smooth i j).of_le
+      (show (∞ : WithTop ℕ∞) ≤ ⊤ from le_top)).contDiffAt)
     (step4aTimeFrame (Real.sqrt (step4aVariableStrength x - 1))
       (ne_of_gt (Real.sqrt_pos.2 (sub_pos.mpr (step4a_variable_supercritical x)))))
     (step4a_normalized_frame_pair _ _ _
