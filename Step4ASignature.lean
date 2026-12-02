@@ -27,7 +27,7 @@ theorem step4a_covector_decompose
   refine ⟨u v / u e, v - (u v / u e) • e, ?_, ?_⟩
   · abel
   · rw [map_sub, map_smul, smul_eq_mul]
-    field_simp
+    field_simp <;> ring
 
 theorem step4a_rank_one_split
     (h : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (u : V →ₗ[ℝ] ℝ) (lam a : ℝ)
@@ -58,7 +58,7 @@ theorem step4a_rank_one_subcritical
       rw [hv, ha, hw0]
       simp
     rw [hw0]
-    simp only [map_zero, LinearMap.zero_apply, add_zero]
+    simp only [map_zero, add_zero]
     exact mul_pos (sq_pos_of_ne_zero ha) hpos
   · exact add_pos_of_nonneg_of_pos (mul_nonneg (sq_nonneg a) hpos.le) (hp w hw0)
 

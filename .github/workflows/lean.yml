@@ -499,6 +499,7 @@ jobs:
           set -euo pipefail
           test "$(git hash-object STEP3D_545_AXIOM_AUDIT.tsv)" = 4fe05364ec49852d75745d53e9a89772329b990e
           test "$(git hash-object Step4A.lean)" = b0ef78233ca63ae43c0efcf8bff4049d8ce90ad7
+          test "$(git hash-object STEP4A_559_AXIOM_AUDIT.tsv)" = 16523c3ebdfd188e004708a51052fd8351880a72
           lake env lean Step4A.lean | tee step4a-axiom-audit.log
           lake env lean Step4ASignature.lean | tee -a step4a-axiom-audit.log
           python3 - <<'PY'
