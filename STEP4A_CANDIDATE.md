@@ -15,3 +15,5 @@ The existing baseline audit runs unchanged. A separate audit checks every new ca
 
 ## Stabilization of #274/#275
 Both runs failed during compilation of Step4A.lean only. The correction explicitly instantiates the preferred-chart vector model for the global tensor diagonal proof; bottom-submodule membership is eliminated by simplification instead of an invalid lemma name. All 14 declarations and mathematical statements remain unchanged. Early candidate compilation now precedes the full build; historical audit and the separate 14-target audit remain mandatory. Corrected execution results are pending.
+
+See [verified 559 checkpoint and next candidate](STEP4A_559_CHECKPOINT.md).
