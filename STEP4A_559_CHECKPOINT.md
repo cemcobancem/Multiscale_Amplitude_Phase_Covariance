@@ -6,3 +6,5 @@ New candidate adds ten theorems for pointwise rank-one signature: symmetric form
 
 ## Stabilization of runs #278 and #279
 Both failed in the early build at the same residual goal in step4a_covector_decompose: `u v * (1 - 1) = 0`. Close the field_simp residual with ring. The two dependent positivity proofs are unchanged. Remove an unused simp argument. All ten theorem statements and the 559 verified declarations are preserved. Add a frozen hash check for the cumulative 559 ledger; full CI remains mandatory. Corrected run results pending.
+
+See [569 verified checkpoint](STEP4A_569_CHECKPOINT.md).
