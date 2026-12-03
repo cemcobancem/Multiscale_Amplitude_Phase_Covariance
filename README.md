@@ -4,9 +4,11 @@
 
 This repository contains Lean 4 formalization and scientific research records investigating whether information and phase structure can constrain or generate effective spacetime geometry. It is a research programme, not an established quantum gravity theory. We distinguish mathematical theorems, physical hypotheses and experimental evidence.
 
-## Status — 2 December 2026
+## Status — 3 December 2026
 
 **Step 3D mathematical scope complete: 545 verified declarations (455 theorems, 90 definitions).** [Push #267](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46840896677) and [PR #268](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46840906634) passed at source beecb48fac48e47af6363d962289b705faa954df. All 545 dependencies agree, all 526 preceding dependencies and 28 historical ledgers are preserved, and no unauthorized axioms are reported. [Final checkpoint](STEP3D_545_CHECKPOINT.md) · [audit ledger](STEP3D_545_AXIOM_AUDIT.tsv) · [scope review](STEP3D_FINAL_REVIEW.md) · [v1.0 release record](STEP3D_BASELINE_V1.0.md). PR #21 was merged; fresh [main CI #273](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46881999774) passed. Step 4A candidate development is now permitted. See [candidate scope](STEP4A_CANDIDATE.md); no new proof is certified until its CI passes.
+
+**Step 4A research branch:** 621 audited declarations (523 theorems, 98 definitions) verified in [#298](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/47064118354) and [#299](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/47064127980). See [checkpoint](STEP4A_621_CHECKPOINT.md) and [publication readiness](PAPER_I_PUBLICATION_READINESS.md). The 630-target torus tangent candidate is not yet certified. Main remains at the frozen Step 3D release.
 
 ## 1. The scientific question
 

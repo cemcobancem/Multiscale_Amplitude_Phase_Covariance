@@ -8,3 +8,5 @@ Remaining: actual torus manifold tangent-map integration; explicit coordinate/ga
 
 ## Stabilization of runs #296 and #297
 Both failed during early compilation with identical diagnostics: residual equalities between equivalent Fin 4 numeral representations in the standard coordinate expansion, and an unclosed real inequality 1 < 0 in the nonzero-covector proof. Close the finite index equalities by definitional equality or congruence and decidability; use norm_num to discharge the impossible inequality. All ten declaration statements, all 611 preceding declarations, the permanent ledgers, and the full audit pipeline remain unchanged. Corrected CI is required before expanding the inventory or merging.
+
+See [621 verified checkpoint and torus candidate](STEP4A_621_CHECKPOINT.md).
