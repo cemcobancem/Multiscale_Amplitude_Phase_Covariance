@@ -42,3 +42,6 @@ The actual fixed torus manifold obstruction is verified. The first modular tange
 
 ## Refined hexagonal no-go proof plan
 [Exact invariant-form classification](PAPER_I_HEX_INVARIANT_FORM_SPEC.md) replaces the need for an abstract spectral-theorem proof at this stage. All invariant symmetric forms are parametrized by two scalar coefficients, with determinant 9 a² b²/16 and even index whenever nondegenerate. The statement is analytically checked but remains a future Lean implementation after 643-target stabilization.
+
+## 659 checkpoint and finite information rank
+The explicit hexagonal invariant Lorentzian obstruction is verified. See [finite lattice rank certificate and independent numerical benchmark](STEP4A_659_CHECKPOINT.md). The full state-space theorem, infinite lattice analytic control and physical dynamics remain open.

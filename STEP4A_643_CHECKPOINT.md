@@ -6,3 +6,5 @@ New 16 candidates (14 theorems, 2 definitions), 659 total. Connect the actual he
 
 ## Stabilization of #308 and #309
 Both early builds failed with five identical diagnostics in Step4AHexInvariant.lean. Mark the real-division definition noncomputable (the mathematical body is unchanged); expand the sixteen diagonalizer-square entries explicitly to real arithmetic; reduce congrArg determinant hypotheses to explicit determinant expressions before rewriting; evaluate the diagonal products at all four concrete indices. The invariant-form classification and converse produced no errors. No candidate statement has been weakened, all 16 targets and all 643 verified targets and ledgers remain preserved. The workflow already recognizes noncomputable definitions. Full paired compilation and audit remain mandatory before expanding the inventory. Main unchanged.
+
+See [659 checkpoint and finite lattice information candidate](STEP4A_659_CHECKPOINT.md).

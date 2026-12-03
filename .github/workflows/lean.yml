@@ -32,7 +32,7 @@ jobs:
           python3 - <<'PY'
           import csv, re
           from pathlib import Path
-          modules = ["Step4A.lean", "Step4ASignature.lean", "Step4AFrame.lean", "Step4AGeneral.lean", "Step4AAdapted.lean", "Step4ACurvature.lean", "Step4ASmoothField.lean", "Step4ATorus.lean", "Step4AModularBoundary.lean", "Step4AHexInvariant.lean"]
+          modules = ["Step4A.lean", "Step4ASignature.lean", "Step4AFrame.lean", "Step4AGeneral.lean", "Step4AAdapted.lean", "Step4ACurvature.lean", "Step4ASmoothField.lean", "Step4ATorus.lean", "Step4AModularBoundary.lean", "Step4AHexInvariant.lean", "Step4ALatticeInformation.lean"]
           entries = []
           for module in modules:
               source = Path(module).read_text()
@@ -43,16 +43,16 @@ jobs:
               assert {r[0] for r in ds} == set(prints), module
               assert not re.search(r"\b(sorry|admit|axiom|unsafe)\b", source), module
               entries.extend(ds)
-          assert len(entries) == 114 and len({r[0] for r in entries}) == 114
-          assert sum(r[1] == "theorem" for r in entries) == 101
+          assert len(entries) == 125 and len({r[0] for r in entries}) == 125
+          assert sum(r[1] == "theorem" for r in entries) == 108
           with Path("STEP4A_569_OBSERVED_AUDIT.tsv").open() as f:
               rows = list(csv.reader(f, delimiter="\t"))[1:]
           assert len(rows) == 569 and len({r[0] for r in rows}) == 569
           assert {tuple(r[:3]) for r in rows[545:]} == set(entries[:24])
-          print("Static inventory verified: 643 verified prior targets, 16 new invariant-form candidates")
+          print("Static inventory verified: 659 verified prior targets, 11 new lattice information candidates")
           PY
       - name: Compile Step 4A early (fail fast)
-        run: lake build Step4AHexInvariant
+        run: lake build Step4ALatticeInformation
       - name: Build library explicitly
         run: lake build
       - name: Verify and audit theorem dependencies
@@ -542,6 +542,8 @@ jobs:
           test "$(git hash-object Step4ATorus.lean)" = 8ffa697b7ab7f27f3f7b80c07d5868a2257ec0cb
           test "$(git hash-object STEP4A_643_AXIOM_AUDIT.tsv)" = fcbaaaf141019700ab288b8c13d0f41cd6f4f45f
           test "$(git hash-object Step4AModularBoundary.lean)" = 398b67cac5b1fcffb6f3e9bede55cd191bdf66ec
+          test "$(git hash-object STEP4A_659_AXIOM_AUDIT.tsv)" = 5a3a3d16d8a6b2337230ce0377720d3ace48d277
+          test "$(git hash-object Step4AHexInvariant.lean)" = 3ed7c8e42c2bf7ce7d1d9b4ba1978594842f64cf
           lake env lean Step4A.lean | tee step4a-axiom-audit.log
           lake env lean Step4ASignature.lean | tee -a step4a-axiom-audit.log
           lake env lean Step4AFrame.lean | tee -a step4a-axiom-audit.log
@@ -552,17 +554,18 @@ jobs:
           lake env lean Step4ATorus.lean | tee -a step4a-axiom-audit.log
           lake env lean Step4AModularBoundary.lean | tee -a step4a-axiom-audit.log
           lake env lean Step4AHexInvariant.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4ALatticeInformation.lean | tee -a step4a-axiom-audit.log
           python3 - <<'PY'
           import re, csv
           from pathlib import Path
-          source = Path("Step4A.lean").read_text() + "\n" + Path("Step4ASignature.lean").read_text() + "\n" + Path("Step4AFrame.lean").read_text() + "\n" + Path("Step4AGeneral.lean").read_text() + "\n" + Path("Step4AAdapted.lean").read_text() + "\n" + Path("Step4ACurvature.lean").read_text() + "\n" + Path("Step4ASmoothField.lean").read_text() + "\n" + Path("Step4ATorus.lean").read_text() + "\n" + Path("Step4AModularBoundary.lean").read_text() + "\n" + Path("Step4AHexInvariant.lean").read_text()
+          source = Path("Step4A.lean").read_text() + "\n" + Path("Step4ASignature.lean").read_text() + "\n" + Path("Step4AFrame.lean").read_text() + "\n" + Path("Step4AGeneral.lean").read_text() + "\n" + Path("Step4AAdapted.lean").read_text() + "\n" + Path("Step4ACurvature.lean").read_text() + "\n" + Path("Step4ASmoothField.lean").read_text() + "\n" + Path("Step4ATorus.lean").read_text() + "\n" + Path("Step4AModularBoundary.lean").read_text() + "\n" + Path("Step4AHexInvariant.lean").read_text() + "\n" + Path("Step4ALatticeInformation.lean").read_text()
           out = Path("step4a-axiom-audit.log").read_text()
           names = {"MicroMacro." + n: k.removeprefix("noncomputable ") for k, n in re.findall(r"^(theorem|(?:noncomputable )?def) (\w+)", source, re.M)}
           printed = re.findall(r"^#print axioms (MicroMacro\.\w+)$", source, re.M)
-          assert len(names) == 114 == len(printed) == len(set(printed))
+          assert len(names) == 125 == len(printed) == len(set(printed))
           assert set(names) == set(printed)
-          assert sum(k == "theorem" for k in names.values()) == 101
-          assert sum(k == "def" for k in names.values()) == 13
+          assert sum(k == "theorem" for k in names.values()) == 108
+          assert sum(k == "def" for k in names.values()) == 17
           assert not re.search(r"\b(sorry|admit|axiom|unsafe)\b", source)
           assert "sorryAx" not in out
           allowed = {"propext", "Classical.choice", "Quot.sound"}
@@ -658,11 +661,20 @@ jobs:
           for name, kind, mod, push, pr in modular[545:]:
               assert reports[name] == push == pr, name
           print("Step 4A 643-declaration permanent checkpoint matched")
+          with Path("STEP4A_659_AXIOM_AUDIT.tsv").open() as f:
+              hexrows = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(hexrows) == 659 and len({r[0] for r in hexrows}) == 659
+          assert hexrows[:643] == modular
+          hex_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AHexInvariant.lean").read_text(), re.M))
+          assert {r[0] for r in hexrows[643:]} == hex_names
+          for name, kind, mod, push, pr in hexrows[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 659-declaration permanent checkpoint matched")
           with Path("step4a-axiom-audit.tsv").open("w") as f:
               w = csv.writer(f, delimiter="\t", lineterminator="\n")
               w.writerow(["declaration", "kind", "module", "axioms"])
               for name, kind in names.items():
-                  w.writerow([name, kind, "Step4A.lean" if name in old_names else ("Step4ASignature.lean" if name in sig_names else ("Step4AFrame.lean" if name in frame_names else ("Step4AGeneral.lean" if name in general_names else ("Step4AAdapted.lean" if name in adapted_names else ("Step4ACurvature.lean" if name in curvature_names else ("Step4ASmoothField.lean" if name in smooth_names else ("Step4ATorus.lean" if name in torus_names else ("Step4AModularBoundary.lean" if name in modular_names else "Step4AHexInvariant.lean")))))))), reports[name]])
+                  w.writerow([name, kind, "Step4A.lean" if name in old_names else ("Step4ASignature.lean" if name in sig_names else ("Step4AFrame.lean" if name in frame_names else ("Step4AGeneral.lean" if name in general_names else ("Step4AAdapted.lean" if name in adapted_names else ("Step4ACurvature.lean" if name in curvature_names else ("Step4ASmoothField.lean" if name in smooth_names else ("Step4ATorus.lean" if name in torus_names else ("Step4AModularBoundary.lean" if name in modular_names else ("Step4AHexInvariant.lean" if name in hex_names else "Step4ALatticeInformation.lean"))))))))), reports[name]])
           print("Step 4A candidate audit passed:", len(names), "new declarations; 545 prior targets checked separately")
           PY
       - name: Record toolchain
