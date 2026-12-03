@@ -51,8 +51,10 @@ theorem step4a_positive_form_basis_extension
   have ho : Orthonormal ℝ (S.restrict v) := by
     rw [orthonormal_iff_ite]
     intro i j
-    have hi : i.val = 0 := by simpa [S] using i.property
-    have hj : j.val = 0 := by simpa [S] using j.property
+    have hi : i.val = 0 := Set.mem_singleton_iff.mp
+      (show i.val ∈ ({0} : Set (Fin 4)) from i.property)
+    have hj : j.val = 0 := Set.mem_singleton_iff.mp
+      (show j.val ∈ ({0} : Set (Fin 4)) from j.property)
     have hij : i = j := Subtype.ext (hi.trans hj.symm)
     subst j
     simp only [if_pos rfl]

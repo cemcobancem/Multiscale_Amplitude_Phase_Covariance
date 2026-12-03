@@ -6,3 +6,6 @@ The next 7 theorem candidates construct an auxiliary real inner product from the
 
 ## Stabilization of #288 and #289
 Both failed during early compilation of Step4AAdapted.lean with identical diagnostics. Specify the scalar field explicitly for the local norm and normed-space construction. Normalize the dual using denominator clearing and the existing square-root-square equality, without rewriting the square-root argument. Supply the reverse index inequality for off-diagonal entries. Make the singleton conditional simplification robust. All seven theorem statements and the complete 591 verified baseline remain unchanged. No new declarations or assumptions; corrected full CI and cumulative dependency audit required before further extension. No merge.
+
+## Stabilization of #290 and #291
+Both runs failed only at the singleton membership deductions in lines 54–55. The earlier scalar inference, normalized dual and off-diagonal fixes no longer produce errors. Replace broad simplification of subtype membership by Set.mem_singleton_iff.mp with explicitly typed membership proofs. This avoids the simplifier reducing the hypothesis to True. Preserve all seven theorem statements, existing proof sources, 591-declaration ledger and complete audit pipeline. Corrected CI remains required before expansion or merge.
