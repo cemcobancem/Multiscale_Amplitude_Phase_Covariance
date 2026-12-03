@@ -1,6 +1,6 @@
 name = "PaperI"
 version = "0.2.0"
-defaultTargets = ["Covariance", "Step3A", "Step3B", "Step3C", "Step3CAtlas", "Step3CManifold", "Step3CSmooth", "Step3CIntrinsic", "Step3CLeviCivita", "Step3D", "Step3DBianchi", "Step3DTensor", "Step3DIntrinsic", "Step3DSymmetry", "Step3DRicci", "Step3DRicciIntrinsic", "Step3DRicciAtlas", "Step3DScalar", "Step3DScalarAtlas", "Step3DRealization", "Step3DDifferentialBianchi", "Step3DBianchiMetric", "Step3DBianchiIntrinsic", "Step3DBianchiTensor", "Step3DLoweredDerivative", "Step3DContractionAlgebra", "Step3DRicciDerivative", "Step3DScalarDerivative", "Step3DContractedBianchi", "Step3DEinsteinConservation", "Step3DDerivativeTransport", "Step3DClosure", "Step3DNonflatBenchmark", "Step4A", "Step4ASignature", "Step4AFrame", "Step4AGeneral", "Step4AAdapted", "Step4ACurvature"]
+defaultTargets = ["Covariance", "Step3A", "Step3B", "Step3C", "Step3CAtlas", "Step3CManifold", "Step3CSmooth", "Step3CIntrinsic", "Step3CLeviCivita", "Step3D", "Step3DBianchi", "Step3DTensor", "Step3DIntrinsic", "Step3DSymmetry", "Step3DRicci", "Step3DRicciIntrinsic", "Step3DRicciAtlas", "Step3DScalar", "Step3DScalarAtlas", "Step3DRealization", "Step3DDifferentialBianchi", "Step3DBianchiMetric", "Step3DBianchiIntrinsic", "Step3DBianchiTensor", "Step3DLoweredDerivative", "Step3DContractionAlgebra", "Step3DRicciDerivative", "Step3DScalarDerivative", "Step3DContractedBianchi", "Step3DEinsteinConservation", "Step3DDerivativeTransport", "Step3DClosure", "Step3DNonflatBenchmark", "Step4A", "Step4ASignature", "Step4AFrame", "Step4AGeneral", "Step4AAdapted", "Step4ACurvature", "Step4ASmoothField"]
 
 [[require]]
 name = "mathlib"
@@ -123,3 +123,6 @@ name = "Step4AAdapted"
 
 [[lean_lib]]
 name = "Step4ACurvature"
+
+[[lean_lib]]
+name = "Step4ASmoothField"
