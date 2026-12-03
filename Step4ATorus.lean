@@ -67,7 +67,7 @@ local notation "W1" => (EuclideanSpace ℝ (Fin 1))
 local notation "W2" => (W1 × W1)
 local notation "T2" => (C1 × C1)
 local notation "I1" => (modelWithCornersSelf ℝ W1)
-local notation "I2" => ((I1).prod I1)
+local notation "I2" => (ModelWithCorners.prod I1 I1)
 local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1) :=
   ⟨by simp⟩
 

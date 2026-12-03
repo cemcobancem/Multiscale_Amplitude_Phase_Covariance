@@ -122,3 +122,6 @@ CI checks the explicit audit inventory, historical dependency ledgers and frozen
 [Step 2 v1.0](STEP2_BASELINE_V1.0.md) (174 declarations, PR #17); [Step 3A](STEP3A_BASELINE_V1.0.md) (198, PR #18); [Step 3B](STEP3B_BASELINE_V1.0.md) (217, PR #19); [Step 3C](STEP3C_BASELINE_V1.0.md) (323, PR #20; [main CI](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46124949894)). [Step 3D history](STEP3D_CURVATURE.md).
 
 No proof of the Riemann Hypothesis, physical unification, black-hole microstate counting or completed quantum gravity theory is claimed.
+
+## Option B research direction (3 December 2026)
+See [candidate modular information geometry and clock obstruction](PAPER_I_OPTION_B_NOVELTY.md). This proposed rank-completion and modular fixed-point analysis is not yet certified or established as novel. The 630-target torus candidate is under compilation stabilization; 621 declarations remain verified.
