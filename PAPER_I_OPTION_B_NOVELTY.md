@@ -45,3 +45,6 @@ The actual fixed torus manifold obstruction is verified. The first modular tange
 
 ## 659 checkpoint and finite information rank
 The explicit hexagonal invariant Lorentzian obstruction is verified. See [finite lattice rank certificate and independent numerical benchmark](STEP4A_659_CHECKPOINT.md). The full state-space theorem, infinite lattice analytic control and physical dynamics remain open.
+
+## 670 checkpoint
+Finite lattice strict information positivity is verified. The next finite normalized complex component derivative candidate is in Step4AFiniteState.lean. See [checkpoint and scope](STEP4A_670_CHECKPOINT.md).
