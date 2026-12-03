@@ -18,7 +18,8 @@ theorem step4a_standard_expansion (v : E4) :
     v = v 0 • b4 0 + v 1 • b4 1 + v 2 • b4 2 + v 3 • b4 3 := by
   funext k
   fin_cases k <;> norm_num [Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-    Pi.single_apply, Fin.ext_iff, Fin.val_natCast]
+    Pi.single_apply, Fin.ext_iff, Fin.val_natCast] <;>
+    first | rfl | (congr 1 <;> decide)
 
 theorem step4a_field_metric_pair (h : E4 → H4) (u : E4 → U4) (lam : E4 → ℝ)
     (x v w : E4) :
@@ -53,7 +54,7 @@ theorem step4a_field_metric_signature (h : E4 → H4) (u : E4 → U4)
   have hu : u x ≠ 0 := by
     intro hz
     rw [hz] at hc
-    simp at hc
+    norm_num at hc
   obtain ⟨F,hF⟩ := step4a_general_rank_one_lorentz_frame (h x) (u x)
     (lam x) hs hp hu e he hc
   refine ⟨F,?_⟩
