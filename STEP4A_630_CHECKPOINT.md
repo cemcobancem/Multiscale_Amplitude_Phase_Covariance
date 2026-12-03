@@ -10,3 +10,5 @@ A1 actual Step 2 information metric positivity and common-phase gauge invariance
 
 ## Stabilization of #304/#305
 Both early builds failed at four occurrences of matrix transpose on local notation (S2.transpose, A2.transpose, Ai2.transpose), with downstream unsolved goals. Replace those four occurrences by the explicit Matrix.transpose function. No changes to the intended mathematical statements, proof tactics, declaration inventory or historical audit ledgers. The other nine targets reported no compilation error. Corrected full CI still required. Next proof plan: [exact invariant-form classification](PAPER_I_HEX_INVARIANT_FORM_SPEC.md), checked analytically by symbolic algebra, not Lean-certified. No merge.
+
+See [643 verified checkpoint and invariant-form candidate](STEP4A_643_CHECKPOINT.md).

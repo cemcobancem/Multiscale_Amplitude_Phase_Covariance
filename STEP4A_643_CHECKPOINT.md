@@ -1,0 +1,5 @@
+# Step 4A — 643 verified declarations; hexagonal invariant-form candidate
+
+3 December 2026. Push #306 (47103919046) and PR #307 (47103926411) succeeded on aa0ddbf1eb3607a07c105e5f08873323dfd8c0e5. All 643 explicit targets (542 theorems, 101 definitions) match across their reports, including all 630 prior dependencies. Permanent ledger and verified boundary proof source preserved.
+
+New 16 candidates (14 theorems, 2 definitions), 659 total. Connect the actual hexagonal tuple action to its four-dimensional matrix representation; prove necessity and sufficiency of the two-parameter invariant symmetric form family, exact diagonal congruence, determinant, degeneracy criterion, and negative determinant of every Step 3A Lorentzian form using its actual frame definition. The final candidate excludes all invariant Lorentzian forms in this explicit representation, independent of the rank-one ansatz. The proof uses determinant congruence rather than a spectral assumption. Candidate awaits CI; no merge. The state-space tangent identification, full-rank QGT and modular covariance, scientific originality and physical relevance remain open. Main unchanged.

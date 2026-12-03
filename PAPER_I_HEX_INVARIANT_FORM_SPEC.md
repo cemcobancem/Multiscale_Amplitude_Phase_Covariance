@@ -9,3 +9,6 @@ Conversely every such matrix is invariant. The eigenvalues are a/2, 3a/2, b/2, 3
 Exact symbolic verification: solve the ten independent scalar equations in D^T G D-G=0 for a generic symmetric 4×4 G with ten variables. The solution leaves two independent parameters with off-diagonal entries as above; determinant and eigenvalues agree. Reproduce independently in Lean using explicit finite matrices, entry extraction, linear combinations, converse and determinant evaluation. Connect to Step 3A hasLorentzSignature using determinant congruence and the negative determinant of the Minkowski metric. Do not assume a negative eigenline or metric ansatz in the theorem.
 
 Scope: this is an obstruction at the specified isotropy representation, not a proof of actual Lorentzian spacetime emergence, global topology, a physical clock or a novel fundamental law. The tangent identification for the actual variable-shape toroidal manifold, invariant positive QGT and literature originality comparison remain outstanding. The result follows from familiar finite-group representation algebra; originality of this application is unestablished.
+
+## Implementation candidate
+The 643 entry gate passed. See Step4AHexInvariant.lean for the new candidate proof, including the actual Step 3A signature obstruction. Certification requires paired CI.
