@@ -126,7 +126,11 @@ theorem step4b_tilt_state_derivative {ι : Type*} (s : Finset ι)
       (2 * step4bTiltProbability s x a i t *
         (a i - step4bTiltMean s x a t))) = a i - step4bTiltMean s x a t := by
     field_simp [hn] <;> ring
-  simpa [step4bTiltState, fderiv_deriv, ContinuousLinearMap.smulRight_apply, he] using h
+  -- Evaluate the real derivative maps before simplifying any complex coercions.
+  simp only [fderiv_deriv, ContinuousLinearMap.smulRight_apply,
+    ContinuousLinearMap.one_apply, one_smul] at h
+  rw [he] at h
+  exact h
 
 end MicroMacro
 
