@@ -36,3 +36,6 @@ Potential contribution: a combined rank-completion and modular isotropy no-go fo
 5. Step 4D prove the stronger hexagonal no-go and square time-orientation obstruction. Evaluate evasion by independent reference structure and whether it can be physically justified without inserting a time direction. Avoid claiming a derived clock if the obstruction holds.
 6. Step 4E apply existing conservation results only once metric and mapping hypotheses are independently supplied. Step 4F: operational state-preparation and QGT tomography can test the model formula/positivity and covariance; this is standard quantum mechanics and not a test of new gravity. A separate independently specified clock or dynamical coupling must yield a discriminating observable, or report a scoped no-go. Existing visibility ansatz is not unique to BBGM.
 7. Manuscript contribution gate: prove and formalize the combined result, establish novelty relative to literature, distinguish model from physical spacetime, and report reproducible calculations and limitations. No publication guarantee.
+
+## 630 checkpoint entry
+The actual fixed torus manifold obstruction is verified. The first modular tangent algebra candidate is in Step4AModularBoundary.lean. See [checkpoint and scope review](STEP4A_630_CHECKPOINT.md). The full geometric identification and originality review remain open.

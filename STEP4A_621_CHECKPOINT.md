@@ -8,3 +8,5 @@ Remaining Step 4A: explicit gauge/operational assumptions, novelty comparison an
 
 ## Stabilization of #300/#301
 Both runs failed at the I2 notation declaration: Lean quotation precheck rejects projection syntax (I1).prod. Replace with the explicit ModelWithCorners.prod I1 I1, using the pinned Mathlib definition. The other diagnostics are downstream elaboration errors. All nine candidate statements, 621 verified declarations, ledgers and CI remain unchanged. Paired CI required. Owner selected Option B; see [new contribution specification](PAPER_I_OPTION_B_NOVELTY.md).
+
+See [630 verified checkpoint and modular boundary candidate](STEP4A_630_CHECKPOINT.md).
