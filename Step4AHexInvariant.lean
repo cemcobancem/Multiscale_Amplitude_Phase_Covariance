@@ -13,7 +13,7 @@ local notation "J4" => (!![1,1,0,0; 1,-1,0,0; 0,0,1,-1; 0,0,-1,-1] : M4)
 def step4bHexMatrix : M4 :=
   !![0,-1,0,0; 1,1,0,0; 0,0,0,-1; 0,0,1,-1]
 
-def step4bHexInvariantForm (a b : ℝ) : M4 :=
+noncomputable def step4bHexInvariantForm (a b : ℝ) : M4 :=
   !![a,a/2,0,0; a/2,a,0,0; 0,0,b,-b/2; 0,0,-b/2,b]
 
 theorem step4b_hex_matrix_action (v : E4) :
@@ -111,8 +111,39 @@ theorem step4b_hex_form_iff (G : M4) :
 theorem step4b_hex_diagonalizer_square :
     J4 * J4 = Matrix.diagonal (fun _ : Fin 4 => (2 : ℝ)) := by
   ext i j
-  fin_cases i <;> fin_cases j <;>
-    norm_num [Matrix.mul_apply, Matrix.diagonal_apply, Fin.sum_univ_four]
+  fin_cases i <;> fin_cases j <;> rw [Matrix.mul_apply, Fin.sum_univ_four]
+  · change (1 : ℝ) * (1 : ℝ) + (1 : ℝ) * (1 : ℝ) + (0 : ℝ) * (0 : ℝ) + (0 : ℝ) * (0 : ℝ) = 2
+    norm_num
+  · change (1 : ℝ) * (1 : ℝ) + (1 : ℝ) * (-1 : ℝ) + (0 : ℝ) * (0 : ℝ) + (0 : ℝ) * (0 : ℝ) = 0
+    norm_num
+  · change (1 : ℝ) * (0 : ℝ) + (1 : ℝ) * (0 : ℝ) + (0 : ℝ) * (1 : ℝ) + (0 : ℝ) * (-1 : ℝ) = 0
+    norm_num
+  · change (1 : ℝ) * (0 : ℝ) + (1 : ℝ) * (0 : ℝ) + (0 : ℝ) * (-1 : ℝ) + (0 : ℝ) * (-1 : ℝ) = 0
+    norm_num
+  · change (1 : ℝ) * (1 : ℝ) + (-1 : ℝ) * (1 : ℝ) + (0 : ℝ) * (0 : ℝ) + (0 : ℝ) * (0 : ℝ) = 0
+    norm_num
+  · change (1 : ℝ) * (1 : ℝ) + (-1 : ℝ) * (-1 : ℝ) + (0 : ℝ) * (0 : ℝ) + (0 : ℝ) * (0 : ℝ) = 2
+    norm_num
+  · change (1 : ℝ) * (0 : ℝ) + (-1 : ℝ) * (0 : ℝ) + (0 : ℝ) * (1 : ℝ) + (0 : ℝ) * (-1 : ℝ) = 0
+    norm_num
+  · change (1 : ℝ) * (0 : ℝ) + (-1 : ℝ) * (0 : ℝ) + (0 : ℝ) * (-1 : ℝ) + (0 : ℝ) * (-1 : ℝ) = 0
+    norm_num
+  · change (0 : ℝ) * (1 : ℝ) + (0 : ℝ) * (1 : ℝ) + (1 : ℝ) * (0 : ℝ) + (-1 : ℝ) * (0 : ℝ) = 0
+    norm_num
+  · change (0 : ℝ) * (1 : ℝ) + (0 : ℝ) * (-1 : ℝ) + (1 : ℝ) * (0 : ℝ) + (-1 : ℝ) * (0 : ℝ) = 0
+    norm_num
+  · change (0 : ℝ) * (0 : ℝ) + (0 : ℝ) * (0 : ℝ) + (1 : ℝ) * (1 : ℝ) + (-1 : ℝ) * (-1 : ℝ) = 2
+    norm_num
+  · change (0 : ℝ) * (0 : ℝ) + (0 : ℝ) * (0 : ℝ) + (1 : ℝ) * (-1 : ℝ) + (-1 : ℝ) * (-1 : ℝ) = 0
+    norm_num
+  · change (0 : ℝ) * (1 : ℝ) + (0 : ℝ) * (1 : ℝ) + (-1 : ℝ) * (0 : ℝ) + (-1 : ℝ) * (0 : ℝ) = 0
+    norm_num
+  · change (0 : ℝ) * (1 : ℝ) + (0 : ℝ) * (-1 : ℝ) + (-1 : ℝ) * (0 : ℝ) + (-1 : ℝ) * (0 : ℝ) = 0
+    norm_num
+  · change (0 : ℝ) * (0 : ℝ) + (0 : ℝ) * (0 : ℝ) + (-1 : ℝ) * (1 : ℝ) + (-1 : ℝ) * (-1 : ℝ) = 0
+    norm_num
+  · change (0 : ℝ) * (0 : ℝ) + (0 : ℝ) * (0 : ℝ) + (-1 : ℝ) * (-1 : ℝ) + (-1 : ℝ) * (-1 : ℝ) = 2
+    norm_num
 
 theorem step4b_hex_form_diagonal_congruence (a b : ℝ) :
     Matrix.transpose J4 * step4bHexInvariantForm a b * J4 =
@@ -125,12 +156,19 @@ theorem step4b_hex_form_diagonal_congruence (a b : ℝ) :
 theorem step4b_hex_form_determinant (a b : ℝ) :
     Matrix.det (step4bHexInvariantForm a b) = 9*a^2*b^2/16 := by
   have hj := congrArg (fun M : M4 => Matrix.det M) step4b_hex_diagonalizer_square
+  change Matrix.det (J4 * J4) = Matrix.det (Matrix.diagonal (fun _ : Fin 4 => (2 : ℝ))) at hj
   rw [Matrix.det_mul, Matrix.det_diagonal] at hj
   norm_num [Fin.prod_univ_four] at hj
   have hd := congrArg (fun M : M4 => Matrix.det M)
     (step4b_hex_form_diagonal_congruence a b)
+  change Matrix.det (Matrix.transpose J4 * step4bHexInvariantForm a b * J4) =
+    Matrix.det (Matrix.diagonal (![3*a,a,3*b,b] : E4)) at hd
   rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, Matrix.det_diagonal] at hd
-  simp [Fin.prod_univ_four] at hd
+  have h0 : (![3*a,a,3*b,b] : E4) 0 = 3*a := rfl
+  have h1 : (![3*a,a,3*b,b] : E4) 1 = a := rfl
+  have h2 : (![3*a,a,3*b,b] : E4) 2 = 3*b := rfl
+  have h3 : (![3*a,a,3*b,b] : E4) 3 = b := rfl
+  simp only [Fin.prod_univ_four, h0, h1, h2, h3] at hd
   have hfactor :
       Matrix.det J4 * Matrix.det (step4bHexInvariantForm a b) * Matrix.det J4 =
         16 * Matrix.det (step4bHexInvariantForm a b) := by
@@ -139,7 +177,7 @@ theorem step4b_hex_form_determinant (a b : ℝ) :
           Matrix.det (step4bHexInvariantForm a b) := by ring
       _ = _ := by rw [hj]
   rw [hfactor] at hd
-  linarith only [hd]
+  nlinarith only [hd]
 
 theorem step4b_hex_invariant_det_nonnegative (G : M4)
     (hs : ∀ i j, G i j = G j i)
@@ -176,7 +214,9 @@ theorem step4b_minkowski_det :
     fin_cases i <;> fin_cases j <;>
       norm_num [minkowskiMetric, Matrix.diagonal_apply, Fin.ext_iff, Fin.val_natCast]
   rw [h, Matrix.det_diagonal]
-  norm_num [Fin.prod_univ_four]
+  rw [Fin.prod_univ_four]
+  change (-1 : ℝ) * 1 * 1 * 1 = -1
+  norm_num
 
 theorem step4b_lorentz_det_negative (G : M4) (hs : hasLorentzSignature G) :
     Matrix.det G < 0 := by
@@ -189,6 +229,7 @@ theorem step4b_lorentz_det_negative (G : M4) (hs : hasLorentzSignature G) :
       minkowskiMetric i j
     rw [hF, chart_coordinate_pair_basis]
   have hd := congrArg (fun M : M4 => Matrix.det M) hc
+  change Matrix.det (Matrix.transpose E * G * E) = Matrix.det (Matrix.of minkowskiMetric) at hd
   rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, step4b_minkowski_det] at hd
   by_contra hn
   have hG : 0 ≤ Matrix.det G := le_of_not_gt hn
