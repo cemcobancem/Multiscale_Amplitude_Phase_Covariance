@@ -43,8 +43,8 @@ theorem step4a_positive_form_basis_extension
         by_contra hn
         exact (ne_of_gt (hp v hn)) hv }
   letI : InnerProductSpace.Core ℝ V := core
-  letI : NormedAddCommGroup V := InnerProductSpace.Core.toNormedAddCommGroup
-  letI : NormedSpace ℝ V := InnerProductSpace.Core.toNormedSpace
+  letI : NormedAddCommGroup V := InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℝ)
+  letI : NormedSpace ℝ V := InnerProductSpace.Core.toNormedSpace (𝕜 := ℝ)
   letI : InnerProductSpace ℝ V := InnerProductSpace.ofCore core
   let S : Set (Fin 4) := {0}
   let v : Fin 4 → V := fun _ => a
@@ -55,7 +55,7 @@ theorem step4a_positive_form_basis_extension
     have hj : j.val = 0 := by simpa [S] using j.property
     have hij : i = j := Subtype.ext (hi.trans hj.symm)
     subst j
-    rw [if_pos rfl]
+    simp only [if_pos rfl]
     change h a a = 1
     exact ha
   have hc : Module.finrank ℝ V = Fintype.card (Fin 4) := by simpa using hdim
@@ -74,8 +74,7 @@ theorem step4a_normalized_dual
   have hn : Real.sqrt (u e) ≠ 0 := ne_of_gt (Real.sqrt_pos.2 hd)
   have hsq : Real.sqrt (u e) ^ 2 = u e := Real.sq_sqrt hd.le
   simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, he]
-  rw [← hsq]
-  field_simp <;> ring
+  field_simp <;> nlinarith only [hsq]
 
 theorem step4a_adapted_positive_basis
     (h : E4 →ₗ[ℝ] E4 →ₗ[ℝ] ℝ) (u : E4 →ₗ[ℝ] ℝ)
@@ -135,7 +134,7 @@ theorem step4a_adapted_basis_modified_entries
     · simp [hi]
   · by_cases hi : i = 0
     · have hj : j ≠ 0 := fun q => hij (hi.trans q.symm)
-      simp [hij, hi, hj]
+      simp [hij, hi, hj, Ne.symm hj]
     · simp [hij, hi]
 
 theorem step4a_basis_modified_pair
