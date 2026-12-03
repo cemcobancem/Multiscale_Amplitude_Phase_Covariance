@@ -9,3 +9,5 @@ Both failed during early compilation of Step4AAdapted.lean with identical diagno
 
 ## Stabilization of #290 and #291
 Both runs failed only at the singleton membership deductions in lines 54–55. The earlier scalar inference, normalized dual and off-diagonal fixes no longer produce errors. Replace broad simplification of subtype membership by Set.mem_singleton_iff.mp with explicitly typed membership proofs. This avoids the simplifier reducing the hypothesis to True. Preserve all seven theorem statements, existing proof sources, 591-declaration ledger and complete audit pipeline. Corrected CI remains required before expansion or merge.
+
+See [598 verified checkpoint and curvature candidate](STEP4A_598_CHECKPOINT.md).
