@@ -24,27 +24,27 @@ theorem step4b_hex_inverse_matrix : A2 * Ai2 = (1 : M2) := by
     norm_num [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
 
 theorem step4b_square_fixed_metric :
-    S2.transpose * (1 : M2) * S2 = (1 : M2) := by
+    (Matrix.transpose S2) * (1 : M2) * S2 = (1 : M2) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     norm_num [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.transpose_apply]
 
 theorem step4b_hex_fixed_metric (c : ℝ) :
-    A2.transpose * (!![2*c, c; c, 2*c] : M2) * A2 =
+    (Matrix.transpose A2) * (!![2*c, c; c, 2*c] : M2) * A2 =
       (!![2*c, c; c, 2*c] : M2) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply] <;> ring
 
 theorem step4b_square_shape_action (a b : ℝ) :
-    S2 * (!![a, b; b, -a] : M2) * S2.transpose =
+    S2 * (!![a, b; b, -a] : M2) * (Matrix.transpose S2) =
       (!![-a, -b; -b, a] : M2) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply] <;> ring
 
 theorem step4b_hex_shape_action (a b : ℝ) :
-    Ai2.transpose * (!![a, b; b, b-a] : M2) * Ai2 =
+    (Matrix.transpose Ai2) * (!![a, b; b, b-a] : M2) * Ai2 =
       (!![-b, a-b; a-b, a] : M2) := by
   ext i j
   fin_cases i <;> fin_cases j <;>

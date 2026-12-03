@@ -39,3 +39,6 @@ Potential contribution: a combined rank-completion and modular isotropy no-go fo
 
 ## 630 checkpoint entry
 The actual fixed torus manifold obstruction is verified. The first modular tangent algebra candidate is in Step4AModularBoundary.lean. See [checkpoint and scope review](STEP4A_630_CHECKPOINT.md). The full geometric identification and originality review remain open.
+
+## Refined hexagonal no-go proof plan
+[Exact invariant-form classification](PAPER_I_HEX_INVARIANT_FORM_SPEC.md) replaces the need for an abstract spectral-theorem proof at this stage. All invariant symmetric forms are parametrized by two scalar coefficients, with determinant 9 a² b²/16 and even index whenever nondegenerate. The statement is analytically checked but remains a future Lean implementation after 643-target stabilization.
