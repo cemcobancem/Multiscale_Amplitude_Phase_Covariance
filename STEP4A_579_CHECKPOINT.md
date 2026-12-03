@@ -8,3 +8,5 @@ Remaining: constructive h-orthonormal basis of the kernel, general adapted-frame
 
 ## Stabilization of #284 and #285
 Both runs failed in the early compilation of Step4AGeneral.lean on the same four diagnostics. Repair the outer linear-map subtraction before evaluation, use explicit LinearMap.ext for both covector equalities, and lower analytic regularity (top) to smooth infinity using ContDiff.of_le. The other eight declaration reports had only the allowed dependencies. All 12 candidate statements, previous sources and 579 permanent dependencies remain unchanged. Corrected full build and audit are required before expansion. No merge.
+
+See [591 verified checkpoint and adapted-frame candidate](STEP4A_591_CHECKPOINT.md).

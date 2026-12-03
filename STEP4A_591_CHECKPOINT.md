@@ -1,0 +1,5 @@
+# Step 4A — 591 verified declarations and general adapted frame candidate
+
+3 December 2026. Runs #286 (46955153023) and #287 (46955165836) completed successfully on acbdea8d83f2caea4bcb80e1e1a5e95aeffca7e3. Both reports agree for all 591 targets, including all 579 preceding dependencies. 495 theorems and 96 definitions. No unauthorized dependencies. Permanent cumulative ledger and source retained.
+
+The next 7 theorem candidates construct an auxiliary real inner product from the positive form, extend the normalized dual vector to an orthonormal basis using Mathlib's finite-dimensional basis extension, calculate the actual rank-one modified entries, extend to bilinear pairings and construct an invertible frame for the general supercritical case. Total 598. The final frame theorem does not assume an adapted basis. The dual vector is determined uniquely by the positive form and covector; physical origin of the form/covector is not derived. The general theorem is pointwise; smooth fields, actual torus manifold tangent maps and a separate nonzero-curvature regression remain open. No physical novelty claim. Candidate verification pending; no merge.
