@@ -24,7 +24,7 @@ theorem step4b_shape_positive (x y u v : ℝ) (hx : 0 < x)
     field_simp [ne_of_gt hx] <;> ring
   have hpos : 0 < (x*u+y*v)^2+v^2 := by
     by_cases hv : v = 0
-    · have hu : u ≠ 0 := hne.resolve_right hv
+    · have hu : u ≠ 0 := hne.resolve_right (fun hn => hn hv)
       rw [hv]
       simpa using sq_pos_of_ne_zero (mul_ne_zero (ne_of_gt hx) hu)
     · exact add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_ne_zero hv)
