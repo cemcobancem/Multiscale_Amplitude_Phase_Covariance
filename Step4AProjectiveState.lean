@@ -70,7 +70,9 @@ theorem step4b_tilt_hilbert_unit {ι : Type*} [Fintype ι] [Nonempty ι]
     rw [he]
     exact step4b_tilt_probability_sum Finset.univ x a Finset.univ_nonempty t
   · rw [hi, Complex.one_im]
-    simp
+    apply Finset.sum_eq_zero
+    intro i _
+    ring
 
 theorem step4b_tilt_hilbert_fderiv {ι : Type*} [Fintype ι] [Nonempty ι]
     (x a theta b : ι → ℝ) (t : ℝ) (i : ι) :
