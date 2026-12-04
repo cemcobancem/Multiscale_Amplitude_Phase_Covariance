@@ -48,3 +48,6 @@ The explicit hexagonal invariant Lorentzian obstruction is verified. See [finite
 
 ## 670 checkpoint
 Finite lattice strict information positivity is verified. The next finite normalized complex component derivative candidate is in Step4AFiniteState.lean. See [checkpoint and scope](STEP4A_670_CHECKPOINT.md).
+
+## 685 checkpoint
+Normalized finite state component derivatives are verified. The new directional projective tensor candidate in Step4AProjectiveState.lean links the actual finite Hilbert lift to the existing QGT and proves a strict-positivity criterion. See [checkpoint and scope](STEP4A_685_CHECKPOINT.md). The full four-dimensional family and physical mechanism remain open.

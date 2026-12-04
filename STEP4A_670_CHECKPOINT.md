@@ -8,3 +8,5 @@ Reproduced the prior numpy benchmark locally, with discrepancies 2.4601e-11, 3.5
 
 ## Stabilization of #314 and #315
 Both early builds failed only at line 129 in step4b_tilt_state_derivative. The unrestricted simp moved the real amplitude factor into complex arithmetic before applying the real cancellation lemma he. Replace it with controlled simplification of the Frechet derivative at 1 and the two smulRight maps, explicitly rewrite the real cancellation lemma under the complex coercion, and close by definitional equality with step4bTiltState. The other 14 candidate reports show only the permitted dependencies; the full 685-target compilation and cumulative audit remain required. All statements, frozen sources, ledgers and workflow are unchanged. No merge or expansion before certification.
+
+See [685 checkpoint and finite Hilbert projective metric candidate](STEP4A_685_CHECKPOINT.md).
