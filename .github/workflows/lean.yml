@@ -32,7 +32,7 @@ jobs:
           python3 - <<'PY'
           import csv, re
           from pathlib import Path
-          modules = ["Step4A.lean", "Step4ASignature.lean", "Step4AFrame.lean", "Step4AGeneral.lean", "Step4AAdapted.lean", "Step4ACurvature.lean", "Step4ASmoothField.lean", "Step4ATorus.lean", "Step4AModularBoundary.lean", "Step4AHexInvariant.lean", "Step4ALatticeInformation.lean", "Step4AFiniteState.lean", "Step4AProjectiveState.lean", "Step4AShapeJet.lean"]
+          modules = ["Step4A.lean", "Step4ASignature.lean", "Step4AFrame.lean", "Step4AGeneral.lean", "Step4AAdapted.lean", "Step4ACurvature.lean", "Step4ASmoothField.lean", "Step4ATorus.lean", "Step4AModularBoundary.lean", "Step4AHexInvariant.lean", "Step4ALatticeInformation.lean", "Step4AFiniteState.lean", "Step4AProjectiveState.lean", "Step4AShapeJet.lean", "Step4AMultiState.lean"]
           entries = []
           for module in modules:
               source = Path(module).read_text()
@@ -43,16 +43,16 @@ jobs:
               assert {r[0] for r in ds} == set(prints), module
               assert not re.search(r"\b(sorry|admit|axiom|unsafe)\b", source), module
               entries.extend(ds)
-          assert len(entries) == 158 and len({r[0] for r in entries}) == 158
-          assert sum(r[1] == "theorem" for r in entries) == 132
+          assert len(entries) == 175 and len({r[0] for r in entries}) == 175
+          assert sum(r[1] == "theorem" for r in entries) == 144
           with Path("STEP4A_569_OBSERVED_AUDIT.tsv").open() as f:
               rows = list(csv.reader(f, delimiter="\t"))[1:]
           assert len(rows) == 569 and len({r[0] for r in rows}) == 569
           assert {tuple(r[:3]) for r in rows[545:]} == set(entries[:24])
-          print("Static inventory verified: 694 verified prior targets, 9 new shape jet candidates")
+          print("Static inventory verified: 703 verified prior targets, 17 new multiparameter state candidates")
           PY
       - name: Compile Step 4A early (fail fast)
-        run: lake build Step4AShapeJet
+        run: lake build Step4AMultiState
       - name: Build library explicitly
         run: lake build
       - name: Verify and audit theorem dependencies
@@ -550,6 +550,8 @@ jobs:
           test "$(git hash-object Step4AFiniteState.lean)" = 60c0aed77ebd919a1bce40669de22f5cdd39209d
           test "$(git hash-object STEP4A_694_AXIOM_AUDIT.tsv)" = 1fee4eea125d6555c052621ecdfe4631f909133e
           test "$(git hash-object Step4AProjectiveState.lean)" = 429a8781e47c6e5a8558fa8ca9e144cd85b5bea7
+          test "$(git hash-object STEP4A_703_AXIOM_AUDIT.tsv)" = 49a0ca844240ad86b4a796c43e0ca3634aa463db
+          test "$(git hash-object Step4AShapeJet.lean)" = 28977caa3e32970f529e40e8f5978110d12f4530
           lake env lean Step4A.lean | tee step4a-axiom-audit.log
           lake env lean Step4ASignature.lean | tee -a step4a-axiom-audit.log
           lake env lean Step4AFrame.lean | tee -a step4a-axiom-audit.log
@@ -564,17 +566,18 @@ jobs:
           lake env lean Step4AFiniteState.lean | tee -a step4a-axiom-audit.log
           lake env lean Step4AProjectiveState.lean | tee -a step4a-axiom-audit.log
           lake env lean Step4AShapeJet.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AMultiState.lean | tee -a step4a-axiom-audit.log
           python3 - <<'PY'
           import re, csv
           from pathlib import Path
-          source = Path("Step4A.lean").read_text() + "\n" + Path("Step4ASignature.lean").read_text() + "\n" + Path("Step4AFrame.lean").read_text() + "\n" + Path("Step4AGeneral.lean").read_text() + "\n" + Path("Step4AAdapted.lean").read_text() + "\n" + Path("Step4ACurvature.lean").read_text() + "\n" + Path("Step4ASmoothField.lean").read_text() + "\n" + Path("Step4ATorus.lean").read_text() + "\n" + Path("Step4AModularBoundary.lean").read_text() + "\n" + Path("Step4AHexInvariant.lean").read_text() + "\n" + Path("Step4ALatticeInformation.lean").read_text() + "\n" + Path("Step4AFiniteState.lean").read_text() + "\n" + Path("Step4AProjectiveState.lean").read_text() + "\n" + Path("Step4AShapeJet.lean").read_text()
+          source = Path("Step4A.lean").read_text() + "\n" + Path("Step4ASignature.lean").read_text() + "\n" + Path("Step4AFrame.lean").read_text() + "\n" + Path("Step4AGeneral.lean").read_text() + "\n" + Path("Step4AAdapted.lean").read_text() + "\n" + Path("Step4ACurvature.lean").read_text() + "\n" + Path("Step4ASmoothField.lean").read_text() + "\n" + Path("Step4ATorus.lean").read_text() + "\n" + Path("Step4AModularBoundary.lean").read_text() + "\n" + Path("Step4AHexInvariant.lean").read_text() + "\n" + Path("Step4ALatticeInformation.lean").read_text() + "\n" + Path("Step4AFiniteState.lean").read_text() + "\n" + Path("Step4AProjectiveState.lean").read_text() + "\n" + Path("Step4AShapeJet.lean").read_text() + "\n" + Path("Step4AMultiState.lean").read_text()
           out = Path("step4a-axiom-audit.log").read_text()
           names = {"MicroMacro." + n: k.removeprefix("noncomputable ") for k, n in re.findall(r"^(theorem|(?:noncomputable )?def) (\w+)", source, re.M)}
           printed = re.findall(r"^#print axioms (MicroMacro\.\w+)$", source, re.M)
-          assert len(names) == 158 == len(printed) == len(set(printed))
+          assert len(names) == 175 == len(printed) == len(set(printed))
           assert set(names) == set(printed)
-          assert sum(k == "theorem" for k in names.values()) == 132
-          assert sum(k == "def" for k in names.values()) == 26
+          assert sum(k == "theorem" for k in names.values()) == 144
+          assert sum(k == "def" for k in names.values()) == 31
           assert not re.search(r"\b(sorry|admit|axiom|unsafe)\b", source)
           assert "sorryAx" not in out
           allowed = {"propext", "Classical.choice", "Quot.sound"}
@@ -706,11 +709,20 @@ jobs:
           for name, kind, mod, push, pr in projective[545:]:
               assert reports[name] == push == pr, name
           print("Step 4A 694-declaration permanent checkpoint matched")
-          module_by_name = {r[0]: r[2] for r in projective[545:]}
+          with Path("STEP4A_703_AXIOM_AUDIT.tsv").open() as f:
+              shape = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(shape) == 703 and len({r[0] for r in shape}) == 703
+          assert shape[:694] == projective
           shape_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AShapeJet.lean").read_text(), re.M))
-          assert set(names) == set(module_by_name) | shape_names
-          assert not set(module_by_name) & shape_names
-          module_by_name.update({n: "Step4AShapeJet.lean" for n in shape_names})
+          assert {r[0] for r in shape[694:]} == shape_names
+          for name, kind, mod, push, pr in shape[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 703-declaration permanent checkpoint matched")
+          module_by_name = {r[0]: r[2] for r in shape[545:]}
+          multi_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AMultiState.lean").read_text(), re.M))
+          assert set(names) == set(module_by_name) | multi_names
+          assert not set(module_by_name) & multi_names
+          module_by_name.update({n: "Step4AMultiState.lean" for n in multi_names})
           with Path("step4a-axiom-audit.tsv").open("w") as f:
               w = csv.writer(f, delimiter="\t", lineterminator="\n")
               w.writerow(["declaration", "kind", "module", "axioms"])
