@@ -19,10 +19,10 @@ theorem step4b_chart_real_metric_rank_four {ι : Type*} [Fintype ι] [Nonempty �
     (beta : ℝ) (hbeta : 0 < beta) (p : V4) (hx : 0 < p.2.1) :
     Module.finrank ℝ (LinearMap.range (step4bChartRealMetric n beta p)) = 4 := by
   have hi := step4b_chart_real_metric_injective n i0 i1 i2 i3 h0 h1 h2 h3 beta hbeta p hx
-  have hk : LinearMap.ker (step4bChartRealMetric n beta p) = ⊥ :=
-    LinearMap.ker_eq_bot.mpr hi
-  have H := LinearMap.finrank_range_add_finrank_ker (step4bChartRealMetric n beta p)
-  simpa [hk, step4b_chart_dimension_four] using H
+  calc
+    Module.finrank ℝ (LinearMap.range (step4bChartRealMetric n beta p)) =
+        Module.finrank ℝ V4 := LinearMap.finrank_range_of_inj hi
+    _ = 4 := step4b_chart_dimension_four
 
 noncomputable def step4bChartMetricMatrix {ι : Type*} [Fintype ι]
     (n : ι → ℤ × ℤ) (beta : ℝ) (p : V4)
