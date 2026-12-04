@@ -88,14 +88,14 @@ noncomputable def step4bChartRealMetric {ι : Type*} [Fintype ι]
     (by
       intro r u v
       simp only [map_smul, LinearMap.smul_apply, RingHom.id_apply]
-      rfl)
+      exact map_smul Complex.reCLM r _)
     (by
       intro u v w
       simp only [map_add, Complex.add_re])
     (by
       intro r u v
       simp only [map_smul, RingHom.id_apply]
-      rfl)
+      exact map_smul Complex.reCLM r _)
 
 theorem step4b_chart_real_metric_apply {ι : Type*} [Fintype ι]
     (n : ι → ℤ × ℤ) (beta : ℝ) (p u v : (ℝ × ℝ) × (ℝ × ℝ)) :
