@@ -96,8 +96,10 @@ theorem step4b_hex_tangent_lift_injective : Function.Injective step4bHexTangentL
   fin_cases i
   · exact h0
   · exact h1
-  · linarith only [h2,h3]
-  · linarith only [h3]
+  · change v 2 = w 2
+    linarith only [h2,h3]
+  · change v 3 = w 3
+    linarith only [h3]
 
 theorem step4b_hex_tangent_lift_intertwines (x : ℝ) (hx : 0 < x) (hs : 3*x^2 = 4)
     (v : E4) :
@@ -129,13 +131,13 @@ theorem step4b_hex_chart_form_pair (g : V4 →ₗ[ℝ] V4 →ₗ[ℝ] ℝ) (v w 
     coordinateMetricPair (step4bHexChartForm g) v w =
       g (step4bHexTangentLift v) (step4bHexTangentLift w) := by
   classical
-  have hv (z : E4) : (∑ i : Fin 4, z i • Pi.single i (1 : ℝ)) = z := by
+  have hv (z : E4) : (∑ i : Fin 4, z i • (Pi.single i (1 : ℝ) : E4)) = z := by
     funext k
-    simp [Finset.sum_apply, Pi.single_apply, smul_eq_mul, mul_ite]
+    simp [Finset.sum_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite]
   have hl (z : E4) : step4bHexTangentLift z =
       ∑ i : Fin 4, z i • step4bHexTangentLift (Pi.single i 1) := by
     calc
-      step4bHexTangentLift z = step4bHexTangentLift (∑ i : Fin 4, z i • Pi.single i 1) :=
+      step4bHexTangentLift z = step4bHexTangentLift (∑ i : Fin 4, z i • (Pi.single i (1 : ℝ) : E4)) :=
         congrArg (fun q : E4 => step4bHexTangentLift q) (hv z).symm
       _ = _ := by simp only [map_sum, map_smul]
   calc
