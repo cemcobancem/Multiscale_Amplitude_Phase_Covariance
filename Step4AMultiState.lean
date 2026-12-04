@@ -76,7 +76,13 @@ theorem step4b_exp_probability_differentiable {ι V : Type*}
     hsum Finset.univ
   change DifferentiableAt ℝ
     (fun u : V => Real.exp (z i u) / (∑ j, Real.exp (z j u))) p
-  exact hnum.div hden hn
+  have hinv : DifferentiableAt ℝ
+      (fun u : V => (∑ j, Real.exp (z j u))⁻¹) p := by
+    first
+    | exact hden.fun_inv hn
+    | exact hden.inv hn
+    | fun_prop (disch := assumption)
+  simpa only [div_eq_mul_inv] using hnum.fun_mul hinv
 
 theorem step4b_exp_hilbert_differentiable {ι V : Type*}
     [Fintype ι] [Nonempty ι] [NormedAddCommGroup V] [NormedSpace ℝ V]
