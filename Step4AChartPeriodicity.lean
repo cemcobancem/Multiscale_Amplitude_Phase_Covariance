@@ -22,12 +22,11 @@ theorem step4b_chart_real_metric_rank_four {ι : Type*} [Fintype ι] [Nonempty �
   have hk : LinearMap.ker (step4bChartRealMetric n beta p) = ⊥ :=
     LinearMap.ker_eq_bot.mpr hi
   have H := LinearMap.finrank_range_add_finrank_ker (step4bChartRealMetric n beta p)
-  rw [hk, Submodule.finrank_bot, add_zero, step4b_chart_dimension_four] at H
-  exact H
+  simpa [hk, step4b_chart_dimension_four] using H
 
 noncomputable def step4bChartMetricMatrix {ι : Type*} [Fintype ι]
     (n : ι → ℤ × ℤ) (beta : ℝ) (p : V4)
-    (b : Basis (Fin 4) ℝ V4) : Matrix (Fin 4) (Fin 4) ℝ :=
+    (b : Module.Basis (Fin 4) ℝ V4) : Matrix (Fin 4) (Fin 4) ℝ :=
   LinearMap.toMatrix b b.dualBasis (step4bChartRealMetric n beta p)
 
 theorem step4b_chart_metric_matrix_rank_four {ι : Type*} [Fintype ι] [Nonempty ι]
@@ -35,7 +34,7 @@ theorem step4b_chart_metric_matrix_rank_four {ι : Type*} [Fintype ι] [Nonempty
     (h0 : n i0 = (0,0)) (h1 : n i1 = (1,0))
     (h2 : n i2 = (0,1)) (h3 : n i3 = (1,1))
     (beta : ℝ) (hbeta : 0 < beta) (p : V4) (hx : 0 < p.2.1)
-    (b : Basis (Fin 4) ℝ V4) :
+    (b : Module.Basis (Fin 4) ℝ V4) :
     (step4bChartMetricMatrix n beta p b).rank = 4 := by
   unfold step4bChartMetricMatrix
   rw [Matrix.rank_eq_finrank_range_toLin _ b.dualBasis b, Matrix.toLin_toMatrix]
@@ -95,9 +94,15 @@ theorem step4b_chart_tensor_angular_periodic {ι : Type*} [Fintype ι] [Nonempty
       projectiveTensor (step4bChartHilbert n beta) p u v := by
   have H := step4b_chart_centered_covariance n beta p u v hx
   have J := step4b_chart_centered_covariance n beta (step4bChartAngularShift k p) u v hx
+  have ha (w : V4) (i : ι) :
+      step4bChartAmplitudeScore n beta (step4bChartAngularShift k p) w i =
+        step4bChartAmplitudeScore n beta p w i := rfl
+  dsimp only at H J
   apply Complex.ext
-  · rw [J.1, H.1]
-  · rw [J.2, H.2]
+  · rw [J.1, H.1] <;>
+      simp only [step4b_chart_probability_angular_shift, ha]
+  · rw [J.2, H.2] <;>
+      simp only [step4b_chart_probability_angular_shift, ha]
 
 theorem step4b_chart_real_metric_angular_periodic {ι : Type*} [Fintype ι] [Nonempty ι]
     (n : ι → ℤ × ℤ) (beta : ℝ) (k : ℤ × ℤ) (p u v : V4)
