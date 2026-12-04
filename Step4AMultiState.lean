@@ -70,7 +70,13 @@ theorem step4b_exp_probability_differentiable {ι V : Type*}
         exact (hz j).exp.add ih
   have hn : (∑ j, Real.exp (z j p)) ≠ 0 :=
     ne_of_gt (Finset.sum_pos (fun j _ => Real.exp_pos _) Finset.univ_nonempty)
-  exact (hz i).exp.div (hsum Finset.univ) hn
+  have hnum : DifferentiableAt ℝ (fun u : V => Real.exp (z i u)) p :=
+    (hz i).exp
+  have hden : DifferentiableAt ℝ (fun u : V => ∑ j, Real.exp (z j u)) p :=
+    hsum Finset.univ
+  change DifferentiableAt ℝ
+    (fun u : V => Real.exp (z i u) / (∑ j, Real.exp (z j u))) p
+  exact hnum.div hden hn
 
 theorem step4b_exp_hilbert_differentiable {ι V : Type*}
     [Fintype ι] [Nonempty ι] [NormedAddCommGroup V] [NormedSpace ℝ V]
