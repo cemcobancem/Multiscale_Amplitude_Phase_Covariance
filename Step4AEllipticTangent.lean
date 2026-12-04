@@ -26,8 +26,13 @@ theorem step4b_modular_mode_bijective (a b c d : ℤ)
     Function.Bijective (step4bModularMode a b c d) := by
   have hdi : d*a-(-b)*(-c) = 1 := by linarith only [hd, show d*a-(-b)*(-c) = a*d-b*c by ring]
   constructor
-  · exact (fun n => step4b_modular_mode_left_inverse a b c d hd n : Function.LeftInverse
-      (step4bModularMode d (-b) (-c) a) (step4bModularMode a b c d)).injective
+  · intro m n hmn
+    calc
+      m = step4bModularMode d (-b) (-c) a (step4bModularMode a b c d m) :=
+        (step4b_modular_mode_left_inverse a b c d hd m).symm
+      _ = step4bModularMode d (-b) (-c) a (step4bModularMode a b c d n) :=
+        congrArg (step4bModularMode d (-b) (-c) a) hmn
+      _ = n := step4b_modular_mode_left_inverse a b c d hd n
   · intro n
     exact ⟨step4bModularMode d (-b) (-c) a n,
       by simpa only [neg_neg] using step4b_modular_mode_left_inverse d (-b) (-c) a hdi n⟩
