@@ -1,0 +1,12 @@
+# Step 4A — 670 verified declarations; finite normalized quantum-state candidate
+
+Both runs #312 (47178126578) and #313 (47178139378) passed on 5520a320f39b8f4aa73b74f68f9797ed4c97a666. Complete reports agree for 670 targets (563 theorems, 107 definitions), including 659 prior dependencies. The finite lattice four-witness certificate and square four-direction positivity are verified. All sources and historical ledgers are preserved.
+
+New 15 candidates (10 theorems, 5 definitions), 685 total: for a finite nonempty support, construct w_i(t)=exp(x_i+2a_i t), Z=sum w, p_i=w_i/Z, A=sum p_i a_i. Prove positivity, normalization, mean identity, weight/probability/log-probability derivatives, and the complex state component psi_i=exp((log p_i)/2+i(theta_i+b_i t)). Establish norm-squared p_i, total norm one, and derivative psi'_i=psi_i(a_i-A+i b_i). These are actual one-parameter component derivatives; not yet the full finite Hilbert-space QGT identity. A general SPD Gaussian path has these first jets when x_i=-beta n^T H^-1 n, a_i=beta q_K/2 and b_i=n^T v, but that identification must be separately proved. No determinant-one curve or infinite Hilbert lift is assumed established.
+
+Reproduced the prior numpy benchmark locally, with discrepancies 2.4601e-11, 3.5976e-11, 5.3257e-11 and the previously reported eigenvalues. This tests numerical consistency, not a physical law. Next connect component derivatives to the actual Step 2 projective QGT, then establish the shape tangent and Gaussian path jets, infinite-lattice convergence and modular covariance. Need independent clock dynamics and originality review. Candidate awaits paired CI; main unchanged.
+
+## Stabilization of #314 and #315
+Both early builds failed only at line 129 in step4b_tilt_state_derivative. The unrestricted simp moved the real amplitude factor into complex arithmetic before applying the real cancellation lemma he. Replace it with controlled simplification of the Frechet derivative at 1 and the two smulRight maps, explicitly rewrite the real cancellation lemma under the complex coercion, and close by definitional equality with step4bTiltState. The other 14 candidate reports show only the permitted dependencies; the full 685-target compilation and cumulative audit remain required. All statements, frozen sources, ledgers and workflow are unchanged. No merge or expansion before certification.
+
+See [685 checkpoint and finite Hilbert projective metric candidate](STEP4A_685_CHECKPOINT.md).

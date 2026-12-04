@@ -1,7 +1,7 @@
 name: Lean proof check
 on:
   push:
-    branches: [paper-i-lean-verification, main, paper-i-intrinsic-local, paper-i-local-conservation, paper-i-step2-projective-geometry, paper-i-step2-projective-charts, paper-i-step2-zero-safe-atlas, paper-i-step2-manifold-polar, paper-i-step2-global-tensor, paper-i-step2-tangent-field, paper-i-step2-consolidation-v1.0, paper-i-step3-lorentzian-foundations, paper-i-step3b-connection-uniqueness, paper-i-step3c-chart-compatibility, paper-i-step3d-curvature]
+    branches: [paper-i-lean-verification, main, paper-i-intrinsic-local, paper-i-local-conservation, paper-i-step2-projective-geometry, paper-i-step2-projective-charts, paper-i-step2-zero-safe-atlas, paper-i-step2-manifold-polar, paper-i-step2-global-tensor, paper-i-step2-tangent-field, paper-i-step2-consolidation-v1.0, paper-i-step3-lorentzian-foundations, paper-i-step3b-connection-uniqueness, paper-i-step3c-chart-compatibility, paper-i-step3d-curvature, paper-i-step4a-information-obstruction]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean using Elan
@@ -24,6 +24,35 @@ jobs:
           lake update
       - name: Fetch Mathlib compiled dependencies
         run: lake exe cache get
+      - name: Check Step 4A observed ledger and candidate inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object STEP4A_569_OBSERVED_AUDIT.tsv)" = 0c22a120bfc2764d99fe99981b1d0826dc52b497
+          python3 - <<'PY'
+          import csv, re
+          from pathlib import Path
+          modules = ["Step4A.lean", "Step4ASignature.lean", "Step4AFrame.lean", "Step4AGeneral.lean", "Step4AAdapted.lean", "Step4ACurvature.lean", "Step4ASmoothField.lean", "Step4ATorus.lean", "Step4AModularBoundary.lean", "Step4AHexInvariant.lean", "Step4ALatticeInformation.lean", "Step4AFiniteState.lean", "Step4AProjectiveState.lean", "Step4AShapeJet.lean", "Step4AMultiState.lean", "Step4ANonlinearRank.lean", "Step4ACenteredMetric.lean", "Step4AChartPeriodicity.lean", "Step4AModularCovariance.lean", "Step4AEllipticTangent.lean", "Step4AActualObstruction.lean"]
+          entries = []
+          for module in modules:
+              source = Path(module).read_text()
+              ds = [("MicroMacro." + n, "theorem" if k == "theorem" else "definition", module)
+                    for k, n in re.findall(r"^(theorem|(?:noncomputable )?def) (\w+)", source, re.M)]
+              prints = re.findall(r"^#print axioms (MicroMacro\.\w+)$", source, re.M)
+              assert len(ds) == len(prints) == len(set(prints)), module
+              assert {r[0] for r in ds} == set(prints), module
+              assert not re.search(r"\b(sorry|admit|axiom|unsafe)\b", source), module
+              entries.extend(ds)
+          assert len(entries) == 241 and len({r[0] for r in entries}) == 241
+          assert sum(r[1] == "theorem" for r in entries) == 199
+          with Path("STEP4A_569_OBSERVED_AUDIT.tsv").open() as f:
+              rows = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(rows) == 569 and len({r[0] for r in rows}) == 569
+          assert {tuple(r[:3]) for r in rows[545:]} == set(entries[:24])
+          print("Static inventory verified: 774 verified prior targets, 12 new actual obstruction candidates")
+          PY
+      - name: Compile Step 4A early (fail fast)
+        run: lake build Step4AActualObstruction
       - name: Build library explicitly
         run: lake build
       - name: Verify and audit theorem dependencies
@@ -491,6 +520,288 @@ jobs:
           assert "sorryAx" not in out
           print("Axiom audit passed for all", len(theorems), "theorems and", len(definitions), "definitions")
           PY
+      - name: Verify Step 4A candidate and audit every new declaration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object STEP3D_545_AXIOM_AUDIT.tsv)" = 4fe05364ec49852d75745d53e9a89772329b990e
+          test "$(git hash-object Step4A.lean)" = b0ef78233ca63ae43c0efcf8bff4049d8ce90ad7
+          test "$(git hash-object STEP4A_559_AXIOM_AUDIT.tsv)" = 16523c3ebdfd188e004708a51052fd8351880a72
+          test "$(git hash-object Step4ASignature.lean)" = aadb1c9cde0bc127c059545d02dc2da895f28c74
+          test "$(git hash-object STEP4A_579_AXIOM_AUDIT.tsv)" = 1ae81c941379f8d5f5af8d29b41e442625cf4329
+          test "$(git hash-object Step4AFrame.lean)" = c722fbccdc56b164628bcfd203a0750e649b769b
+          test "$(git hash-object STEP4A_591_AXIOM_AUDIT.tsv)" = cdb15bb3e783b4f092910ff5c012f007b27e91ab
+          test "$(git hash-object Step4AGeneral.lean)" = 5644659f910d3076f7142d953312ec4366c0354b
+          test "$(git hash-object STEP4A_598_AXIOM_AUDIT.tsv)" = 5b3858653e0fef44a85f9bd28b81c69214e043ff
+          test "$(git hash-object Step4AAdapted.lean)" = e6723bc4d44e8fda23ddbe448130125fbc5bc93d
+          test "$(git hash-object STEP4A_611_AXIOM_AUDIT.tsv)" = 83c11d0709f832cd591256204ba56f307a959241
+          test "$(git hash-object Step4ACurvature.lean)" = c2f4638c7f48aea4dfbbaf657368b3de7dec8a00
+          test "$(git hash-object STEP4A_621_AXIOM_AUDIT.tsv)" = df5f8de1936023432704b13ee796a1554166cd14
+          test "$(git hash-object Step4ASmoothField.lean)" = a1eff9b9dd1d6fdd7b71415cdf23ef5adfe3d991
+          test "$(git hash-object STEP4A_630_AXIOM_AUDIT.tsv)" = ac65a56a6ceacb4654d5c4012fcb3fd408d3af14
+          test "$(git hash-object Step4ATorus.lean)" = 8ffa697b7ab7f27f3f7b80c07d5868a2257ec0cb
+          test "$(git hash-object STEP4A_643_AXIOM_AUDIT.tsv)" = fcbaaaf141019700ab288b8c13d0f41cd6f4f45f
+          test "$(git hash-object Step4AModularBoundary.lean)" = 398b67cac5b1fcffb6f3e9bede55cd191bdf66ec
+          test "$(git hash-object STEP4A_659_AXIOM_AUDIT.tsv)" = 5a3a3d16d8a6b2337230ce0377720d3ace48d277
+          test "$(git hash-object Step4AHexInvariant.lean)" = 3ed7c8e42c2bf7ce7d1d9b4ba1978594842f64cf
+          test "$(git hash-object STEP4A_670_AXIOM_AUDIT.tsv)" = 8f844b0f12a06068d514627a2840a29b65a127b2
+          test "$(git hash-object Step4ALatticeInformation.lean)" = ab449a3131af959f6da7e2e8a75c1ac2450c2a26
+          test "$(git hash-object STEP4A_685_AXIOM_AUDIT.tsv)" = 86452d4283afcab9dd1d25e97d0181e0c521e313
+          test "$(git hash-object Step4AFiniteState.lean)" = 60c0aed77ebd919a1bce40669de22f5cdd39209d
+          test "$(git hash-object STEP4A_694_AXIOM_AUDIT.tsv)" = 1fee4eea125d6555c052621ecdfe4631f909133e
+          test "$(git hash-object Step4AProjectiveState.lean)" = 429a8781e47c6e5a8558fa8ca9e144cd85b5bea7
+          test "$(git hash-object STEP4A_703_AXIOM_AUDIT.tsv)" = 49a0ca844240ad86b4a796c43e0ca3634aa463db
+          test "$(git hash-object Step4AShapeJet.lean)" = 28977caa3e32970f529e40e8f5978110d12f4530
+          test "$(git hash-object STEP4A_720_AXIOM_AUDIT.tsv)" = df79b58d3368aa9ca310b50110a3a283984690db
+          test "$(git hash-object Step4AMultiState.lean)" = ab54d0fbe6e6bb8cb659e202c88f09bd2c501028
+          test "$(git hash-object STEP4A_726_AXIOM_AUDIT.tsv)" = 6649cc3e7bf7160f56086f4297547fd722c18a81
+          test "$(git hash-object Step4ANonlinearRank.lean)" = b9d622533bf6ad14d7d6dbb602b722032e8e0231
+          test "$(git hash-object STEP4A_737_AXIOM_AUDIT.tsv)" = 6ccf2f6c1da11fba08e8a5aa5fd49324d22fa9f8
+          test "$(git hash-object Step4ACenteredMetric.lean)" = 2145ffb7f7833552292a2cbfd62d5f185531dcd2
+          test "$(git hash-object STEP4A_748_AXIOM_AUDIT.tsv)" = 21deb08ea5301f5d062b43e7a17b9fef75b9b5cd
+          test "$(git hash-object Step4AChartPeriodicity.lean)" = db455e5983b4dd7068acfad0068389b43125f363
+          test "$(git hash-object STEP4A_761_AXIOM_AUDIT.tsv)" = cf464d1d05f7219bffdaaf68b812d180fef00ed0
+          test "$(git hash-object Step4AModularCovariance.lean)" = 8e3243c0ae66b258239f57306bb3c1ba828ecb69
+          test "$(git hash-object STEP4A_774_AXIOM_AUDIT.tsv)" = c420cb595cac59dd73a535b60c6e1493fb3a2ad9
+          test "$(git hash-object Step4AEllipticTangent.lean)" = a971885c7c91979bf4ee833ecf7942e2f7209fe0
+          lake env lean Step4A.lean | tee step4a-axiom-audit.log
+          lake env lean Step4ASignature.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AFrame.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AGeneral.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AAdapted.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4ACurvature.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4ASmoothField.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4ATorus.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AModularBoundary.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AHexInvariant.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4ALatticeInformation.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AFiniteState.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AProjectiveState.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AShapeJet.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AMultiState.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4ANonlinearRank.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4ACenteredMetric.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AChartPeriodicity.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AModularCovariance.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AEllipticTangent.lean | tee -a step4a-axiom-audit.log
+          lake env lean Step4AActualObstruction.lean | tee -a step4a-axiom-audit.log
+          python3 - <<'PY'
+          import re, csv
+          from pathlib import Path
+          source = Path("Step4A.lean").read_text() + "\n" + Path("Step4ASignature.lean").read_text() + "\n" + Path("Step4AFrame.lean").read_text() + "\n" + Path("Step4AGeneral.lean").read_text() + "\n" + Path("Step4AAdapted.lean").read_text() + "\n" + Path("Step4ACurvature.lean").read_text() + "\n" + Path("Step4ASmoothField.lean").read_text() + "\n" + Path("Step4ATorus.lean").read_text() + "\n" + Path("Step4AModularBoundary.lean").read_text() + "\n" + Path("Step4AHexInvariant.lean").read_text() + "\n" + Path("Step4ALatticeInformation.lean").read_text() + "\n" + Path("Step4AFiniteState.lean").read_text() + "\n" + Path("Step4AProjectiveState.lean").read_text() + "\n" + Path("Step4AShapeJet.lean").read_text() + "\n" + Path("Step4AMultiState.lean").read_text() + "\n" + Path("Step4ANonlinearRank.lean").read_text() + "\n" + Path("Step4ACenteredMetric.lean").read_text() + "\n" + Path("Step4AChartPeriodicity.lean").read_text() + "\n" + Path("Step4AModularCovariance.lean").read_text() + "\n" + Path("Step4AEllipticTangent.lean").read_text() + "\n" + Path("Step4AActualObstruction.lean").read_text()
+          out = Path("step4a-axiom-audit.log").read_text()
+          names = {"MicroMacro." + n: k.removeprefix("noncomputable ") for k, n in re.findall(r"^(theorem|(?:noncomputable )?def) (\w+)", source, re.M)}
+          printed = re.findall(r"^#print axioms (MicroMacro\.\w+)$", source, re.M)
+          assert len(names) == 241 == len(printed) == len(set(printed))
+          assert set(names) == set(printed)
+          assert sum(k == "theorem" for k in names.values()) == 199
+          assert sum(k == "def" for k in names.values()) == 42
+          assert not re.search(r"\b(sorry|admit|axiom|unsafe)\b", source)
+          assert "sorryAx" not in out
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          reports = {}
+          for name in names:
+              matches = re.findall(r"'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", out)
+              empty = "'" + name + "' does not depend on any axioms" in out
+              assert bool(matches) != empty, name
+              deps = {x.strip() for x in matches[0].split(",") if x.strip()} if matches else set()
+              assert deps <= allowed, (name, deps)
+              assert all({x.strip() for x in m.split(",") if x.strip()} == deps for m in matches)
+              reports[name] = ";".join(sorted(deps))
+          with Path("STEP4A_559_AXIOM_AUDIT.tsv").open() as f:
+              prior = list(csv.reader(f, delimiter="\t"))[1:]
+          with Path("STEP3D_545_AXIOM_AUDIT.tsv").open() as f:
+              base = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(prior) == 559 and len({r[0] for r in prior}) == 559
+          assert prior[:545] == base
+          old_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4A.lean").read_text(), re.M))
+          assert {r[0] for r in prior[545:]} == old_names
+          for name, kind, mod, push, pr in prior[545:]:
+              assert mod == "Step4A.lean" and reports[name] == push == pr, name
+          print("Step 4A 559-declaration checkpoint ledger matched")
+          with Path("STEP4A_569_OBSERVED_AUDIT.tsv").open() as f:
+              observed = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(observed) == 569 and len({r[0] for r in observed}) == 569
+          assert observed[:559] == [r[:4] for r in prior]
+          sig_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4ASignature.lean").read_text(), re.M))
+          assert {r[0] for r in observed[559:]} == sig_names
+          for name, kind, mod, dependency in observed[545:]:
+              assert reports[name] == dependency, name
+          print("Step 4A 569-declaration observed checkpoint reproduced")
+          with Path("STEP4A_579_AXIOM_AUDIT.tsv").open() as f:
+              checkpoint = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(checkpoint) == 579 and len({r[0] for r in checkpoint}) == 579
+          assert checkpoint[:569] == [r + [r[3]] for r in observed]
+          frame_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AFrame.lean").read_text(), re.M))
+          assert {r[0] for r in checkpoint[569:]} == frame_names
+          for name, kind, mod, push, pr in checkpoint[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 579-declaration permanent checkpoint matched")
+          with Path("STEP4A_591_AXIOM_AUDIT.tsv").open() as f:
+              last = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(last) == 591 and len({r[0] for r in last}) == 591
+          assert last[:579] == checkpoint
+          general_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AGeneral.lean").read_text(), re.M))
+          assert {r[0] for r in last[579:]} == general_names
+          for name, kind, mod, push, pr in last[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 591-declaration permanent checkpoint matched")
+          with Path("STEP4A_598_AXIOM_AUDIT.tsv").open() as f:
+              frozen = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(frozen) == 598 and len({r[0] for r in frozen}) == 598
+          assert frozen[:591] == last
+          adapted_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AAdapted.lean").read_text(), re.M))
+          assert {r[0] for r in frozen[591:]} == adapted_names
+          for name, kind, mod, push, pr in frozen[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 598-declaration permanent checkpoint matched")
+          with Path("STEP4A_611_AXIOM_AUDIT.tsv").open() as f:
+              curvature = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(curvature) == 611 and len({r[0] for r in curvature}) == 611
+          assert curvature[:598] == frozen
+          curvature_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4ACurvature.lean").read_text(), re.M))
+          assert {r[0] for r in curvature[598:]} == curvature_names
+          for name, kind, mod, push, pr in curvature[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 611-declaration permanent checkpoint matched")
+          with Path("STEP4A_621_AXIOM_AUDIT.tsv").open() as f:
+              smooth = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(smooth) == 621 and len({r[0] for r in smooth}) == 621
+          assert smooth[:611] == curvature
+          smooth_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4ASmoothField.lean").read_text(), re.M))
+          assert {r[0] for r in smooth[611:]} == smooth_names
+          for name, kind, mod, push, pr in smooth[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 621-declaration permanent checkpoint matched")
+          with Path("STEP4A_630_AXIOM_AUDIT.tsv").open() as f:
+              torus = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(torus) == 630 and len({r[0] for r in torus}) == 630
+          assert torus[:621] == smooth
+          torus_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4ATorus.lean").read_text(), re.M))
+          assert {r[0] for r in torus[621:]} == torus_names
+          for name, kind, mod, push, pr in torus[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 630-declaration permanent checkpoint matched")
+          with Path("STEP4A_643_AXIOM_AUDIT.tsv").open() as f:
+              modular = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(modular) == 643 and len({r[0] for r in modular}) == 643
+          assert modular[:630] == torus
+          modular_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AModularBoundary.lean").read_text(), re.M))
+          assert {r[0] for r in modular[630:]} == modular_names
+          for name, kind, mod, push, pr in modular[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 643-declaration permanent checkpoint matched")
+          with Path("STEP4A_659_AXIOM_AUDIT.tsv").open() as f:
+              hexrows = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(hexrows) == 659 and len({r[0] for r in hexrows}) == 659
+          assert hexrows[:643] == modular
+          hex_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AHexInvariant.lean").read_text(), re.M))
+          assert {r[0] for r in hexrows[643:]} == hex_names
+          for name, kind, mod, push, pr in hexrows[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 659-declaration permanent checkpoint matched")
+          with Path("STEP4A_670_AXIOM_AUDIT.tsv").open() as f:
+              lattice = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(lattice) == 670 and len({r[0] for r in lattice}) == 670
+          assert lattice[:659] == hexrows
+          lattice_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4ALatticeInformation.lean").read_text(), re.M))
+          assert {r[0] for r in lattice[659:]} == lattice_names
+          for name, kind, mod, push, pr in lattice[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 670-declaration permanent checkpoint matched")
+          with Path("STEP4A_685_AXIOM_AUDIT.tsv").open() as f:
+              finite = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(finite) == 685 and len({r[0] for r in finite}) == 685
+          assert finite[:670] == lattice
+          finite_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AFiniteState.lean").read_text(), re.M))
+          assert {r[0] for r in finite[670:]} == finite_names
+          for name, kind, mod, push, pr in finite[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 685-declaration permanent checkpoint matched")
+          with Path("STEP4A_694_AXIOM_AUDIT.tsv").open() as f:
+              projective = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(projective) == 694 and len({r[0] for r in projective}) == 694
+          assert projective[:685] == finite
+          projective_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AProjectiveState.lean").read_text(), re.M))
+          assert {r[0] for r in projective[685:]} == projective_names
+          for name, kind, mod, push, pr in projective[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 694-declaration permanent checkpoint matched")
+          with Path("STEP4A_703_AXIOM_AUDIT.tsv").open() as f:
+              shape = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(shape) == 703 and len({r[0] for r in shape}) == 703
+          assert shape[:694] == projective
+          shape_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AShapeJet.lean").read_text(), re.M))
+          assert {r[0] for r in shape[694:]} == shape_names
+          for name, kind, mod, push, pr in shape[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 703-declaration permanent checkpoint matched")
+          with Path("STEP4A_720_AXIOM_AUDIT.tsv").open() as f:
+              multi = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(multi) == 720 and len({r[0] for r in multi}) == 720
+          assert multi[:703] == shape
+          multi_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AMultiState.lean").read_text(), re.M))
+          assert {r[0] for r in multi[703:]} == multi_names
+          for name, kind, mod, push, pr in multi[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 720-declaration permanent checkpoint matched")
+          with Path("STEP4A_726_AXIOM_AUDIT.tsv").open() as f:
+              nonlinear = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(nonlinear) == 726 and len({r[0] for r in nonlinear}) == 726
+          assert nonlinear[:720] == multi
+          rank_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4ANonlinearRank.lean").read_text(), re.M))
+          assert {r[0] for r in nonlinear[720:]} == rank_names
+          for name, kind, mod, push, pr in nonlinear[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 726-declaration permanent checkpoint matched")
+          with Path("STEP4A_737_AXIOM_AUDIT.tsv").open() as f:
+              centered = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(centered) == 737 and len({r[0] for r in centered}) == 737
+          assert centered[:726] == nonlinear
+          centered_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4ACenteredMetric.lean").read_text(), re.M))
+          assert {r[0] for r in centered[726:]} == centered_names
+          for name, kind, mod, push, pr in centered[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 737-declaration permanent checkpoint matched")
+          with Path("STEP4A_748_AXIOM_AUDIT.tsv").open() as f:
+              period = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(period) == 748 and len({r[0] for r in period}) == 748
+          assert period[:737] == centered
+          period_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AChartPeriodicity.lean").read_text(), re.M))
+          assert {r[0] for r in period[737:]} == period_names
+          for name, kind, mod, push, pr in period[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 748-declaration permanent checkpoint matched")
+          with Path("STEP4A_761_AXIOM_AUDIT.tsv").open() as f:
+              modular_final = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(modular_final) == 761 and len({r[0] for r in modular_final}) == 761
+          assert modular_final[:748] == period
+          modular_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AModularCovariance.lean").read_text(), re.M))
+          assert {r[0] for r in modular_final[748:]} == modular_names
+          for name, kind, mod, push, pr in modular_final[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 761-declaration permanent checkpoint matched")
+          with Path("STEP4A_774_AXIOM_AUDIT.tsv").open() as f:
+              elliptic = list(csv.reader(f, delimiter="\t"))[1:]
+          assert len(elliptic) == 774 and len({r[0] for r in elliptic}) == 774
+          assert elliptic[:761] == modular_final
+          elliptic_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AEllipticTangent.lean").read_text(), re.M))
+          assert {r[0] for r in elliptic[761:]} == elliptic_names
+          for name, kind, mod, push, pr in elliptic[545:]:
+              assert reports[name] == push == pr, name
+          print("Step 4A 774-declaration permanent checkpoint matched")
+          module_by_name = {r[0]: r[2] for r in elliptic[545:]}
+          obstruction_names = set(re.findall(r"^#print axioms (MicroMacro\.\w+)$", Path("Step4AActualObstruction.lean").read_text(), re.M))
+          assert set(names) == set(module_by_name) | obstruction_names
+          assert not set(module_by_name) & obstruction_names
+          module_by_name.update({n: "Step4AActualObstruction.lean" for n in obstruction_names})
+          with Path("step4a-axiom-audit.tsv").open("w") as f:
+              w = csv.writer(f, delimiter="\t", lineterminator="\n")
+              w.writerow(["declaration", "kind", "module", "axioms"])
+              for name, kind in names.items():
+                  w.writerow([name, kind, module_by_name[name], reports[name]])
+          print("Step 4A candidate audit passed:", len(names), "new declarations; 545 prior targets checked separately")
+          PY
       - name: Record toolchain
         run: |
           lean --version | tee lean-version.log
@@ -501,6 +812,8 @@ jobs:
           name: proof-verification
           path: |
             axiom-audit.log
+            step4a-axiom-audit.log
+            step4a-axiom-audit.tsv
             lean-version.log
             lake-version.log
             lake-manifest.json

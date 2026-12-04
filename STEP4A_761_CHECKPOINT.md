@@ -1,0 +1,7 @@
+# Step 4A — 761 verified targets; elliptic fixed-point tangent candidate
+
+4 December 2026. Push #344 (47352665981) and PR #345 (47352677779) passed on 95ad8df90d5395bab20420f9ddcd16a7bd6d31c1. All 761 dependency reports compared across both job logs, including all 748 prior rows. 632 theorems and 129 definitions. Earlier source and ledgers unchanged. Actual nonlinear finite state and tensor covariance under transported modular labels is certified.
+
+New candidate: 13 declarations (12 theorems and 1 definitions), 774 total. Prove integer-mode inverse and bijection; derive actual chart directional derivative via the certified line derivative. Square fixed point has Q=I and tangent action (-b,a,-r,-s). Hexagonal inverse shape has x>0, 3x²=4, y=-x/2, lower entry x. Prove existence, fixed point, and actual derivative (-b,a+b,-r-s,r). Direct-shape independent tangent entries are (R,S)=(-r-s,-s); this conjugates the derivative to the earlier certified hexagonal action (-b,a+b,-S,R-S). Transfer absence of nonzero real eigenvectors to the actual chart derivative.
+
+Remaining: modular composition/inverse on charts and explicit invariant finite support, square clock obstruction on actual chart, pullback of arbitrary invariant forms into the certified hexagonal matrix classification, end-to-end no-Lorentz result, global quotient and infinite lattice convergence. No physical spacetime or empirical law claimed. Candidate awaits paired CI and audit; no merge.
