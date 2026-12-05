@@ -43,7 +43,7 @@ theorem step4b_chart_probability_reindex {ι : Type*} [Fintype ι]
     (∑ j, Real.exp (step4bChartExponent n beta (e j) p)) =
     Real.exp (step4bChartExponent n beta (e i) p) /
     (∑ j, Real.exp (step4bChartExponent n beta j p))
-  rw [e.sum_comp (fun j => Real.exp (step4bChartExponent n beta j p))]
+  rw [Equiv.sum_comp e (fun j => Real.exp (step4bChartExponent n beta j p))]
 
 theorem step4b_chart_real_metric_reindex {ι : Type*} [Fintype ι] [Nonempty ι]
     (e : Equiv.Perm ι) (n : ι → ℤ × ℤ) (beta : ℝ) (p u v : V4)
@@ -69,9 +69,9 @@ theorem step4b_chart_real_metric_reindex {ι : Type*} [Fintype ι] [Nonempty ι]
     ∑ i, W i *
       ((A i-(∑ j, W j*A j))*(C i-(∑ j, W j*C j)) +
        (B i-(∑ j, W j*B j))*(D i-(∑ j, W j*D j)))
-  simp_rw [e.sum_comp (fun j => W j*A j), e.sum_comp (fun j => W j*C j),
-    e.sum_comp (fun j => W j*B j), e.sum_comp (fun j => W j*D j)]
-  exact e.sum_comp (fun i => W i *
+  simp_rw [Equiv.sum_comp e (fun j => W j*A j), Equiv.sum_comp e (fun j => W j*C j),
+    Equiv.sum_comp e (fun j => W j*B j), Equiv.sum_comp e (fun j => W j*D j)]
+  exact Equiv.sum_comp e (fun i => W i *
       ((A i-(∑ j, W j*A j))*(C i-(∑ j, W j*C j)) +
        (B i-(∑ j, W j*B j))*(D i-(∑ j, W j*D j))))
 
