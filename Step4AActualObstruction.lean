@@ -154,6 +154,12 @@ theorem step4b_hex_chart_form_pair (g : V4 →ₗ[ℝ] V4 →ₗ[ℝ] ℝ) (v w 
       rw [hl v, hl w]
       simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul,
         Finset.mul_sum]
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro j _
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
 
 theorem step4b_hex_chart_form_invariant (x : ℝ) (hx : 0 < x) (hs : 3*x^2 = 4)
     (g : V4 →ₗ[ℝ] V4 →ₗ[ℝ] ℝ)
