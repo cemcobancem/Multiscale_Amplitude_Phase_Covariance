@@ -21,3 +21,6 @@ Paper II: scale-dependent toroidal geometry, coarse graining, operational limits
 4. Experimental discrimination with calibrated observables and null results reported; no claim of empirical validation without actual data.
 5. Independent review, honest novelty and AI disclosure.
 Read [Paper I scientific charter](PAPER_I_SCIENTIFIC_CHARTER.md), [evidence register](PAPER_I_EXPERIMENTAL_EVIDENCE.md), [experiment protocol](PAPER_I_EXPERIMENT_PROTOCOL.md), [assumptions](PHYSICAL_ASSUMPTIONS_LEDGER.md), [emergence obligations](EMERGENCE_PROOF_OBLIGATIONS.md), [gravity obstacles](QUANTUM_GRAVITY_OBSTACLES.md), [benchmarks](PHYSICAL_BENCHMARKS.md), [novelty](NOVELTY_AND_FALSIFIABILITY.md).
+
+## 3 December 2026 — Option B contribution decision
+Owner selected Information–phase covariance and effective spacetime. Prioritize [modular information geometry and fixed-point clock obstruction](PAPER_I_OPTION_B_NOVELTY.md) as a candidate distinct result. The rank-one signature mechanism and lattice Gaussian identities have precedents; no originality claim until comparison and proof. Preserve original acceptance gates; do not expand the 630-target candidate until verified.

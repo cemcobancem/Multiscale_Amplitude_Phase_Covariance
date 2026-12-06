@@ -1,0 +1,7 @@
+# Step 4A — 737 verified targets; rank and angular periodicity candidate
+
+4 December 2026. Push #336 (47320991630) and PR #337 (47321000324) passed on 2e6a1e59b7df941a490dc147d627520da78d3c31. All 737 dependency reports compared across both job logs, including all 726 earlier rows. 613 theorems and 124 definitions. Earlier source and ledgers unchanged. The actual finite chart has a certified centered covariance tensor and a symmetric positive definite real bilinear form with trivial kernel under the four-witness hypotheses.
+
+New candidate: 11 declarations (9 theorems and 2 definitions), 748 total. Establish dimension four and rank of the map into the dual by rank-nullity; use the basis/dual-basis matrix representation to establish rank four for any four-element real basis. Define the integer angular shifts, prove probability and phase identities and exact Hilbert lift periodicity, then real and imaginary QGT and metric periodicity in the covering chart. The rank assertion assumes x>0, beta>0 and four witness modes; the periodicity is independent of the rank hypotheses, with x>0 for the derivative-based tensor formula.
+
+Next: exact modular reindexing (transform finite support, not fixed cutoff), tangent identification at modular fixed points, global torus descent and infinite lattice analytic control. No claim of physical time, Lorentzian signature or empirical law. Candidate awaits paired CI and audit; no merge.

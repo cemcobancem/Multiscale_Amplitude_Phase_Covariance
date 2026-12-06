@@ -4,9 +4,11 @@
 
 This repository contains Lean 4 formalization and scientific research records investigating whether information and phase structure can constrain or generate effective spacetime geometry. It is a research programme, not an established quantum gravity theory. We distinguish mathematical theorems, physical hypotheses and experimental evidence.
 
-## Status — 2 December 2026
+## Status — 3 December 2026
 
-**Step 3D mathematical scope complete: 545 verified declarations (455 theorems, 90 definitions).** [Push #267](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46840896677) and [PR #268](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46840906634) passed at source beecb48fac48e47af6363d962289b705faa954df. All 545 dependencies agree, all 526 preceding dependencies and 28 historical ledgers are preserved, and no unauthorized axioms are reported. [Final checkpoint](STEP3D_545_CHECKPOINT.md) · [audit ledger](STEP3D_545_AXIOM_AUDIT.tsv) · [scope review](STEP3D_FINAL_REVIEW.md) · [v1.0 release record](STEP3D_BASELINE_V1.0.md). Final freeze and documentation CI must pass before merging PR #21; fresh main CI is required before Step 4A implementation. Main remains at Step 3C until integration.
+**Step 3D mathematical scope complete: 545 verified declarations (455 theorems, 90 definitions).** [Push #267](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46840896677) and [PR #268](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46840906634) passed at source beecb48fac48e47af6363d962289b705faa954df. All 545 dependencies agree, all 526 preceding dependencies and 28 historical ledgers are preserved, and no unauthorized axioms are reported. [Final checkpoint](STEP3D_545_CHECKPOINT.md) · [audit ledger](STEP3D_545_AXIOM_AUDIT.tsv) · [scope review](STEP3D_FINAL_REVIEW.md) · [v1.0 release record](STEP3D_BASELINE_V1.0.md). PR #21 was merged; fresh [main CI #273](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46881999774) passed. Step 4A candidate development is now permitted. See [candidate scope](STEP4A_CANDIDATE.md); no new proof is certified until its CI passes.
+
+**Step 4A research branch:** 685 audited declarations (573 theorems, 112 definitions), verified in [#316](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/47189526322) and [#317](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/47189538820). See [checkpoint](STEP4A_685_CHECKPOINT.md). The 694-target finite Hilbert projective metric candidate awaits CI; main remains at Step 3D.
 
 ## 1. The scientific question
 
@@ -120,3 +122,6 @@ CI checks the explicit audit inventory, historical dependency ledgers and frozen
 [Step 2 v1.0](STEP2_BASELINE_V1.0.md) (174 declarations, PR #17); [Step 3A](STEP3A_BASELINE_V1.0.md) (198, PR #18); [Step 3B](STEP3B_BASELINE_V1.0.md) (217, PR #19); [Step 3C](STEP3C_BASELINE_V1.0.md) (323, PR #20; [main CI](https://github.com/cemcobancem/Multiscale_Amplitude_Phase_Covariance/actions/runs/46124949894)). [Step 3D history](STEP3D_CURVATURE.md).
 
 No proof of the Riemann Hypothesis, physical unification, black-hole microstate counting or completed quantum gravity theory is claimed.
+
+## Option B research direction (3 December 2026)
+See [candidate modular information geometry and clock obstruction](PAPER_I_OPTION_B_NOVELTY.md). This proposed rank-completion and modular fixed-point analysis is not yet certified or established as novel. The 630-target torus checkpoint is verified; the modular boundary candidate awaits CI.

@@ -1,0 +1,17 @@
+{
+  "seed": 20261205,
+  "samples": 10000,
+  "analytic_ratio": 0.8660254037844386,
+  "minimum_sample_ratio": 0.8682946654415651,
+  "median_sample_ratio": 2.880182786289376,
+  "maximum_sample_ratio": 162.02360931834144,
+  "minimum_margin": 0.0022692616571264868,
+  "minimum_residual_margin": 0.0000020612987532420135,
+  "sharp_example": {
+    "a": 0.4,
+    "b": 1.2,
+    "defect": 1.3856406460551016,
+    "ratio": 0.8660254037844385
+  },
+  "scope": "Floating-point checks in h-orthonormal coordinates; no physical measurement or formal proof."
+}

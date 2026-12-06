@@ -1,0 +1,6 @@
+# Step 4A — 807 verified targets; exact sharpness candidate
+6 December 2026. Push #362 (47630398991) and PR #363 (47630401921) both passed on bdbfe163ad96ba91309ba291deec926b8e7dad7c. All 807 axiom reports compared against both jobs, preserving all preceding ledger rows. 671 theorems and 136 definitions.
+
+Candidate: 8 declarations (7 theorems, 1 definitions), 815 total. Establish Cauchy–Schwarz for the positive reference form and a half-angle projection-difference inequality. Construct an explicit symmetric rank-one deformation with a negative unit eigendirection and positive complement. Normalize a phase direction at the actual hexagonal fixed point and show its correlation is one half. The candidate upper bound 4 F(u,v)^2 <= 3(a+b)^2 h(u,u)h(v,v) matches the certified lower bound. The actual norm equivalence and bundled spectral theorem remain separate obligations; the witness is specified by its exact eigen-direction and positive-complement equations. Candidate not certified until paired CI. No physical interpretation or novelty priority claimed. Previous sources and main unchanged.
+
+The normalized QGT truncation and analytical sharpness note is copied from the separate research branch for subsequent formalization.
