@@ -1,0 +1,5 @@
+# Step 4A — 815 verified targets; infinite lattice normalization candidate
+
+6 December 2026. Push #364 (47633762332) and PR #365 (47633767637) passed on 207a580287db82bc1c0e464ab23dbc0be36eb803. All 815 dependency reports compared across both jobs; all historical ledger rows unchanged. 678 theorems and 137 definitions. The lower and constructive upper squared bilinear defect bounds match.
+
+New candidate: 15 declarations (11 theorems, 4 definitions), 830 total. Determinant-one shape coercivity with explicit inverse trace constant, summability of integer polynomial Gaussian moments and their two-dimensional products, actual lattice weight domination, partition function summability and zero-mode lower bound, and positive normalized probability on Z². The existing finite sources remain unchanged. Candidate awaits both CI and axiom audits. This is the probability foundation for the infinite Hilbert state; construction of that state, weighted score domination, derivative interchange, tensor convergence, global quotient, operator norm bridge and scientific originality remain outstanding. No new physical law or claim of priority. No merge to main.
