@@ -134,7 +134,7 @@ theorem step4b_gap_bilinear_defect_squared
     dsimp only [w]
     simp only [map_sub, LinearMap.sub_apply, map_smul, LinearMap.smul_apply, smul_eq_mul]
     rw [hinv t t, hunit, hsym (D t) t]
-    fold c
+    change 1-c*c-c*(c-c*1) = 1-c^2
     ring
   have hbound : 0 ≤ (1/2-c)*(1/2+c) := by
     have hl := (abs_le.mp hc).1
@@ -161,7 +161,9 @@ theorem step4b_gap_bilinear_defect_squared
   rw [hv, hgDw, heig v, htv, hunit, hvv, mul_one] at H
   have hg := hgap w htw
   have hlow : (a+b)*h w w ≤ g w w-(-a*h w w) := by
-    linarith only [hg]
+    calc
+      (a+b)*h w w = b*h w w-(-a*h w w) := by ring
+      _ ≤ _ := sub_le_sub_right hg _
   have hlpos : 0 ≤ (a+b)*h w w := mul_nonneg (by linarith) (le_of_lt hwpos)
   have hsquare : ((a+b)*h w w)^2 ≤ (g w w-(-a*h w w))^2 := by
     have hp : 0 ≤ (g w w-(-a*h w w)-(a+b)*h w w) *
