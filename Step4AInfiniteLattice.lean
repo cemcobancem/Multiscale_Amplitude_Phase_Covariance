@@ -59,15 +59,24 @@ theorem step4b_gaussian_moment_int_summable (c : ℝ) (hc : 0 < c) (k : ℕ) :
 theorem step4b_gaussian_moment_product_summable (c : ℝ) (hc : 0 < c) (k l : ℕ) :
     Summable (fun n : ℤ × ℤ =>
       step4bGaussianMoment1 c k n.1 * step4bGaussianMoment1 c l n.2) := by
+  let f : ℤ → ℝ := step4bGaussianMoment1 c k
+  let g : ℤ → ℝ := step4bGaussianMoment1 c l
+  have hf : Summable f := step4b_gaussian_moment_int_summable c hc k
+  have hg : Summable g := step4b_gaussian_moment_int_summable c hc l
   have hpos (j : ℕ) (n : ℤ) : 0 ≤ step4bGaussianMoment1 c j n :=
     mul_nonneg (pow_nonneg (Nat.cast_nonneg _) _) (Real.exp_nonneg _)
-  apply (summable_prod_of_nonneg (fun n =>
-    mul_nonneg (hpos k n.1) (hpos l n.2))).mpr
+  change Summable (fun n : ℤ × ℤ => f n.1 * g n.2)
+  have hnonneg : 0 ≤ (fun n : ℤ × ℤ => f n.1 * g n.2) :=
+    fun n => mul_nonneg (hpos k n.1) (hpos l n.2)
+  apply (summable_prod_of_nonneg hnonneg).mpr
   constructor
   · intro n
-    exact (step4b_gaussian_moment_int_summable c hc l).mul_left _
-  · simp_rw [(step4b_gaussian_moment_int_summable c hc l).tsum_mul_left]
-    exact (step4b_gaussian_moment_int_summable c hc k).mul_right _
+    exact hg.mul_left (f n)
+  · have he : (fun n : ℤ => ∑' m : ℤ, f n * g m) =
+        (fun n : ℤ => f n * (∑' m : ℤ, g m)) :=
+      funext (fun n => hg.tsum_mul_left (f n))
+    rw [he]
+    exact hf.mul_right (∑' m : ℤ, g m)
 
 noncomputable def step4bInfiniteWeight (beta x y : ℝ) (n : ℤ × ℤ) : ℝ :=
   Real.exp (-beta*step4bInverseShapeQuadratic x y n)
@@ -90,7 +99,10 @@ theorem step4b_infinite_weight_summable (beta x y : ℝ) (hb : 0 < beta) (hx : 0
   have hc : 0 < c := div_pos hb (step4b_shape_trace_positive x y hx)
   apply (step4b_gaussian_moment_product_summable c hc 0 0).of_norm_bounded
   intro n
-  rw [Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _)]
+  have hw : 0 ≤ step4bInfiniteWeight beta x y n := by
+    unfold step4bInfiniteWeight
+    exact Real.exp_nonneg _
+  rw [Real.norm_eq_abs, abs_of_nonneg hw]
   have H := step4b_infinite_weight_majorant beta x y hb hx n
   change step4bInfiniteWeight beta x y n ≤
     Real.exp (-c*((n.1 : ℝ)^2+(n.2 : ℝ)^2)) at H
